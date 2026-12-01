@@ -12,6 +12,7 @@ on:
   # Disparo manual para validação:
   #   GitHub → Actions → "Database keep-alive" → "Run workflow",
   #   ou: gh workflow run db-keep-alive.yml
+  workflow_dispatch:
 
 permissions:
   contents: read
