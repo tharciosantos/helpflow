@@ -302,7 +302,7 @@ CYPRESS_TEST_SECRET="seu-segredo-cypress"
 - `GET /api/agents/pending` — Lista as contas `CLIENT` com `approvalStatus: 'PENDING'` da empresa do `AGENT` (401 sem sessão, 403 para não-`AGENT`).
 - `PATCH /api/agents/pending/[id]` — Aprova (`APPROVE`) ou recusa (`REJECT`) a conta pendente com body Zod `{ action }`; só o `AGENT` da mesma empresa pode decidir (404 para outra empresa, 403 para conta própria/`AGENT`, 409 se já analisada).
 - `GET /api/health` — Verifica conectividade com o banco PostgreSQL via `SELECT 1` com prazo de 3 s (`src/lib/healthCheck.js`); responde 200 quando o banco responde e 503 em timeout ou erro.
-- `GET /api/cron/keep-alive` — Keep-alive do banco, protegido por `Bearer CRON_SECRET` (Vercel Cron, a cada 3 dias).
+- `GET /api/cron/keep-alive` — Keep-alive do banco, protegido por `Bearer CRON_SECRET` (Vercel Cron, a cada 3 dias). Backup independente: o workflow `db-keep-alive.yml` no GitHub Actions faz `SELECT 1` direto no banco diariamente (secret `DATABASE_URL` nas Actions).
 
 ---
 
