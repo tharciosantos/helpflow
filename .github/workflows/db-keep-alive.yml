@@ -1,0 +1,38 @@
+name: Database keep-alive
+
+# Pingu diário no banco do Supabase para manter o projeto ativo na Free Tier.
+# É o backup independente de Vercel: o cron `0 0 */3 * *` do `vercel.json`
+# já faz esse papel via `/api/cron/keep-alive`; se qualquer coisa na Vercel
+# (variável faltando, projeto pausado, cron desativado) fizer esse cron
+# parar, este workflow mantém o banco dentro da janela de pausa (7 dias).
+on:
+  # Uma vez por dia, às 04:00 UTC.
+  schedule:
+    - cron: '0 4 * * *'
+  # Disparo manual para validação:
+  #   GitHub → Actions → "Database keep-alive" → "Run workflow",
+  #   ou: gh workflow run db-keep-alive.yml
+
+permissions:
+  contents: read
+
+jobs:
+  keep-alive:
+    name: SELECT 1 no Supabase
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      # Mesmo valor do DATABASE_URL local (.env), com ou sem o trecho de
+      # consulta (ex.: ?schema=public) — ele é removido antes de conectar.
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+    steps:
+      - name: Conecta com SELECT 1
+        # O psql vem pré-instalado no runner (postgresql-client). O libpq não
+        # aceita parâmetros de URL, então corta a cadeia a partir do '?'.
+        run: |
+          if [ -z "$DATABASE_URL" ]; then
+            echo "::error::Secret DATABASE_URL nao configurada (Settings > Secrets and variables > Actions)."
+            exit 1
+          fi
+          psql "${DATABASE_URL%%\?*}" -c 'SELECT 1'
+          echo "Banco ativo em $(date -u +'%Y-%m-%d %H:%M:%S') UTC."
