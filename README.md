@@ -1,181 +1,164 @@
-# HelpFlow · Service Desk Corporativo Multi-Empresa
+# HelpFlow · Service Desk Multi-Empresa
 
-Sistema de Service Desk e gestão de chamados corporativos desenvolvido com **Next.js 15 (App Router)**, **PostgreSQL** e **Prisma ORM**. O HelpFlow foi arquitetado para atender fluxos reais de TI e Suporte Interno em modelo **Multi-Empresa (Multi-Tenant)**, com **isolamento entre organizações garantido na camada de aplicação** e **privacidade estrita de chamados entre colaboradores**.
+**Service desk multi-tenant** — chamados internos, triagem, SLA e privacidade entre colaboradores, com isolamento entre empresas garantido no servidor. Next.js 15 (App Router), React 19, PostgreSQL com Prisma e NextAuth.
 
----
+[![CI](https://github.com/tharciosantos/helpflow/actions/workflows/ci.yml/badge.svg)](https://github.com/tharciosantos/helpflow/actions/workflows/ci.yml)
+[![Next.js 15](https://img.shields.io/badge/Next.js-15-black)](https://nextjs.org)
+[![Prisma 6](https://img.shields.io/badge/Prisma-6-2D3748)](https://www.prisma.io)
+[![316 testes](https://img.shields.io/badge/testes-316-green)](#qualidade-e-testes)
 
-## Status do Projeto
+Uma empresa contrata o mesmo sistema de suporte de outra, e os dados das duas não podem se cruzar — nem por bug na aplicação, nem por alguém digitando o id de um chamado alheio na URL. Dentro da empresa, um funcionário abre um chamado de RH e os colegas não podem vê-lo. O HelpFlow trata essas duas fronteiras como regra de negócio, não como detalhe de tela: o isolamento e a privacidade são verificados em uma função pura de autorização, coberta por teste, e falham fechados.
 
-**Publicado com demonstração interativa e acesso rápido em 1 clique.**
+**Projeto pessoal de portfólio**, publicado e consumido por quem abre o link.
 
-Todas as funcionalidades centrais de multi-tenancy, isolamento corporativo, cadastro com convite por código, autenticação, triagem ágil e privacidade de tickets estão plenamente implementadas e testadas.
-
----
-
-## O Modelo de Negócio e Enredo
-
-O HelpFlow replica a dinâmica operacional de um departamento de TI ou suporte corporativo interno:
-
-1. **A Empresa (Perfil `AGENT` · Gestão e TI):**
-   - Cria o ambiente corporativo da organização no sistema.
-   - Recebe automaticamente um código amigável exclusivo (ex: `TECH-4821`) e um link direto para convidar seus colaboradores (`/register?companyCode=TECH-4821`).
-   - Acessa a fila geral de chamados de toda a sua organização.
-   - Realiza triagem ágil (alteração de status, definição de prioridade e atribuição de responsável entre qualquer colaborador ou técnico da equipe).
-
-2. **O Funcionário (Perfil `CLIENT` · Colaborador Solicitante):**
-   - Cadastra-se vinculando-se à sua empresa por meio do código corporativo ou link de convite.
-   - Abre chamados internos (ex: problemas em equipamentos, acessos a sistemas, VPN, software).
-   - Visualiza **estritamente os seus próprios chamados**, mantendo sigilo e privacidade total em relação aos demais colegas de trabalho.
-   - Caso seja designado como responsável por algum chamado pelo suporte, passa a ter acesso para acompanhar a resolução.
-
-3. **Isolamento Multi-Tenancy:**
-   - Cada empresa opera em um silo estritamente isolado. Usuários, métricas e tickets de uma organização nunca são expostos a outra.
+![Dashboard da Empresa / TI no tema claro, com fila de chamados e resumo geral](./docs/screenshots/04-dashboard-empresa-ti.png)
 
 ---
 
 ## Demonstração
 
-- **Aplicação publicada:** [https://helpflow.vercel.app/](https://helpflow.vercel.app/)
-- **Repositório:** [https://github.com/tharciosantos/helpflow](https://github.com/tharciosantos/helpflow)
+**[helpflow.vercel.app](https://helpflow.vercel.app/)** — o botão **"Acesso de Demonstração (1-Clique)"** na tela de login entra na empresa fictícia `DEMO-2026` em duas visões:
 
-A aplicação conta com **Acesso de Demonstração (1-Clique)** diretamente na tela de login, permitindo explorar as duas visões corporativas da empresa fictícia **HelpFlow Corporativo (Demo)** (`DEMO-2026`):
+| Visão | Conta | O que mostra |
+|---|---|---|
+| **Empresa / TI** (`AGENT`) | `agent.demo@helpflow.com` | Fila geral da organização, métricas, triagem (status, prioridade, responsável) e membros para atribuição |
+| **Funcionário** (`CLIENT`) | `client.demo@helpflow.com` | Abertura de chamado e histórico **só dos próprios** tickets |
 
-- **Empresa / TI Demo (`AGENT`):** `agent.demo@helpflow.com` (Senha: `Demo@123456`) - Fila geral corporativa, métricas de atendimento, triagem rápida e consulta de membros para atribuição.
-- **Funcionário Demo (`CLIENT`):** `client.demo@helpflow.com` (Senha: `Demo@123456`) - Abertura e histórico privado de chamados do colaborador.
+A senha das duas contas é `Demo@123456` — ela aparece no bundle da tela de login porque é uma conta de demonstração, e o seed a define só na criação, sem sobrescrever uma senha já alterada.
 
-As duas contas, a empresa `DEMO-2026` e alguns chamados de exemplo são criados pelo seed `prisma/seed.js` (`npm run db:seed`), que pode ser reexecutado sem duplicar registros.
+A empresa, as duas contas e chamados de exemplo vêm de `prisma/seed.js` (`npm run db:seed`), idempotente por `upsert` na chave natural (`Company.code` / `User.email`).
 
-Além disso, qualquer visitante pode cadastrar sua própria **Empresa** ou se registrar como **Funcionário** utilizando o código da organização.
+### Telas
 
----
-
-## Demonstração Visual da Jornada
-
-O HelpFlow guia a organização desde a criação do espaço até a resolução e acompanhamento dos chamados. As telas abaixo seguem o tema claro; o tema escuro aparece no fim como alternativa nativa.
-
-| | |
+| Colaborador — só os próprios chamados | Triagem do chamado |
 |---|---|
-| **1. Descoberta e Apresentação**<br>Landing page com simulador interativo e proposta de valor clara.<br>![Landing Page do HelpFlow](docs/screenshots/01-landing-page-hero.png) | **2. Cadastro Corporativo Segmentado**<br>Criação da Empresa ou entrada do Funcionário via código corporativo.<br>![Cadastro Corporativo Multi-Empresa](docs/screenshots/02-cadastro-multitenant.png) |
-| **3. Autenticação e Acesso Rápido**<br>Login com credenciais seguras e acesso de demonstração em 1 clique.<br>![Tela de Login e Demonstração](docs/screenshots/03-login-acesso-demo.png) | **4. Visão da Empresa / TI**<br>Fila geral, indicadores de atendimento e código de convite da empresa.<br>![Dashboard da Empresa / TI](docs/screenshots/04-dashboard-empresa-ti.png) |
-| **5. Visão do Colaborador**<br>Histórico estritamente privado dos chamados do funcionário.<br>![Dashboard do Funcionário](docs/screenshots/05-dashboard-funcionario-privado.png) | **6. Abertura de Novo Chamado**<br>Solicitação de suporte com categorização por severidade.<br>![Abertura de Chamado](docs/screenshots/06-abertura-novo-chamado.png) |
+| ![Dashboard do funcionário, com atalho "Só os que abri" e sem controles de triagem](./docs/screenshots/05-dashboard-funcionario-privado.png) | ![Triagem rápida com status, prioridade e responsável, e histórico de eventos abaixo](./docs/screenshots/07-triagem-e-detalhes-ticket.png) |
 
-### 7. Triagem Ágil e Acompanhamento de Detalhes
-Painel de triagem completa na página de detalhes, permitindo alterar status, prioridade e atribuir como responsável qualquer membro da empresa, seja técnico (TI / Suporte) ou colaborador (Funcionário).
+As duas imagens são o mesmo projeto visto pelos dois papéis: à esquerda, o `CLIENT` só recebe os próprios chamados; à direita, o `AGENT` tria a fila da empresa. O dashboard do topo é a visão da TI.
 
-![Triagem e Detalhes do Chamado](docs/screenshots/07-triagem-e-detalhes-ticket.png)
+As capturas usam a empresa fictícia `DEMO-2026` e os nomes "Suporte HelpFlow (Demo)" / "Colaborador Demo".
 
-### 8. Experiência em Tema Escuro
-Design em modo dark nativo com paleta de tons neutros e acentos esmeralda.
-
-![Tema Escuro e Responsividade](docs/screenshots/08-tema-escuro-responsivo.png)
+> O app tem tema claro e escuro nativos; o tema escuro é o padrão e ambos são renderizados no servidor, sem FOUC.
 
 ---
 
-## Controle de Acesso e Matriz de Privacidade
+## Decisões de Projeto
 
-O sistema adota regras rigorosas de autorização no servidor (RBAC + Multi-tenancy), garantindo que as permissões sejam aplicadas diretamente nas rotas da API:
+A parte que mais importa neste projeto é a que não aparece na tela. Cada linha é uma decisão com o porquê.
 
-| Operação | Funcionário Autor | Outro Funcionário (Mesma Empresa) | Funcionário Responsável | Empresa / TI (AGENT) | Outra Empresa |
-|---|---|---|---|---|---|
-| **Criar chamado** | Sim | Sim | Sim | Sim | Sim (na sua empresa) |
-| **Visualizar chamado** | Sim | Bloqueado | Sim | Sim (todos da empresa) | Bloqueado |
-| **Comentar no chamado** | Sim (exceto `Fechado`) | Bloqueado | Sim (exceto `Fechado`) | Sim | Bloqueado |
-| **Excluir comentário** | Sim (próprio, exceto `Fechado`) | Bloqueado | Sim (próprio, exceto `Fechado`) | Sim (qualquer da empresa) | Bloqueado |
-| **Editar título/descrição** | Sim (se Aberto) | Bloqueado | Bloqueado | Sim | Bloqueado |
-| **Alterar status/prioridade** | Bloqueado | Bloqueado | Bloqueado | Sim | Bloqueado |
-| **Atribuir responsável** | Bloqueado | Bloqueado | Bloqueado | Sim | Bloqueado |
-| **Excluir chamado** | Sim (próprio, se Aberto) | Bloqueado | Bloqueado | Sim | Bloqueado |
-
-> Chamado com status **Fechado** é encerrado para o `CLIENT`: ele não cria nem exclui comentários, e o follow-up deve virar um novo chamado. O `AGENT` continua podendo comentar e excluir comentários em chamados fechados.
+| Decisão | O que foi feito | Por quê |
+|---|---|---|
+| **Isolamento multi-tenant numa função pura, fail-closed** | `canViewTicket()` compara `companyId` do usuário e do ticket; empresa diferente, um lado sem empresa, ou empresa divergente → `false` | RLS de banco não é automatismo aqui: o Prisma conecta com uma credencial única. A barreira está na aplicação, então ela precisa ser **testável por unidade** e errar para o lado do "não". O caso "um lado sem empresa" bloqueia por padrão, em vez de virar regra especial |
+| **Privacidade entre colegas na mesma empresa** | `CLIENT` só vê o próprio chamado, ou aqueles em que foi designado responsável; `AGENT` vê a empresa toda | O pedido de RH de um funcionário não pode aparecer para o outro. É uma regra de domínio (quem é dono do quê), não um filtro de UI — por isso mora no mesmo módulo da autorização |
+| **Revogação de sessão por `tokenVersion`** | O JWT carrega `tokenVersion`; a redefinição de senha incrementa a coluna e todos os tokens antigos param de valer | Um JWT de 30 dias não pode sobreviver à troca de senha. O `jwt` callback relê a coluna a cada requisição — o custo é uma consulta por chamada autenticada, o ganho é que a sessão é revogável |
+| **SLA derivado da prioridade, não digitado** | `dueAt = agora + SLA_HOURS[prioridade]`: Urgente 4h, Alta 24h, Média 72h, Baixa 7 dias. O `AGENT` pode sobrescrever, e o front interpreta o horário **exigindo offset explícito** | Data sem fuso é uma fonte clássica de bug: `new Date('2026-10-20T14:30')` usa o fuso do servidor, e em produção (UTC) o prazo do Brasil apareceria deslocado em 3h. O parser rejeita entrada sem `Z`/`±HH:MM` |
+| **"Atrasado" calculado na leitura** | `isOverdue()` compara `dueAt` com o agora; nenhum status de atraso é gravado | Um campo `isOverdue` gravado precisaria de um cron para virar ao longo do dia. Ler na hora não tem estado a sincronizar |
+| **Comentários internos fora do alcance do cliente** | `visibility: INTERNAL` só é aceito de `AGENT` — no schema Zod e de novo na rota | Nota interna é área da TI. A dupla checagem é defesa em profundidade para um campo que, se vazasse, exporia a conversa do suporte ao solicitante |
+| **Rate limit distribuído com fallback** | Upstash Redis quando configurado; memória como fallback | Em serverless, memória por instância não é um limite global. O Redis resolve; o fallback evita que a ausência do Redis derrube o login |
 
 ---
 
-## Endpoints da API REST
+## Controle de Acesso
 
-A API do HelpFlow segue os padrões REST com validação de payload via Zod, rate limiting distribuído (Upstash) com fallback em memória e verificação estrita de sessão:
+RBAC e isolamento multi-empresa aplicados nas rotas da API, em cima de funções puras em `src/lib/ticketAuthorization.js`.
 
-| Método | Rota | Descrição | Acesso |
-|---|---|---|---|
-| `POST` | `/api/register` | Cadastro de Empresa (AGENT) ou Funcionário (CLIENT, pendente de aprovação), via `accountType` e código de convite | Público |
-| `POST` | `/api/auth/[...nextauth]` | Autenticação por credenciais e sessões JWT com NextAuth | Público |
-| `POST` | `/api/auth/forgot-password` | Solicitação de redefinição de senha por e-mail | Público |
-| `POST` | `/api/auth/reset-password` | Validação de token de segurança e definição de nova senha | Público |
-| `GET` | `/api/tickets` | Listagem paginada de chamados filtrados por empresa e escopo de permissão | Autenticado |
-| `POST` | `/api/tickets` | Abertura de novo chamado com título, descrição e prioridade | Autenticado |
-| `GET` | `/api/tickets/[id]` | Consulta detalhada do chamado com timeline de mensagens e autorizações | Autenticado (RBAC) |
-| `PATCH` | `/api/tickets/[id]` | Atualização de status, prioridade, responsável ou conteúdo do chamado | Autenticado (RBAC) |
-| `DELETE` | `/api/tickets/[id]` | Exclusão controlada de chamado | Autor / Suporte |
-| `GET` | `/api/tickets/[id]/comments` | Listagem de comentários e histórico de interações do chamado | Autenticado (RBAC) |
-| `POST` | `/api/tickets/[id]/comments` | Envio de nova mensagem no chamado com sanitização de texto | Autenticado (RBAC) |
-| `DELETE` | `/api/tickets/[id]/comments/[commentId]` | Remoção de comentário | Autor / AGENT |
-| `GET` | `/api/agents` | Listagem de membros ativos da organização para delegação de atendimento | Empresa / TI (AGENT) |
-| `GET` | `/api/agents/pending` | Contas criadas por código de empresa aguardando aprovação | Empresa / TI (AGENT) |
-| `PATCH` | `/api/agents/pending/[id]` | Aprovação ou recusa de uma conta pendente | Empresa / TI (AGENT) |
-| `GET` | `/api/notifications` | Lista as notificações do usuário, com não lidas primeiro | Autenticado |
-| `PATCH` | `/api/notifications` | Marca todas as notificações do usuário como lidas | Autenticado |
-| `PATCH` | `/api/notifications/[id]` | Marca uma notificação específica como lida | Autenticado |
-| `GET` | `/api/health` | Verificação de integridade da API e conectividade com PostgreSQL | Público |
-| `GET` | `/api/cron/keep-alive` | Keep-alive do banco usado pelo Cron da Vercel | `CRON_SECRET` |
+| Operação | Funcionário autor | Outro funcionário da mesma empresa | Empresa / TI (`AGENT`) | Outra empresa |
+|---|---|---|---|---|
+| **Criar chamado** | Sim | Sim | Sim | Sim (na própria) |
+| **Visualizar** | Sim | Bloqueado | Sim (todos) | Bloqueado |
+| **Comentar** | Sim (exceto `CLOSED`) | Bloqueado | Sim | Bloqueado |
+| **Excluir comentário** | Sim (o próprio, exceto `CLOSED`) | Bloqueado | Sim (qualquer da empresa) | Bloqueado |
+| **Editar título/descrição** | Sim (se `OPEN`) | Bloqueado | Sim | Bloqueado |
+| **Alterar status/prioridade** | Bloqueado | Bloqueado | Sim | Bloqueado |
+| **Atribuir responsável** | Bloqueado | Bloqueado | Sim | Bloqueado |
+| **Excluir chamado** | Sim (o próprio, se `OPEN`) | Bloqueado | Sim | Bloqueado |
+
+Detalhes que o código cuida e que a tabela não mostra:
+
+- **Recusa sem revelar informação.** Quando o autor legítimo pede para editar um chamado já em atendimento, recebe a explicação real; os demais recebem `Não autorizado` genérico. A mensagem é decidida em `getEditDenialMessage()`.
 
 ---
 
-## Funcionalidades Implementadas
+## Rotas de API
 
-### Multi-tenancy e Organizações
-- Criação atômica de Empresa + Conta Agente Gestora via transação Prisma.
-- Geração de código corporativo amigável e exclusivo (ex: `CORP-7281`).
-- Fluxo de convite direto por link com preenchimento automático do código.
-- Associação automática de todos os tickets ao identificador da empresa do usuário logado.
+| Método | Rota | Acesso |
+|---|---|---|
+| `POST` | `/api/register` | Público — cria empresa (`AGENT`) ou funcionário pendente (`CLIENT`) |
+| `*` | `/api/auth/[...nextauth]` | Público — credenciais e GitHub |
+| `POST` | `/api/auth/forgot-password` · `/api/auth/reset-password` | Público |
+| `GET` `POST` | `/api/tickets` | Autenticado — listagem e abertura |
+| `GET` `PATCH` `DELETE` | `/api/tickets/[id]` | Autenticado + RBAC |
+| `GET` `POST` | `/api/tickets/[id]/comments` | Autenticado + RBAC |
+| `DELETE` | `/api/tickets/[id]/comments/[commentId]` | Autor ou `AGENT` |
+| `GET` | `/api/agents` · `/api/agents/pending` | `AGENT` — membros e contas aguardando aprovação |
+| `PATCH` | `/api/agents/pending/[id]` | `AGENT` — aprova ou recusa |
+| `GET` `PATCH` | `/api/notifications` · `/api/notifications/[id]` | Autenticado |
+| `GET` | `/api/health` | Público — ping real em `SELECT 1` com timeout |
+| `GET` | `/api/cron/keep-alive` | `CRON_SECRET` — falha fechado sem ele |
 
-### Autenticação e Segurança
-- Cadastro segmentado em abas (Cadastrar Empresa vs Sou Funcionário).
-- Criptografia de senhas com hash `bcryptjs` (salt rounds = 10).
-- Sessões protegidas com NextAuth.js (JWT) propagando `companyId`, `companyName` e `companyCode`.
-- Revogação de sessões via `tokenVersion`: redefinir a senha invalida todos os JWTs anteriores.
-- Rate limiting distribuído com Upstash Redis e fallback em memória nas rotas de login, cadastro, comentários e tickets.
-- Validação estrita de schemas com Zod no servidor.
-- Headers de segurança HTTP configurados (`X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`).
-
-### Gestão, Triagem e Interações de Chamados
-- Abertura de chamados com título, descrição detalhada e seleção de prioridade.
-- Estados de chamado: Aberto (`OPEN`), Em Progresso (`IN_PROGRESS`) e Fechado (`CLOSED`).
-- Níveis de prioridade: Baixa (`LOW`), Média (`MEDIUM`), Alta (`HIGH`) e Urgente (`URGENT`).
-- **Sistema de Mensagens e Comentários Internos:** Linha do tempo de interações entre solicitante e suporte diretamente na página de detalhes com identificação visual de papel (`TI / Suporte` vs `Funcionário`).
-- **Auditoria de chamados:** `TicketHistory` registra quem alterou status, prioridade, responsável, título, descrição ou prazo.
-- Painel de triagem ágil na página de detalhes e no dashboard (alteração rápida de status, prioridade e responsável).
-- Atribuição flexível de responsáveis entre todos os membros e técnicos da empresa.
-- Indicadores numéricos (KPIs) calculados dinamicamente com base no escopo visível ao usuário.
-
-### SLA, Prazos e Métricas
-- Prazo (`dueAt`) derivado da prioridade na abertura: Urgente 4h, Alta 24h, Média 72h e Baixa 7 dias.
-- Prazo editável pelo AGENT, com recálculo opcional ao trocar a prioridade.
-- Badges e contadores de chamados atrasados calculados on-read.
-- `resolvedAt` e `firstResponseAt` para medir tempo de resolução e primeira ação do agente.
-- Card de métricas com tempo médio de resolução e tempo até a primeira resposta.
-
-### Notificações In-App
-- Sino com contador de não lidas e polling de 30 segundos.
-- Notificações para atribuição, comentário público e mudança de status.
-- Marcação individual ou em massa (“Ler todas”) via `PATCH /api/notifications`.
-- Painel responsivo: bottom-sheet no mobile e flyout no desktop.
-
-### Recuperação de Senhas
-- Solicitação de redefinição por e-mail com token seguro de alta entropia (expiração em 15 minutos).
-- Envio de e-mail formatado via Nodemailer.
-- Validação e invalidação atômica de tokens no banco de dados.
-- A redefinição incrementa `tokenVersion` e encerra todas as sessões JWT anteriores do usuário.
-
-### Interface e Experiência do Usuário (UI/UX)
-- Tema claro e escuro persistido via cookie `helpflow-theme` e `localStorage`.
-- Renderização do tema no servidor (SSR), eliminando oscilação visual (FOUC).
-- Design responsivo para dispositivos móveis, tablets e desktops.
-- Acessibilidade: rótulos semânticos, foco visível e respeito a `prefers-reduced-motion`.
+Quem se cadastra com o código de uma empresa nasce `PENDING`: o login recusa e um `AGENT` aprova em `/api/agents/pending`.
 
 ---
 
-## Modelagem do Banco de Dados (Prisma Schema)
+## Funcionalidades
 
-O banco de dados relacional (PostgreSQL) é estruturado em torno do isolamento por organização:
+### Multi-tenancy
+
+- **Criação atômica** de empresa + conta gestora numa transação Prisma.
+- **Código corporativo amigável** (`TECH-4821`), com link de convite que preenche o código.
+- **Aprovação de contas** — funcionários entram como pendentes até um `AGENT` aprovar.
+
+### Chamados
+
+- **Estados** `OPEN` · `IN_PROGRESS` · `CLOSED`; **prioridades** `LOW` · `MEDIUM` · `HIGH` · `URGENT`.
+- **Triagem** de status, prioridade e responsável, no dashboard e na página de detalhes.
+- **Comentários** com identificação de papel (`TI / Suporte` × `Funcionário`) e nota interna exclusiva do suporte.
+- **Histórico de mudanças** (`TicketHistory`): quem alterou status, prioridade, responsável, título, descrição ou prazo.
+- **Edição concorrente protegida** pelo `updatedAt` esperado no `PATCH` — a comparação indica conflito em vez de sobrescrever uma versão desatualizada.
+
+### SLA e métricas
+
+- **Prazo automático** por prioridade, com recálculo opcional ao trocar a prioridade.
+- **Atrasados calculados na leitura**, refletindo o estado atual sem cron.
+- **`resolvedAt` e `firstResponseAt`** para tempo de resolução e tempo até a primeira resposta.
+
+### Notificações e experiência
+
+- **Sino com polling de 30s**, para atribuição, comentário e mudança de status.
+- **Painel responsivo** — bottom-sheet no mobile, flyout no desktop.
+- **Tema claro/escuro** persistido em cookie e renderizado no servidor, sem FOUC.
+- **Acessibilidade** — rótulos semânticos, foco visível, focus trap nos painéis e respeito a `prefers-reduced-motion`.
+
+### Segurança
+
+- **Senhas** com `bcryptjs` (10 rounds); **sessão** JWT com NextAuth propagando `companyId`.
+- **Recuperação de senha** com token de alta entropia, 15 minutos de validade, uso único e revogação de todas as sessões anteriores.
+- **Headers de segurança** e **validação Zod** em toda rota.
+
+---
+
+## Stack
+
+| Camada | Tecnologia |
+|---|---|
+| Framework | Next.js 15 (App Router) |
+| UI | React 19, Tailwind CSS 4, React Icons |
+| Banco | PostgreSQL (Supabase) via Prisma 6 |
+| Auth | NextAuth 4 — credenciais + GitHub, sessão JWT |
+| Validação | Zod 4 |
+| Rate limit | Upstash Redis com fallback em memória |
+| E-mail | Nodemailer |
+| Testes | Vitest (unit) + Cypress 15 (E2E) |
+| CI | GitHub Actions |
+
+---
+
+## Modelagem de Dados
+
+<details>
+<summary><strong>Modelos principais do Prisma</strong></summary>
+
+O schema gira em torno de `Company`. `User` pertence a uma empresa (ou a nenhuma, no caso legado), e `Ticket` carrega `companyId` — é essa coluna que a autorização compara.
 
 ```prisma
 model Company {
@@ -194,10 +177,9 @@ model User {
   name           String?
   email          String    @unique
   password_hash  String?
-  image          String?
   role           Role      @default(CLIENT)
   auth_provider  String    @default("credentials")
-  tokenVersion   Int       @default(0) // invalida JWTs no reset de senha
+  tokenVersion   Int       @default(0)
   companyId      String?
   company        Company?  @relation(fields: [companyId], references: [id], onDelete: Cascade)
 
@@ -217,219 +199,108 @@ model Ticket {
   priority    Priority @default(MEDIUM)
 
   companyId   String?
-  company     Company? @relation(fields: [companyId], references: [id], onDelete: Cascade)
   authorId    String
-  author      User     @relation("TicketAuthor", fields: [authorId], references: [id])
   agentId     String?
-  agent       User?    @relation("TicketAgent", fields: [agentId], references: [id])
 
-  dueAt           DateTime? // SLA derivado da prioridade ou ajustado pelo AGENT
-  resolvedAt      DateTime? // gravado ao fechar, limpo ao reabrir
-  firstResponseAt DateTime? // primeira ação de AGENT no chamado
+  dueAt           DateTime?
+  resolvedAt      DateTime?
+  firstResponseAt DateTime?
 
   comments      TicketComment[]
   histories     TicketHistory[]
   notifications Notification[]
 }
-
-model TicketComment {
-  id         String            @id @default(cuid())
-  content    String            @db.Text
-  visibility CommentVisibility @default(PUBLIC)
-  ticketId   String
-  ticket     Ticket            @relation(fields: [ticketId], references: [id], onDelete: Cascade)
-  authorId   String
-  author     User              @relation(fields: [authorId], references: [id], onDelete: Cascade)
-}
-
-model TicketHistory {
-  id        String   @id @default(cuid())
-  ticketId  String
-  ticket    Ticket   @relation(fields: [ticketId], references: [id], onDelete: Cascade)
-  actorId   String
-  actor     User     @relation(fields: [actorId], references: [id], onDelete: Cascade)
-  field     String   // status | priority | agentId | title | description | dueAt
-  from      String?
-  to        String?
-  createdAt DateTime @default(now())
-}
-
-model Notification {
-  id        String    @id @default(cuid())
-  userId    String
-  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
-  ticketId  String?
-  ticket    Ticket?   @relation(fields: [ticketId], references: [id], onDelete: Cascade)
-  type      String    // ASSIGNED | COMMENT | STATUS
-  message   String
-  readAt    DateTime?
-  createdAt DateTime  @default(now())
-}
-
-model PasswordReset {
-  id        String   @id @default(uuid())
-  token     String   @unique
-  userId    String
-  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  expiresAt DateTime
-  used      Boolean  @default(false)
-  createdAt DateTime @default(now())
-}
 ```
 
-> Os modelos `Account` e `Session` do NextAuth também fazem parte do schema completo.
-
----
-
-## Stack Tecnológica
-
-### Front-end
-- **Framework:** Next.js 15 (App Router)
-- **Linguagem / UI:** React 19 / JavaScript (ES2022)
-- **Estilização:** Tailwind CSS 4
-- **Ícones:** React Icons
-
-### Back-end & Autenticação
-- **API:** Next.js Route Handlers
-- **Autenticação:** NextAuth.js 4 (Prisma Adapter + JWT Session)
-- **Criptografia:** bcryptjs
-- **Validação:** Zod
-- **E-mails:** Nodemailer
-
-### Banco de Dados & ORM
-- **Banco:** PostgreSQL (Supabase)
-- **ORM:** Prisma ORM 6
-
-### Qualidade & Testes
-- **Testes Unitários:** Vitest — 316 testes unitários (25 suítes), cobrindo schemas, RBAC/multiempresa, SLA, métricas, notificações, histórico, sessões, aprovação de contas, cron, rate limiter e acessibilidade do sino.
-- **Testes E2E:** Cypress 15 — 10 specs com 55 cenários cobrindo autenticação, permissões, tickets e comentários.
-- **Linter:** ESLint 9
-
----
-
-## Estrutura do Projeto
-
-```text
-src/
-├── app/
-│   ├── (auth)/              # Rotas de autenticação (login, cadastro, recuperação de senha)
-│   ├── (dashboard)/         # Painel protegido (dashboard, criação, edição e detalhes de tickets)
-│   ├── api/                 # Endpoints REST (auth, register, tickets, agents, health, cron)
-│   └── components/          # Componentes de interface (TicketList, EditTicketForm, ThemeToggle, etc.)
-├── lib/
-│   ├── __tests__/           # Suíte de 316 testes unitários do Vitest
-│   ├── auth.js              # NextAuth, callbacks de sessão e tokenVersion
-│   ├── prisma.js            # Instância singleton do PrismaClient
-│   ├── rateLimiter.js       # Rate limit Upstash + fallback em memória
-│   ├── schemas.js           # Schemas Zod (auth, empresa, funcionário, tickets, comentários)
-│   ├── sla.js               # SLA, dueAt, parse de prazo e dias de calendário
-│   ├── metrics.js           # Médias de resolução/primeira resposta
-│   ├── notifications.js     # Regras de destinatários e mensagens do sino
-│   ├── ticketAuthorization.js # RBAC e isolamento multiempresa
-│   ├── ticketHistory.js     # Auditoria de mudanças do chamado
-│   └── ticketHistoryFormat.js # Formatação da timeline
-prisma/
-├── schema.prisma            # Modelos relacionais (Company, User, Ticket, TicketHistory, Notification, etc.)
-└── migrations/              # Histórico de migrações PostgreSQL
-```
+</details>
 
 ---
 
 ## Como Executar Localmente
 
-### 1. Clonar o repositório
+**Pré-requisitos:** Node.js 22.23.4+ e um PostgreSQL acessível (Supabase ou local).
+
 ```bash
 git clone https://github.com/tharciosantos/helpflow.git
 cd helpflow
-```
-
-### 2. Instalar dependências
-Requisito: **Node.js >= 22.23.4**.
-
-```bash
 npm install
-```
-
-### 3. Configurar variáveis de ambiente
-Crie um arquivo `.env` a partir do modelo `.env.example`:
-```bash
-cp .env.example .env
-```
-
-Preencha as variáveis de banco, autenticação, Redis, e-mail, cron e testes:
-```env
-DATABASE_URL="postgresql://user:password@host:5432/helpflow?schema=public"
-DIRECT_URL="postgresql://user:password@host:5432/helpflow?schema=public"
-
-NEXTAUTH_URL="http://localhost:3000"
-NEXTAUTH_SECRET="sua-chave-secreta-de-desenvolvimento"
-
-UPSTASH_REDIS_REST_URL="https://seu-redis.upstash.io"
-UPSTASH_REDIS_REST_TOKEN="seu-token"
-
-EMAIL_USER="seu-email@gmail.com"
-EMAIL_PASS="sua-app-password"
-
-CRON_SECRET="seu-segredo-cron"
-CYPRESS_TEST_SECRET="seu-segredo-cypress"
-
-# Opcional (login social)
-AUTH_GITHUB_ID=""
-AUTH_GITHUB_SECRET=""
-```
-
-### 4. Aplicar migrations e gerar o Prisma Client
-```bash
+cp .env.example .env        # ou: Copy-Item .env.example .env (PowerShell)
 npx prisma migrate dev
-npx prisma generate
+npm run db:seed             # opcional: empresa DEMO-2026 + chamados de exemplo
+npm run dev                 # http://localhost:3000
 ```
 
-> O `npm run build` executa `prisma migrate deploy` antes do `next build`.
+### Variáveis de ambiente
 
-### 5. Popular os dados de demonstração (opcional, recomendado)
-```bash
-npm run db:seed
-```
-Cria a empresa `DEMO-2026`, as contas `agent.demo@helpflow.com` e `client.demo@helpflow.com` (senha `Demo@123456`) e alguns chamados de exemplo. O seed é idempotente: rodar novamente não duplica registros e não sobrescreve a senha de contas já existentes.
+| Variável | Necessária para |
+|---|---|
+| `DATABASE_URL` · `DIRECT_URL` | Banco — a segunda é usada pelas migrations no Supabase |
+| `NEXTAUTH_URL` · `NEXTAUTH_SECRET` | Sessão |
+| `UPSTASH_REDIS_REST_URL` · `UPSTASH_REDIS_REST_TOKEN` | Rate limit distribuído (sem elas, memória) |
+| `EMAIL_USER` · `EMAIL_PASS` | Recuperação de senha (app password do Gmail) |
+| `CRON_SECRET` | Protege `/api/cron/keep-alive` |
+| `CYPRESS_TEST_SECRET` | Desbloqueia o seed de dados de teste no E2E |
+| `AUTH_GITHUB_ID` · `AUTH_GITHUB_SECRET` | Login social (opcional) |
 
-### 6. Iniciar o servidor local
-```bash
-npm run dev
-```
-Acesse [http://localhost:3000](http://localhost:3000) no seu navegador.
+Nenhum valor do `.env.example` é um segredo real; o `.env` está no `.gitignore`.
 
 ---
 
-## Testes e Validação
+## Qualidade e Testes
 
 ```bash
-# Executar os 316 testes unitários (25 suítes) com Vitest
-npm run test:run
-
-# Executar testes em modo watch
-npm run test:watch
-
-# Cobertura de testes
-npm run test:coverage
-
-# Executar linter ESLint
 npm run lint
-
-# Build de produção (aplica migrations pendentes)
+npm run test:run        # 316 testes unitários em 25 suítes
+npm run test:coverage   # cobertura real, sem config de "só passar"
+npm run cypress:run     # E2E com a aplicação e o banco no ar
 npm run build
-
-# Popular empresa, contas e chamados de demonstração
-npm run db:seed
-
-# Executar os 55 cenários E2E com Cypress
-npm run cypress:run
 ```
+
+**316 testes unitários, 316 passando.** Cobertura medida: **92% statements, 90% branches, 96% funções** — quase toda em função pura (`ticketAuthorization`, `sla`, `metrics`, `schemas`, `approval`, `rateLimiter`, `ticketHistory`), que é justamente onde mora a regra que não pode falhar.
+
+**55 cenários E2E em 10 specs** (`cypress/e2e`): autenticação, permissões, tickets, comentários, aprovações, notificações, contrato de cadastro, API e concorrência.
+
+CI em dois jobs: **lint + unit** em Node 22; **Cypress** com banco, migrations e servidor em pé, sobre uma aplicação recém-buildada.
+
+**Limitações declaradas:**
+
+- **A cobertura é de funções puras.** Rotas, callbacks de session e a integração Prisma são exercitados pelo E2E, não pela suíte unitária — 92% não quer dizer 92% do sistema.
+- **O E2E usa um banco real de teste** e é lento; um único spec falhando pode ser ambiente, não regressão.
+- **O rate limit em memória só vale se o Upstash estiver ausente** — e aí não é um limite global.
+- **Não há teste de componente React isolado** (testing-library); a interface é coberta pelo E2E.
+
+---
+
+## Estrutura
+
+<details>
+<summary><strong>Árvore de pastas</strong></summary>
+
+```text
+src/
+├── app/
+│   ├── (auth)/              # login, cadastro, recuperação de senha
+│   ├── (dashboard)/         # dashboard, criação, edição e detalhes de tickets
+│   ├── api/                 # Route Handlers REST
+│   └── components/          # TicketList, EditTicketForm, ThemeToggle, NotificationBell...
+├── lib/
+│   ├── __tests__/           # 25 suítes unitárias
+│   ├── auth.js              # NextAuth, tokenVersion
+│   ├── ticketAuthorization.js  # RBAC e isolamento multiempresa
+│   ├── sla.js               # prazos, parse de data e "atrasado"
+│   ├── metrics.js · notifications.js · ticketHistory.js
+│   ├── rateLimiter.js       # Upstash + fallback
+│   └── schemas.js           # schemas Zod
+prisma/
+├── schema.prisma
+└── migrations/
+cypress/e2e/                 # 10 specs
+```
+
+</details>
 
 ---
 
 ## Autor
 
-**Tharcio Santos**  
-- **GitHub:** [https://github.com/tharciosantos](https://github.com/tharciosantos)  
-- **LinkedIn:** [https://www.linkedin.com/in/tharcio-santos-dev/](https://www.linkedin.com/in/tharcio-santos-dev/)  
-- **Portfólio:** [https://tharcio-portfolio.vercel.app/](https://tharcio-portfolio.vercel.app/)
+**Tharcio Santos** — [GitHub](https://github.com/tharciosantos) · [LinkedIn](https://www.linkedin.com/in/tharcio-santos-dev/) · [Portfólio](https://tharcio-portfolio.vercel.app/)
