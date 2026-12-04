@@ -30,19 +30,11 @@ A empresa, as duas contas e chamados de exemplo vêm de `prisma/seed.js` (`npm r
 
 ### Telas
 
-| Login com as duas visões | Empresa / TI — fila e resumo |
+| Colaborador — só os próprios chamados | Triagem do chamado |
 |---|---|
-| ![Login com o cartão de Acesso de Demonstração](./docs/screenshots/03-login-acesso-demo.png) | ![Dashboard da Empresa / TI](./docs/screenshots/04-dashboard-empresa-ti.png) |
+| ![Dashboard do funcionário, com atalho "Só os que abri" e sem controles de triagem](./docs/screenshots/05-dashboard-funcionario-privado.png) | ![Triagem rápida com status, prioridade e responsável, e histórico de eventos abaixo](./docs/screenshots/07-triagem-e-detalhes-ticket.png) |
 
-| Colaborador — só os próprios chamados | Detalhe do chamado com triagem |
-|---|---|
-| ![Dashboard do funcionário com chamados privados](./docs/screenshots/05-dashboard-funcionario-privado.png) | ![Triagem rápida com status, prioridade e responsável](./docs/screenshots/07-triagem-e-detalhes-ticket.png) |
-
-| Tema escuro no dashboard | Abertura de chamado |
-|---|---|
-| ![Dashboard da Empresa / TI no tema escuro](./docs/screenshots/08-tema-escuro-responsivo.png) | ![Formulário de abertura de chamado](./docs/screenshots/06-abertura-novo-chamado.png) |
-
-A landing pública (com o card de chamado animado) está em [`01-landing-page-hero.png`](./docs/screenshots/01-landing-page-hero.png), e o cadastro com código corporativo em [`02-cadastro-multitenant.png`](./docs/screenshots/02-cadastro-multitenant.png).
+As duas imagens são o mesmo projeto visto pelos dois papéis: à esquerda, o `CLIENT` só recebe os próprios chamados; à direita, o `AGENT` tria a fila da empresa. O dashboard do topo é a visão da TI.
 
 As capturas usam a empresa fictícia `DEMO-2026` e os nomes "Suporte HelpFlow (Demo)" / "Colaborador Demo".
 
