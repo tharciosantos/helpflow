@@ -11,6 +11,8 @@ Uma empresa contrata o mesmo sistema de suporte de outra, e os dados das duas n�
 
 **Projeto pessoal de portfólio**, publicado e consumido por quem abre o link.
 
+![Dashboard da Empresa / TI no tema claro, com fila de chamados e resumo geral](./docs/screenshots/04-dashboard-empresa-ti.png)
+
 ---
 
 ## Demonstração
@@ -25,6 +27,24 @@ Uma empresa contrata o mesmo sistema de suporte de outra, e os dados das duas n�
 A senha das duas contas é `Demo@123456` — ela aparece no bundle da tela de login porque é uma conta de demonstração, e o seed a define só na criação, sem sobrescrever uma senha já alterada.
 
 A empresa, as duas contas e chamados de exemplo vêm de `prisma/seed.js` (`npm run db:seed`), idempotente por `upsert` na chave natural (`Company.code` / `User.email`).
+
+### Telas
+
+| Login com as duas visões | Empresa / TI — fila e resumo |
+|---|---|
+| ![Login com o cartão de Acesso de Demonstração](./docs/screenshots/03-login-acesso-demo.png) | ![Dashboard da Empresa / TI](./docs/screenshots/04-dashboard-empresa-ti.png) |
+
+| Colaborador — só os próprios chamados | Detalhe do chamado com triagem |
+|---|---|
+| ![Dashboard do funcionário com chamados privados](./docs/screenshots/05-dashboard-funcionario-privado.png) | ![Triagem rápida com status, prioridade e responsável](./docs/screenshots/07-triagem-e-detalhes-ticket.png) |
+
+| Tema escuro no dashboard | Abertura de chamado |
+|---|---|
+| ![Dashboard da Empresa / TI no tema escuro](./docs/screenshots/08-tema-escuro-responsivo.png) | ![Formulário de abertura de chamado](./docs/screenshots/06-abertura-novo-chamado.png) |
+
+A landing pública (com o card de chamado animado) está em [`01-landing-page-hero.png`](./docs/screenshots/01-landing-page-hero.png), e o cadastro com código corporativo em [`02-cadastro-multitenant.png`](./docs/screenshots/02-cadastro-multitenant.png).
+
+As capturas usam a empresa fictícia `DEMO-2026` e os nomes "Suporte HelpFlow (Demo)" / "Colaborador Demo".
 
 > O app tem tema claro e escuro nativos; o tema escuro é o padrão e ambos são renderizados no servidor, sem FOUC.
 
