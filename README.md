@@ -17,7 +17,7 @@ Uma empresa contrata o mesmo sistema de suporte de outra, e os dados das duas n�
 
 ## Demonstração
 
-**[helpflow.vercel.app](https://helpflow.vercel.app/)** — o botão **"Acesso de Demonstração (1-Clique)"** na tela de login entra na empresa fictícia `DEMO-2026` em duas visões:
+**[helpflow.vercel.app](https://helpflow.vercel.app/)** — na tela de login, o cartão **"Acesso de Demonstração (1-Clique)"** oferece os dois papéis da empresa fictícia `DEMO-2026`; um clique entra na visão escolhida:
 
 | Visão | Conta | O que mostra |
 |---|---|---|
@@ -34,7 +34,11 @@ A empresa, as duas contas e chamados de exemplo vêm de `prisma/seed.js` (`npm r
 |---|---|
 | ![Dashboard do funcionário, com atalho "Só os que abri" e sem controles de triagem](./docs/screenshots/05-dashboard-funcionario-privado.png) | ![Triagem rápida com status, prioridade e responsável, e histórico de eventos abaixo](./docs/screenshots/07-triagem-e-detalhes-ticket.png) |
 
-As duas imagens são o mesmo projeto visto pelos dois papéis: à esquerda, o `CLIENT` só recebe os próprios chamados; à direita, o `AGENT` tria a fila da empresa. O dashboard do topo é a visão da TI.
+As duas imagens são o mesmo projeto visto pelos dois papéis: à esquerda, o `CLIENT` só recebe os próprios chamados; à direita, o `AGENT` tria a fila da empresa.
+
+O cadastro tem os dois lados do multi-tenant: criar o espaço da empresa (que recebe o código de convite) ou entrar com o código de uma empresa existente, como conta que nasce pendente até um `AGENT` aprovar.
+
+![Cadastro como empresa e como funcionário, lado a lado](./docs/screenshots/02-cadastro-multitenant.png)
 
 As capturas usam a empresa fictícia `DEMO-2026` e os nomes "Suporte HelpFlow (Demo)" / "Colaborador Demo".
 
