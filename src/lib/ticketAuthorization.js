@@ -1,21 +1,23 @@
 const AGENT_ONLY_FIELDS = ['status', 'priority', 'agentId', 'dueAt', 'recalcDue'];
 
-export function canViewTicket(user, ticket) {
+// Isolamento multi-empresa fail-closed:
+// - empresa diferente -> bloqueia;
+// - usuário da empresa A x ticket sem empresa (ou vice-versa) -> bloqueia;
+// - ambos sem empresa (contas legadas/standalone) -> mesmo escopo pessoal.
+export function isSameTenantScope(user, ticket) {
   if (!user?.id || !ticket) return false;
-
-  // Isolamento multi-empresa fail-closed:
-  // - empresa diferente -> bloqueia;
-  // - usuário da empresa A x ticket sem empresa (ou vice-versa) -> bloqueia;
-  // - ambos sem empresa (contas legadas/standalone) -> apenas autor/responsável.
   const sameCompany = Boolean(
     user.companyId && ticket.companyId && user.companyId === ticket.companyId
   );
   const legacyPersonalScope = !user.companyId && !ticket.companyId;
+  return sameCompany || legacyPersonalScope;
+}
 
-  if (!sameCompany && !legacyPersonalScope) return false;
+export function canViewTicket(user, ticket) {
+  if (!isSameTenantScope(user, ticket)) return false;
 
   // Agente só tem visão ampla dentro da própria empresa.
-  if (user.role === 'AGENT' && sameCompany) return true;
+  if (user.role === 'AGENT' && Boolean(user.companyId && ticket.companyId)) return true;
 
   // Funcionário vê o próprio ticket ou onde foi atribuído como responsável.
   return ticket.authorId === user.id || ticket.agentId === user.id;

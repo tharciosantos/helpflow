@@ -3,7 +3,7 @@ import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth';
 import prisma from '@/lib/prisma';
 import { checkRateLimit, buildRateLimitHeaders } from '@/lib/rateLimiter';
-import { canDeleteComment, canViewTicket } from '@/lib/ticketAuthorization';
+import { canDeleteComment, canViewTicket, isSameTenantScope } from '@/lib/ticketAuthorization';
 
 // DELETE /api/tickets/[id]/comments/[commentId] - Remove um comentário
 export async function DELETE(req, { params }) {
@@ -34,7 +34,7 @@ export async function DELETE(req, { params }) {
       },
     });
 
-    if (!ticket) {
+    if (!ticket || !isSameTenantScope(session.user, ticket)) {
       return NextResponse.json({ message: 'Chamado não encontrado' }, { status: 404 });
     }
 
