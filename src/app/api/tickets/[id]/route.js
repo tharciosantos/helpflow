@@ -8,6 +8,7 @@ import { buildHistoryEntries } from '@/lib/ticketHistory';
 import { computeDueAt, parseDueAtInput, resolveDueAtUpdate } from '@/lib/sla';
 import { resolveNotificationRecipients, buildNotificationMessage } from '@/lib/notifications';
 import {
+  buildAssignableMemberWhere,
   canDeleteTicket,
   canEditTicketContent,
   canViewTicket,
@@ -151,12 +152,10 @@ export async function PATCH(req, { params }) {
 
     if (data.agentId) {
       // Ticket sem empresa só pode receber responsável sem empresa (escopo
-      // legado/pessoal). Ticket com empresa não aceita usuário de outro tenant.
-      const companyFilter = ticket.companyId
-        ? { companyId: ticket.companyId }
-        : { companyId: null };
+      // legado/pessoal). Ticket com empresa não aceita usuário de outro tenant
+      // nem contas PENDING/REJECTED.
       const assignedMember = await prisma.user.findFirst({
-        where: { id: data.agentId, ...companyFilter },
+        where: buildAssignableMemberWhere(data.agentId, ticket.companyId),
         select: { id: true },
       });
       if (!assignedMember) {

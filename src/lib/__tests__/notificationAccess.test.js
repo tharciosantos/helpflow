@@ -1,5 +1,10 @@
 import { describe, it, expect } from 'vitest';
-import { partitionNotificationsByAccess, remainingUnreadCount } from '../notificationAccess';
+import {
+  buildAccessibleNotificationWhere,
+  NOTIFICATION_PAGE_LIMIT,
+  partitionNotificationsByAccess,
+  remainingUnreadCount,
+} from '../notificationAccess';
 
 function assignedTo(userId, ticketId = 't1') {
   return {
@@ -123,5 +128,50 @@ describe('remainingUnreadCount', () => {
 
   it('devolve 0 para lista vazia (todas as notificações inacessíveis)', () => {
     expect(remainingUnreadCount([])).toBe(0);
+  });
+});
+
+describe('buildAccessibleNotificationWhere', () => {
+  it('restringe AGENT com empresa a chamados da própria empresa', () => {
+    expect(NOTIFICATION_PAGE_LIMIT).toBe(30);
+    expect(
+      buildAccessibleNotificationWhere({ id: 'agent-1', role: 'AGENT', companyId: 'comp-1' })
+    ).toEqual({
+      userId: 'agent-1',
+      ticket: { is: { companyId: 'comp-1' } },
+    });
+  });
+
+  it('restringe CLIENT com empresa a chamados onde é autor ou responsável', () => {
+    expect(
+      buildAccessibleNotificationWhere({ id: 'client-1', role: 'CLIENT', companyId: 'comp-1' })
+    ).toEqual({
+      userId: 'client-1',
+      ticket: {
+        is: {
+          companyId: 'comp-1',
+          OR: [{ authorId: 'client-1' }, { agentId: 'client-1' }],
+        },
+      },
+    });
+  });
+
+  it('restringe usuário sem empresa (escopo legado) a chamados sem empresa onde participa', () => {
+    expect(
+      buildAccessibleNotificationWhere({ id: 'legacy-1', role: 'AGENT', companyId: null })
+    ).toEqual({
+      userId: 'legacy-1',
+      ticket: {
+        is: {
+          companyId: null,
+          OR: [{ authorId: 'legacy-1' }, { agentId: 'legacy-1' }],
+        },
+      },
+    });
+  });
+
+  it('falha fechado quando usuário é ausente ou não possui id', () => {
+    expect(buildAccessibleNotificationWhere(null)).toEqual({ id: { in: [] } });
+    expect(buildAccessibleNotificationWhere({})).toEqual({ id: { in: [] } });
   });
 });
