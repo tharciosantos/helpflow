@@ -3,12 +3,18 @@ import { randomBytes } from 'crypto';
 import prisma from '@/lib/prisma';
 import { checkRateLimit, getClientIp, buildRateLimitHeaders } from '@/lib/rateLimiter';
 import { forgotPasswordSchema } from '@/lib/schemas';
+import { parseJsonBody } from '@/lib/requestBody';
 // 1. Importamos a nossa função de disparo de e-mail
 import { sendResetPasswordEmail } from '@/lib/email';
 
 export async function POST(req) {
+    const parsedBody = await parseJsonBody(req);
+    if (!parsedBody.ok) {
+        return NextResponse.json({ message: 'Corpo da requisição inválido.' }, { status: 400 });
+    }
+
     try {
-        const body = await req.json();
+        const body = parsedBody.data;
         const validation = forgotPasswordSchema.safeParse(body);
 
         if (!validation.success) {

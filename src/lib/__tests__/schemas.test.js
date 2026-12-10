@@ -196,6 +196,24 @@ describe('updateTicketSchema', () => {
     it('deve rejeitar dueAt vazio', () => {
         expect(updateTicketSchema.safeParse({ dueAt: '' }).success).toBe(false);
     });
+
+    it('deve aceitar expectedUpdatedAt junto com status, dueAt e recalcDue', () => {
+        const result = updateTicketSchema.safeParse({
+            status: 'IN_PROGRESS',
+            dueAt: '2026-10-20T17:30:00.000Z',
+            recalcDue: false,
+            expectedUpdatedAt: '2026-10-19T12:00:00.000Z',
+        });
+        expect(result.success).toBe(true);
+    });
+
+    it('deve rejeitar campos desconhecidos no updateTicketSchema (schema estrito)', () => {
+        const result = updateTicketSchema.safeParse({
+            status: 'IN_PROGRESS',
+            extraField: 'nao-permitido',
+        });
+        expect(result.success).toBe(false);
+    });
 });
 
 // ─────────────────────────────────────────────
@@ -307,6 +325,17 @@ describe('registerCompanySchema & registerEmployeeSchema', () => {
     it('deve gerar código amigável de empresa com prefixo correto', () => {
         const code = generateCompanyCode('Tech Corp');
         expect(code).toMatch(/^TECH-\d{4}$/);
+    });
+
+    it('registerSchema rejeita campos desconhecidos no Fluxo 3 (schema estrito)', () => {
+        const result = registerSchema.safeParse({
+            name: 'João Silva',
+            email: 'joao@exemplo.com',
+            password: 'senha1234',
+            confirmPassword: 'senha1234',
+            extraKey: 'nao-permitido',
+        });
+        expect(result.success).toBe(false);
     });
 
     // AUD-40: o tipo de conta é explícito e o fluxo não é derivado dos campos

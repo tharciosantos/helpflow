@@ -7,6 +7,7 @@ import {
     updatePasswordWithResetToken,
 } from '@/lib/passwordReset';
 import { resetPasswordSchema } from '@/lib/schemas';
+import { parseJsonBody } from '@/lib/requestBody';
 
 export async function POST(req) {
     const ip = getClientIp(req);
@@ -19,8 +20,13 @@ export async function POST(req) {
         );
     }
 
+    const parsedBody = await parseJsonBody(req);
+    if (!parsedBody.ok) {
+        return NextResponse.json({ message: 'Corpo da requisição inválido.' }, { status: 400 });
+    }
+
     try {
-        const body = await req.json();
+        const body = parsedBody.data;
         const validation = resetPasswordSchema.safeParse(body);
 
         if (!validation.success) {

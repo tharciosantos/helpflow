@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { randomInt } from 'crypto';
 
 export const createTicketSchema = z.object({
     title: z
@@ -50,7 +51,8 @@ export const updateTicketSchema = z.object({
     dueAt: z.string().min(1).nullable().optional(),
     // Quando true e a prioridade mudou, o prazo é recalculado do SLA.
     recalcDue: z.boolean().optional(),
-});
+    expectedUpdatedAt: z.string().optional(),
+}).strict();
 
 export const registerCompanySchema = z.object({
     // Explícito desde a AUD-40: a rota não deriva o tipo pela presença de
@@ -97,11 +99,12 @@ export const registerSchema = z.object({
     accountType: z.never({ error: 'Informe accountType COMPANY ou EMPLOYEE para vincular a conta a uma empresa.' }).optional(),
     companyName: z.never({ error: 'Nome da empresa exige accountType: COMPANY.' }).optional(),
     companyCode: z.never({ error: 'Código da empresa exige accountType: EMPLOYEE.' }).optional(),
+    role: z.enum(['CLIENT', 'AGENT']).optional(),
     name: z.string({ required_error: 'Nome é obrigatório.' }).trim().min(2, 'Nome deve ter pelo menos 2 caracteres.'),
     email: z.string().trim().toLowerCase().email('Email inválido.'),
     password: z.string().min(8, 'A senha deve ter pelo menos 8 caracteres.'),
     confirmPassword: z.string().min(8, 'A confirmação de senha deve ter pelo menos 8 caracteres.'),
-}).refine((data) => data.password === data.confirmPassword, {
+}).strict().refine((data) => data.password === data.confirmPassword, {
     message: 'As senhas não coincidem.',
     path: ['confirmPassword'],
 });
@@ -113,7 +116,7 @@ export function generateCompanyCode(companyName = 'HELP') {
         .replace(/[^a-zA-Z0-9]/g, '')
         .toUpperCase()
         .slice(0, 4) || 'CORP';
-    const randomSuffix = Math.floor(1000 + Math.random() * 9000);
+    const randomSuffix = randomInt(1000, 10000);
     return `${cleanPrefix}-${randomSuffix}`;
 }
 

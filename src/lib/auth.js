@@ -146,10 +146,9 @@ export const authOptions = {
           return token;
         }
 
-        // Conta recusada não mantém sessão (AUD-37). O cadastro por código
-        // impede o login enquanto PENDING; REJECTED é o caminho que pode
-        // acontecer com a sessão já emitida.
-        if (dbUser.approvalStatus === 'REJECTED') {
+        // Apenas contas ACTIVE mantêm sessão válida (fail-closed: PENDING ou
+        // REJECTED derrubam o token caso o estado mude após a emissão).
+        if (dbUser.approvalStatus !== 'ACTIVE') {
           token.revoked = true;
           return token;
         }

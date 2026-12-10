@@ -3,8 +3,9 @@ import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth';
 import prisma from '@/lib/prisma';
 import { createCommentSchema } from '@/lib/schemas';
+import { parseJsonBody } from '@/lib/requestBody';
 import { checkRateLimit, buildRateLimitHeaders } from '@/lib/rateLimiter';
-import { canCommentOnTicket, canViewTicket } from '@/lib/ticketAuthorization';
+import { canCommentOnTicket, canViewTicket, isSameTenantScope } from '@/lib/ticketAuthorization';
 import { resolveNotificationRecipients, buildNotificationMessage } from '@/lib/notifications';
 
 // GET /api/tickets/[id]/comments - Lista os comentários do chamado
@@ -27,7 +28,7 @@ export async function GET(req, { params }) {
       },
     });
 
-    if (!ticket) {
+    if (!ticket || !isSameTenantScope(session.user, ticket)) {
       return NextResponse.json({ message: 'Chamado não encontrado' }, { status: 404 });
     }
 
@@ -93,7 +94,7 @@ export async function POST(req, { params }) {
       },
     });
 
-    if (!ticket) {
+    if (!ticket || !isSameTenantScope(session.user, ticket)) {
       return NextResponse.json({ message: 'Chamado não encontrado' }, { status: 404 });
     }
 
@@ -105,12 +106,18 @@ export async function POST(req, { params }) {
       return NextResponse.json({ message }, { status: 403 });
     }
 
-    const body = await req.json();
-    const parsed = createCommentSchema.safeParse(body);
+    const parsedBody = await parseJsonBody(req);
+    if (!parsedBody.ok) {
+      return NextResponse.json({ message: 'Corpo da requisição inválido.' }, { status: 400 });
+    }
+    const parsed = createCommentSchema.safeParse(parsedBody.data);
 
     if (!parsed.success) {
       const errorMsg = parsed.error.issues[0]?.message || 'Dados inválidos.';
-      return NextResponse.json({ message: errorMsg }, { status: 400 });
+      return NextResponse.json(
+        { message: errorMsg, errors: parsed.error.flatten().fieldErrors },
+        { status: 400 }
+      );
     }
 
     // Notas internas são privilégio de AGENT (defesa em profundidade além do schema).

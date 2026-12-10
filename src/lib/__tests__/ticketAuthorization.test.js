@@ -8,6 +8,7 @@ import {
   canCommentOnTicket,
   canDeleteComment,
   getEditDenialMessage,
+  isSameTenantScope,
 } from '../ticketAuthorization';
 
 const owner = { id: 'client-1', role: 'CLIENT', companyId: 'company-A' };
@@ -195,6 +196,27 @@ describe('autorização de tickets com isolamento multi-empresa', () => {
         approvalStatus: 'ACTIVE',
         companyId: null,
       });
+    });
+  });
+
+  describe('isSameTenantScope', () => {
+    it('retorna true para mesma empresa ou ambos sem empresa (escopo legado)', () => {
+      expect(isSameTenantScope(owner, ticket)).toBe(true);
+      expect(isSameTenantScope(otherClientSameCompany, ticket)).toBe(true);
+      expect(
+        isSameTenantScope(
+          { id: 'legacy-u', companyId: null },
+          { id: 'legacy-t', companyId: null }
+        )
+      ).toBe(true);
+    });
+
+    it('retorna false entre empresas distintas ou escopo misto (null vs empresa)', () => {
+      expect(isSameTenantScope(otherCompanyClient, ticket)).toBe(false);
+      expect(isSameTenantScope(otherCompanyAgent, ticket)).toBe(false);
+      expect(isSameTenantScope({ id: 'legacy-u', companyId: null }, ticket)).toBe(false);
+      expect(isSameTenantScope(owner, { id: 'legacy-t', companyId: null })).toBe(false);
+      expect(isSameTenantScope(null, ticket)).toBe(false);
     });
   });
 });

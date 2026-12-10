@@ -3,6 +3,7 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import prisma from '@/lib/prisma';
 import { createTicketSchema } from '@/lib/schemas';
+import { parseJsonBody } from '@/lib/requestBody';
 import { checkRateLimit, buildRateLimitHeaders } from '@/lib/rateLimiter';
 import { computeDueAt } from '@/lib/sla';
 import {
@@ -25,8 +26,13 @@ export async function POST(req) {
     );
   }
 
+  const parsedBody = await parseJsonBody(req);
+  if (!parsedBody.ok) {
+    return NextResponse.json({ message: 'Corpo da requisição inválido.' }, { status: 400 });
+  }
+
   try {
-    const body = await req.json();
+    const body = parsedBody.data;
 
     // Validação com Zod - retorna erros detalhados automaticamente
     const validation = createTicketSchema.safeParse(body);

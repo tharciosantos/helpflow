@@ -3,6 +3,7 @@ import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth';
 import prisma from '@/lib/prisma';
 import { updateTicketStatusSchema, updateTicketSchema } from '@/lib/schemas';
+import { parseJsonBody } from '@/lib/requestBody';
 import { checkRateLimit, buildRateLimitHeaders } from '@/lib/rateLimiter';
 import { buildHistoryEntries } from '@/lib/ticketHistory';
 import { computeDueAt, parseDueAtInput, resolveDueAtUpdate } from '@/lib/sla';
@@ -14,6 +15,7 @@ import {
   canViewTicket,
   getEditDenialMessage,
   getForbiddenTicketFields,
+  isSameTenantScope,
 } from '@/lib/ticketAuthorization';
 import {
   buildOptimisticWhere,
@@ -54,8 +56,8 @@ export async function GET(req, { params }) {
       },
     });
 
-    if (!ticket) {
-      console.warn(`[ticket GET] Ticket not found for id=${id}`);
+    if (!ticket || !isSameTenantScope(session.user, ticket)) {
+      if (!ticket) console.warn(`[ticket GET] Ticket not found for id=${id}`);
       return NextResponse.json({ message: 'Chamado não encontrado' }, { status: 404 });
     }
 
@@ -88,23 +90,17 @@ export async function PATCH(req, { params }) {
   const { id } = await params;
 
   try {
-    let body;
-    try {
-      body = await req.json();
-    } catch {
+    const parsedBody = await parseJsonBody(req);
+    if (!parsedBody.ok) {
       return NextResponse.json({ message: 'Corpo da requisição inválido.' }, { status: 400 });
     }
-
-    // JSON `null`, arrays e primitivos não representam um PATCH válido.
-    if (!body || typeof body !== 'object' || Array.isArray(body)) {
-      return NextResponse.json({ message: 'Corpo da requisição inválido.' }, { status: 400 });
-    }
+    const body = parsedBody.data;
 
     const ticket = await prisma.ticket.findUnique({
       where: { id },
     });
 
-    if (!ticket) {
+    if (!ticket || !isSameTenantScope(session.user, ticket)) {
       return NextResponse.json({ message: 'Chamado não encontrado' }, { status: 404 });
     }
 
@@ -124,8 +120,17 @@ export async function PATCH(req, { params }) {
     }
 
     let data;
+    let validatedBody;
 
-    if (body.status !== undefined && body.title === undefined && body.description === undefined && body.priority === undefined && body.agentId === undefined) {
+    if (
+      body.status !== undefined &&
+      body.title === undefined &&
+      body.description === undefined &&
+      body.priority === undefined &&
+      body.agentId === undefined &&
+      body.dueAt === undefined &&
+      body.recalcDue === undefined
+    ) {
       const validation = updateTicketStatusSchema.safeParse(body);
       if (!validation.success) {
         return NextResponse.json(
@@ -133,7 +138,8 @@ export async function PATCH(req, { params }) {
           { status: 400 }
         );
       }
-      data = { status: validation.data.status };
+      validatedBody = validation.data;
+      data = { status: validatedBody.status };
     } else {
       const validation = updateTicketSchema.safeParse(body);
       if (!validation.success) {
@@ -142,12 +148,13 @@ export async function PATCH(req, { params }) {
           { status: 400 }
         );
       }
+      validatedBody = validation.data;
       data = {};
-      if (validation.data.title !== undefined) data.title = validation.data.title;
-      if (validation.data.description !== undefined) data.description = validation.data.description;
-      if (validation.data.status !== undefined) data.status = validation.data.status;
-      if (validation.data.priority !== undefined) data.priority = validation.data.priority;
-      if (validation.data.agentId !== undefined) data.agentId = validation.data.agentId;
+      if (validatedBody.title !== undefined) data.title = validatedBody.title;
+      if (validatedBody.description !== undefined) data.description = validatedBody.description;
+      if (validatedBody.status !== undefined) data.status = validatedBody.status;
+      if (validatedBody.priority !== undefined) data.priority = validatedBody.priority;
+      if (validatedBody.agentId !== undefined) data.agentId = validatedBody.agentId;
     }
 
     if (data.agentId) {
@@ -172,8 +179,8 @@ export async function PATCH(req, { params }) {
     // dueAt/recalcDue vêm do formulário de edição do AGENT. O CLIENT já foi
     // barrado acima pelo getForbiddenTicketFields; aqui só AGENT prossegue.
     const dueAction = resolveDueAtUpdate({
-      bodyDueAt: body.dueAt,
-      recalcDue: body.recalcDue,
+      bodyDueAt: validatedBody.dueAt,
+      recalcDue: validatedBody.recalcDue,
       priority: data.priority,
       ticketPriority: ticket.priority,
     });
@@ -187,7 +194,7 @@ export async function PATCH(req, { params }) {
       if (!isAgentEditor) {
         return NextResponse.json({ message: 'Não autorizado' }, { status: 403 });
       }
-      const manualDue = parseDueAtInput(body.dueAt);
+      const manualDue = parseDueAtInput(validatedBody.dueAt);
       if (!manualDue) {
         return NextResponse.json(
           { message: 'Prazo inválido. Envie uma data ISO com fuso (ex.: 2026-10-20T14:30:00.000Z).' },
@@ -221,7 +228,7 @@ export async function PATCH(req, { params }) {
     // Update otimista: se o cliente enviou o `updatedAt` que carregou, a
     // escrita só acontece se ninguém alterou o chamado no meio do caminho.
     // Sem o campo, mantém o comportamento anterior (clientes antigos).
-    const expectedUpdatedAt = body.expectedUpdatedAt;
+    const expectedUpdatedAt = validatedBody.expectedUpdatedAt;
     if (!isUpdatedAtCurrent(expectedUpdatedAt, ticket.updatedAt)) {
       return NextResponse.json(
         { message: CONFLICT_MESSAGE, current: ticket },
@@ -349,7 +356,7 @@ export async function DELETE(req, { params }) {
       where: { id },
     });
 
-    if (!ticket) {
+    if (!ticket || !isSameTenantScope(session.user, ticket)) {
       return NextResponse.json({ message: 'Chamado não encontrado' }, { status: 404 });
     }
 

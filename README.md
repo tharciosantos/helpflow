@@ -5,7 +5,7 @@
 [![CI](https://github.com/tharciosantos/helpflow/actions/workflows/ci.yml/badge.svg)](https://github.com/tharciosantos/helpflow/actions/workflows/ci.yml)
 [![Next.js 15](https://img.shields.io/badge/Next.js-15-black)](https://nextjs.org)
 [![Prisma 6](https://img.shields.io/badge/Prisma-6-2D3748)](https://www.prisma.io)
-[![322 testes](https://img.shields.io/badge/testes-322-green)](#qualidade-e-testes)
+[![331 testes](https://img.shields.io/badge/testes-331-green)](#qualidade-e-testes)
 
 Uma empresa contrata o mesmo sistema de suporte de outra, e os dados das duas não podem se cruzar — nem por bug na aplicação, nem por alguém digitando o id de um chamado alheio na URL. Dentro da empresa, um funcionário abre um chamado de RH e os colegas não podem vê-lo. O HelpFlow trata essas duas fronteiras como regra de negócio, não como detalhe de tela: o isolamento e a privacidade são verificados em uma função pura de autorização, coberta por teste, e falham fechados.
 
@@ -254,13 +254,13 @@ Nenhum valor do `.env.example` é um segredo real; o `.env` está no `.gitignore
 
 ```bash
 npm run lint
-npm run test:run        # 322 testes unitários em 25 suítes
+npm run test:run        # 331 testes unitários em 26 suítes
 npm run test:coverage   # cobertura real, sem config de "só passar"
 npm run cypress:run     # E2E com a aplicação e o banco no ar
 npm run build
 ```
 
-**322 testes unitários, 322 passando.** Cobertura medida: **92% statements, 90% branches, 96% funções** — quase toda em função pura (`ticketAuthorization`, `sla`, `metrics`, `schemas`, `approval`, `rateLimiter`, `ticketHistory`), que é justamente onde mora a regra que não pode falhar.
+**331 testes unitários, 331 passando.** Cobertura medida: **92% statements, 90% branches, 96% funções** — quase toda em função pura (`ticketAuthorization`, `sla`, `metrics`, `schemas`, `approval`, `rateLimiter`, `ticketHistory`), que é justamente onde mora a regra que não pode falhar.
 
 **55 cenários E2E em 10 specs** (`cypress/e2e`): autenticação, permissões, tickets, comentários, aprovações, notificações, contrato de cadastro, API e concorrência.
 
@@ -288,7 +288,7 @@ src/
 │   ├── api/                 # Route Handlers REST
 │   └── components/          # TicketList, EditTicketForm, ThemeToggle, NotificationBell...
 ├── lib/
-│   ├── __tests__/           # 25 suítes unitárias
+│   ├── __tests__/           # 26 suítes unitárias
 │   ├── auth.js              # NextAuth, tokenVersion
 │   ├── ticketAuthorization.js  # RBAC e isolamento multiempresa
 │   ├── sla.js               # prazos, parse de data e "atrasado"

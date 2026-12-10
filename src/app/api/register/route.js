@@ -3,6 +3,7 @@ import prisma from '@/lib/prisma';
 import bcrypt from 'bcryptjs';
 import { checkRateLimit, getClientIp, buildRateLimitHeaders } from '@/lib/rateLimiter';
 import { registerSchema, registerCompanySchema, registerEmployeeSchema, registerAccountTypeSchema, generateCompanyCode } from '@/lib/schemas';
+import { parseJsonBody } from '@/lib/requestBody';
 import { resolveRegistrationRole } from '@/lib/registrationRole';
 
 export async function POST(req) {
@@ -19,8 +20,13 @@ export async function POST(req) {
         );
     }
 
+    const parsedBody = await parseJsonBody(req);
+    if (!parsedBody.ok) {
+        return NextResponse.json({ message: 'Corpo da requisição inválido.' }, { status: 400 });
+    }
+
     try {
-        const body = await req.json();
+        const body = parsedBody.data;
         // AUD-40: o tipo de conta é explícito. Se vier no corpo, só COMPANY ou
         // EMPLOYEE; a rota não adivinha mais pelo `companyName`/`companyCode`.
         let accountType;
@@ -74,7 +80,6 @@ export async function POST(req) {
         }
 
         const { name, email, password } = validation.data;
-        const hashedPassword = await bcrypt.hash(password, 10);
 
         const existingUser = await prisma.user.findUnique({
             where: { email },
@@ -83,7 +88,7 @@ export async function POST(req) {
         if (existingUser) {
             return NextResponse.json(
                 { message: 'Não foi possível criar a conta com os dados informados.', errors: { email: ['Este e-mail já está cadastrado.'] } },
-                { status: 400 }
+                { status: 409 }
             );
         }
 
@@ -103,6 +108,8 @@ export async function POST(req) {
                     { status: 400 }
                 );
             }
+
+            const hashedPassword = await bcrypt.hash(password, 10);
 
             // AUD-37: conhecer o código não basta para entrar no tenant. A conta
             // nasce PENDING e só autentica depois que um AGENT da empresa aprova.
@@ -141,6 +148,8 @@ export async function POST(req) {
                 attempts++;
             }
 
+            const hashedPassword = await bcrypt.hash(password, 10);
+
             const result = await prisma.$transaction(async (tx) => {
                 const newCompany = await tx.company.create({
                     data: {
@@ -172,11 +181,13 @@ export async function POST(req) {
         // Fluxo 3: Fallback padrão / testes (compatibilidade com suites de testes)
         const testSecret = req.headers.get('x-test-secret');
         const userRole = resolveRegistrationRole({
-            requestedRole: body.role,
+            requestedRole: validation.data.role,
             testSecret,
             configuredTestSecret: process.env.CYPRESS_TEST_SECRET,
             environment: process.env.NODE_ENV,
         });
+
+        const hashedPassword = await bcrypt.hash(password, 10);
 
         const newUser = await prisma.user.create({
             data: {
@@ -190,6 +201,12 @@ export async function POST(req) {
 
         return NextResponse.json({ id: newUser.id, name: newUser.name, email: newUser.email }, { status: 201 });
     } catch (error) {
+        if (error?.code === 'P2002') {
+            return NextResponse.json(
+                { message: 'Não foi possível criar a conta com os dados informados.' },
+                { status: 409 }
+            );
+        }
         console.error('Erro ao registrar usuário:', error);
         return NextResponse.json(
             { message: 'Erro interno do servidor.' },
