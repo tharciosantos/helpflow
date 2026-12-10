@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  buildAssignableMemberWhere,
   canDeleteTicket,
   canEditTicketContent,
   canViewTicket,
@@ -171,6 +172,29 @@ describe('autorização de tickets com isolamento multi-empresa', () => {
 
     it('permite AGENT excluir comentário em chamado CLOSED', () => {
       expect(canDeleteComment(agentSameCompany, ownComment, closedTicket)).toBe(true);
+    });
+  });
+
+  describe('buildAssignableMemberWhere', () => {
+    it('exige approvalStatus ACTIVE e mesma empresa ao atribuir responsável', () => {
+      expect(buildAssignableMemberWhere('user-1', 'company-A')).toEqual({
+        id: 'user-1',
+        approvalStatus: 'ACTIVE',
+        companyId: 'company-A',
+      });
+    });
+
+    it('restringe a companyId null em chamados sem empresa (escopo legado)', () => {
+      expect(buildAssignableMemberWhere('user-1', null)).toEqual({
+        id: 'user-1',
+        approvalStatus: 'ACTIVE',
+        companyId: null,
+      });
+      expect(buildAssignableMemberWhere('user-1', undefined)).toEqual({
+        id: 'user-1',
+        approvalStatus: 'ACTIVE',
+        companyId: null,
+      });
     });
   });
 });

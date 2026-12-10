@@ -72,3 +72,13 @@ export function canDeleteComment(user, comment, ticket) {
   return comment.authorId === user.id;
 }
 
+// Filtro de membro elegível para atribuição (responsável pelo chamado):
+// apenas contas ACTIVE da mesma empresa (ou sem empresa em escopo legado).
+export function buildAssignableMemberWhere(agentId, ticketCompanyId) {
+  return {
+    id: agentId,
+    approvalStatus: 'ACTIVE',
+    companyId: ticketCompanyId || null,
+  };
+}
+

@@ -159,6 +159,9 @@ describe('checkRateLimit', () => {
             for (let i = 0; i < 5; i++) await checkRateLimit('health:ping');
             expect((await checkRateLimit('health:ping')).isLimited).toBe(true);
 
+            for (let i = 0; i < 5; i++) await checkRateLimit('reset-password:127.0.0.1', { maxRequests: 5 });
+            expect((await checkRateLimit('reset-password:127.0.0.1', { maxRequests: 5 })).isLimited).toBe(true);
+
             process.env.NODE_ENV = 'production';
             _clearMemoryRateLimits();
             for (let i = 0; i < 5; i++) await checkRateLimit('register:127.0.0.2');

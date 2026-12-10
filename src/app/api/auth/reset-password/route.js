@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import bcrypt from 'bcryptjs';
 import prisma from '@/lib/prisma';
+import { checkRateLimit, getClientIp, buildRateLimitHeaders } from '@/lib/rateLimiter';
 import {
     PasswordResetUnavailableError,
     updatePasswordWithResetToken,
@@ -8,6 +9,16 @@ import {
 import { resetPasswordSchema } from '@/lib/schemas';
 
 export async function POST(req) {
+    const ip = getClientIp(req);
+    const { isLimited, remaining, resetTime } = await checkRateLimit(`reset-password:${ip}`, { maxRequests: 5 });
+
+    if (isLimited) {
+        return NextResponse.json(
+            { message: 'Muitas tentativas. Tente novamente em 15 minutos.' },
+            { status: 429, headers: buildRateLimitHeaders({ remaining, resetTime }) }
+        );
+    }
+
     try {
         const body = await req.json();
         const validation = resetPasswordSchema.safeParse(body);

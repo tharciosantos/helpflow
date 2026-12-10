@@ -2,13 +2,22 @@ import { NextResponse } from 'next/server';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth';
 import prisma from '@/lib/prisma';
-import { canDeleteComment } from '@/lib/ticketAuthorization';
+import { checkRateLimit, buildRateLimitHeaders } from '@/lib/rateLimiter';
+import { canDeleteComment, canViewTicket } from '@/lib/ticketAuthorization';
 
 // DELETE /api/tickets/[id]/comments/[commentId] - Remove um comentário
 export async function DELETE(req, { params }) {
   const session = await getServerSession(authOptions);
   if (!session?.user) {
     return NextResponse.json({ message: 'Não autorizado' }, { status: 401 });
+  }
+
+  const { isLimited, remaining, resetTime } = await checkRateLimit(`comment:delete:${session.user.id}`, { maxRequests: 20 });
+  if (isLimited) {
+    return NextResponse.json(
+      { message: 'Muitas requisições. Tente novamente mais tarde.' },
+      { status: 429, headers: buildRateLimitHeaders({ remaining, resetTime }) }
+    );
   }
 
   try {
@@ -21,11 +30,16 @@ export async function DELETE(req, { params }) {
         authorId: true,
         agentId: true,
         companyId: true,
+        status: true,
       },
     });
 
     if (!ticket) {
       return NextResponse.json({ message: 'Chamado não encontrado' }, { status: 404 });
+    }
+
+    if (!canViewTicket(session.user, ticket)) {
+      return NextResponse.json({ message: 'Você não tem permissão para excluir este comentário.' }, { status: 403 });
     }
 
     const comment = await prisma.ticketComment.findUnique({

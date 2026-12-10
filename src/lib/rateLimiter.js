@@ -116,6 +116,7 @@ const TEST_BYPASS_PREFIXES = [
     'login-ip:',
     'ticket:',
     'comment:create:',
+    'comment:delete:',
 ];
 
 function isTestBypass(identifier) {

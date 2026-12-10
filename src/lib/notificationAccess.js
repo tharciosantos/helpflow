@@ -13,6 +13,34 @@
 
 import { canViewTicket } from './ticketAuthorization';
 
+export const NOTIFICATION_PAGE_LIMIT = 30;
+
+/**
+ * Monta o `where` Prisma para consultar apenas notificações cujo chamado
+ * ainda é acessível pelo usuário (espelha `canViewTicket`, fail-closed).
+ * Evita carregar todas as notificações em memória antes de paginar/contar.
+ *
+ * @param {{id?: string, role?: string, companyId?: string|null}|null|undefined} user
+ * @returns {object}
+ */
+export function buildAccessibleNotificationWhere(user) {
+  if (!user?.id) {
+    return { id: { in: [] } };
+  }
+
+  const personalScope = [{ authorId: user.id }, { agentId: user.id }];
+  const ticketScope = user.companyId
+    ? user.role === 'AGENT'
+      ? { companyId: user.companyId }
+      : { companyId: user.companyId, OR: personalScope }
+    : { companyId: null, OR: personalScope };
+
+  return {
+    userId: user.id,
+    ticket: { is: ticketScope },
+  };
+}
+
 /**
  * Anexa `canOpen` a cada notificacao e separa as que nao podem mais ser abertas.
  * Notificacoes sem chamado (ou com chamado ja excluido) nunca sao abertas.
