@@ -15,15 +15,9 @@ export default function SidebarNav({ dataCyPrefix = 'sidebar', showNotifications
 
   const getLinkClasses = (path) => {
     const isActive = activeHref === path;
-    if (theme === 'light') {
-      return isActive 
-        ? 'bg-emerald-50 text-emerald-700 font-semibold shadow-xs border border-emerald-200/90' 
-        : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900';
-    } else {
-      return isActive 
-        ? 'bg-emerald-950/50 text-emerald-300 font-semibold shadow-xs border border-emerald-800/40' 
-        : 'text-slate-400 hover:bg-slate-800/60 hover:text-slate-200';
-    }
+    return isActive
+      ? 'bg-brand-soft text-brand-text font-medium border border-brand-border'
+      : 'text-text-secondary border border-transparent hover:bg-hover hover:text-text-primary';
   };
 
   return (

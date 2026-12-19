@@ -36,17 +36,9 @@ export default function Home() {
   const isLight = theme === "light";
 
   return (
-    <div className={`min-h-screen min-w-0 ${
-      isLight
-        ? "bg-slate-50 text-slate-900" 
-        : "bg-slate-950 text-slate-100"
-    }`}>
+    <div className="min-h-screen min-w-0 bg-canvas text-text-primary">
       {/* Header com Logo, Badge de Demonstração e Theme Toggle */}
-      <header className={`sticky top-0 z-50 backdrop-blur-md transition-colors border-b px-4 py-2.5 sm:px-6 md:px-8 [padding-top:max(0.625rem,env(safe-area-inset-top))] ${
-        isLight
-          ? "bg-white/80 border-slate-200"
-          : "bg-slate-950/80 border-slate-800"
-      }`}>
+      <header className="sticky top-0 z-50 backdrop-blur-md border-b border-border-default bg-surface/85 px-4 py-2.5 sm:px-6 md:px-8 [padding-top:max(0.625rem,env(safe-area-inset-top))]">
         <div className="mx-auto flex max-w-5xl min-w-0 items-center justify-between gap-2">
           <div className="flex min-w-0 items-center gap-2 sm:gap-3">
             <span className={`truncate text-lg sm:text-xl font-bold tracking-tight ${
@@ -133,7 +125,7 @@ export default function Home() {
                 <Link
                   href="/register"
                   data-cy="landing-cta-primary"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-3.5 sm:py-3 text-base sm:text-sm font-bold transition-all hover:shadow-lg hover:shadow-emerald-600/20 active:scale-[0.98]"
+                  className="inline-flex h-11 sm:h-10 items-center justify-center gap-2 rounded-lg bg-brand hover:bg-brand-hover text-white px-5 text-sm font-semibold transition-colors shadow-xs"
                 >
                   Criar conta grátis
                   <LuArrowRight size={17} aria-hidden="true" />
@@ -257,7 +249,7 @@ export default function Home() {
             <Link
               href="/register"
               data-cy="landing-cta-final"
-              className="mt-5 inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-white px-6 py-3.5 sm:py-3 text-base sm:text-sm font-bold text-emerald-700 transition-all hover:shadow-lg active:scale-[0.98]"
+              className="mt-5 inline-flex h-11 sm:h-10 w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-white px-5 text-sm font-semibold text-emerald-700 transition-colors hover:bg-emerald-50 shadow-xs"
             >
               Começar agora
               <LuArrowRight size={17} aria-hidden="true" />

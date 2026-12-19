@@ -77,11 +77,7 @@ export default function EditTicketPage() {
                 <div>
                     <Link
                         href={`/ticket/${id}`}
-                        className={`inline-flex items-center gap-2 text-sm font-medium transition ${
-                            theme === 'light'
-                                ? 'text-slate-500 hover:text-teal-600'
-                                : 'text-slate-400 hover:text-teal-400'
-                        }`}
+                        className="inline-flex items-center gap-2 text-sm font-medium text-text-secondary transition-colors hover:text-brand-text"
                     >
                         <LuArrowLeft size={16} />
                         Voltar para o chamado
@@ -90,20 +86,12 @@ export default function EditTicketPage() {
 
                 <div
                     data-cy="ticket-edit-blocked"
-                    className={`rounded-2xl border p-6 sm:p-8 text-center ${
-                        theme === 'light'
-                            ? 'bg-white border-slate-200/90'
-                            : 'bg-slate-900/80 border-slate-800'
-                    }`}
+                    className="rounded-xl border border-border-default bg-surface p-6 sm:p-8 text-center"
                 >
-                    <h1 className={`text-xl font-bold tracking-tight ${
-                        theme === 'light' ? 'text-slate-900' : 'text-white'
-                    }`}>
+                    <h1 className="text-xl font-semibold tracking-tight text-text-primary">
                         Edição indisponível
                     </h1>
-                    <p className={`mt-2 text-sm ${
-                        theme === 'light' ? 'text-slate-600' : 'text-slate-400'
-                    }`}>
+                    <p className="mt-2 text-sm text-text-secondary">
                         {isOwner
                             ? 'Este chamado já está em atendimento ou foi fechado. Só a equipe de suporte pode alterar as informações agora.'
                             : 'Você não tem permissão para editar este chamado.'}
@@ -114,16 +102,12 @@ export default function EditTicketPage() {
     }
 
     return (
-        <div className="max-w-2xl mx-auto space-y-6">
+        <div className="max-w-2xl mx-auto space-y-5">
             {/* Voltar ao Dashboard */}
             <div>
                 <Link
                     href="/dashboard"
-                    className={`inline-flex items-center gap-2 text-sm font-medium transition ${
-                        theme === 'light'
-                            ? 'text-slate-500 hover:text-teal-600'
-                            : 'text-slate-400 hover:text-teal-400'
-                    }`}
+                    className="inline-flex items-center gap-2 text-sm font-medium text-text-secondary transition-colors hover:text-brand-text"
                 >
                     <LuArrowLeft size={16} />
                     Voltar para o Dashboard
@@ -131,23 +115,15 @@ export default function EditTicketPage() {
             </div>
 
             {/* Cabeçalho */}
-            <div className="flex min-w-0 items-start gap-3 sm:items-center sm:gap-3.5">
-                <div className={`flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-xl border ${
-                    theme === 'light'
-                        ? 'bg-teal-50 border-teal-200/80 text-teal-600'
-                        : 'bg-teal-950/40 border-teal-800/60 text-teal-400'
-                }`}>
-                    <LuPencil size={20} />
+            <div className="flex min-w-0 items-start gap-3 sm:items-center">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-brand-border bg-brand-soft text-brand-text">
+                    <LuPencil size={18} />
                 </div>
                 <div className="min-w-0">
-                    <h1 className={`text-xl sm:text-2xl font-bold tracking-tight break-words ${
-                        theme === 'light' ? 'text-slate-900' : 'text-white'
-                    }`}>
-                        Editar Ticket
+                    <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-text-primary break-words">
+                        Editar Chamado
                     </h1>
-                    <p className={`text-sm ${
-                        theme === 'light' ? 'text-slate-500' : 'text-slate-400'
-                    }`}>
+                    <p className="text-sm text-text-secondary">
                         Atualize os detalhes do chamado #{id?.slice(-6)}.
                     </p>
                 </div>
@@ -155,11 +131,7 @@ export default function EditTicketPage() {
 
             {/* Formulário */}
             {ticket && (
-                <div className={`rounded-2xl border p-4 sm:p-8 min-w-0 shadow-xs transition-colors ${
-                    theme === 'light'
-                        ? 'bg-white border-slate-200/90'
-                        : 'bg-slate-900/80 border-slate-800'
-                }`}>
+                <div className="min-w-0 rounded-xl border border-border-default bg-surface p-5 sm:p-6">
                     <EditTicketForm
                         ticket={ticket}
                         onTicketUpdated={handleTicketUpdated}

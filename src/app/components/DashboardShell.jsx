@@ -32,42 +32,32 @@ export default function DashboardShell({ children }) {
   }, []);
 
   return (
-    <div id="hf-shell" className={`flex h-dvh overflow-hidden transition-colors duration-200 ${
-      theme === 'light' ? 'bg-slate-50 text-slate-900' : 'bg-slate-950 text-slate-100'
-    }`}>
+    <div id="hf-shell" className="flex h-dvh overflow-hidden bg-canvas text-text-primary">
       {/* Desktop Sidebar */}
-      <aside className={`hidden md:flex w-64 shrink-0 flex-col justify-between p-6 border-r transition-colors duration-200 ${
-        theme === 'light' 
-          ? 'bg-white border-slate-200 text-slate-900' 
-          : 'bg-slate-900 border-slate-800 text-slate-100'
-      }`}>
+      <aside className="hidden md:flex w-64 shrink-0 flex-col justify-between p-5 border-r border-border-default bg-surface text-text-primary">
         <div>
-          <div className="flex items-center justify-between mb-8">
+          <div className="flex items-center justify-between mb-7">
             <Link href="/dashboard" className="flex items-center gap-2.5 group">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-600 text-white shadow-xs transition-transform duration-200 group-hover:scale-105">
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand text-white shadow-xs transition-transform duration-150 group-hover:scale-105">
                 <LuHeadphones size={17} />
               </div>
-              <span className={`text-xl font-bold tracking-tight ${
-                theme === 'light' ? 'text-slate-900' : 'text-white'
-              }`}>
+              <span className="text-lg font-bold tracking-tight text-text-primary">
                 HelpFlow
               </span>
             </Link>
             <ThemeToggle />
           </div>
-          <SidebarNav /> 
+          <SidebarNav />
         </div>
-        <div className={`border-t pt-4 ${
-          theme === 'light' ? 'border-slate-200' : 'border-slate-800'
-        }`}>
+        <div className="border-t border-border-default pt-4">
           <UserProfile />
         </div>
       </aside>
 
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0 min-h-0 overflow-hidden">
-        <MobileHeader /> 
-        <main className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-4 pb-[max(1rem,env(safe-area-inset-bottom))] md:p-8">
+        <MobileHeader />
+        <main className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-4 pb-[max(1rem,env(safe-area-inset-bottom))] md:p-7">
           {children}
         </main>
       </div>

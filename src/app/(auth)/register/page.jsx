@@ -138,11 +138,7 @@ function RegisterForm() {
 
   return (
     <div className="relative w-full max-w-lg">
-      <div
-        className={`backdrop-blur-xl border rounded-2xl shadow-xl p-6 sm:p-8 ${
-          theme === "light" ? "bg-white border-slate-200" : "bg-slate-900/90 border-slate-800"
-        }`}
-      >
+      <div className="rounded-xl border border-border-default bg-surface p-6 sm:p-8 shadow-xl">
         <div className="text-center mb-6">
           <Image
             src="/icon.png"
@@ -204,18 +200,20 @@ function RegisterForm() {
         </div>
 
         {/* Mensagem explicativa da aba */}
-        <div
-          className={`rounded-xl border p-3.5 mb-5 text-xs ${
-            theme === "light" ? "bg-slate-50 border-slate-200 text-slate-700" : "bg-slate-950/60 border-slate-800 text-slate-300"
-          }`}
-        >
+        <div className="mb-5 rounded-lg border border-border-default bg-subtle p-3 text-xs text-text-secondary">
           {accountType === "COMPANY" ? (
-            <p>
-              🏢 <strong>Conta Empresa (Atendimento / TI)</strong>: Crie o espaço de atendimento da sua organização e atenda aos chamados dos seus colaboradores.
+            <p className="flex items-start gap-2">
+              <LuBuilding2 size={15} className="mt-0.5 shrink-0 text-brand-text" aria-hidden="true" />
+              <span>
+                <strong className="text-text-primary">Conta Empresa (Atendimento / TI):</strong> Crie o espaço de atendimento da sua organização e atenda aos chamados dos seus colaboradores.
+              </span>
             </p>
           ) : (
-            <p>
-              👤 <strong>Conta Funcionário (Colaborador)</strong>: Abra e acompanhe chamados técnicos internos com total privacidade na sua empresa.
+            <p className="flex items-start gap-2">
+              <LuUserCheck size={15} className="mt-0.5 shrink-0 text-brand-text" aria-hidden="true" />
+              <span>
+                <strong className="text-text-primary">Conta Funcionário (Colaborador):</strong> Abra e acompanhe chamados técnicos internos com total privacidade na sua empresa.
+              </span>
             </p>
           )}
         </div>
@@ -264,11 +262,9 @@ function RegisterForm() {
             <div>
               <label
                 htmlFor="register-company-name"
-                className={`mb-1 block text-xs font-semibold uppercase tracking-wider ${
-                  theme === "light" ? "text-slate-700" : "text-slate-200"
-                }`}
+                className="mb-1 block text-xs font-medium text-text-secondary"
               >
-                Nome da Empresa / Organização
+                Nome da empresa / organização
               </label>
               <input
                 data-cy="register-company-name"
@@ -300,11 +296,9 @@ function RegisterForm() {
             <div>
               <label
                 htmlFor="register-company-code"
-                className={`mb-1 block text-xs font-semibold uppercase tracking-wider ${
-                  theme === "light" ? "text-slate-700" : "text-slate-200"
-                }`}
+                className="mb-1 block text-xs font-medium text-text-secondary"
               >
-                Código da Empresa
+                Código da empresa
               </label>
               <input
                 data-cy="register-company-code"
@@ -336,11 +330,9 @@ function RegisterForm() {
           <div>
             <label
               htmlFor="register-name"
-              className={`mb-1 block text-xs font-semibold uppercase tracking-wider ${
-                theme === "light" ? "text-slate-700" : "text-slate-200"
-              }`}
+              className="mb-1 block text-xs font-medium text-text-secondary"
             >
-              {accountType === "COMPANY" ? "Nome do Responsável / Administrador" : "Seu Nome Completo"}
+              {accountType === "COMPANY" ? "Nome do responsável / administrador" : "Seu nome completo"}
             </label>
             <input
               data-cy="register-name"
@@ -369,11 +361,9 @@ function RegisterForm() {
           <div>
             <label
               htmlFor="register-email"
-              className={`mb-1 block text-xs font-semibold uppercase tracking-wider ${
-                theme === "light" ? "text-slate-700" : "text-slate-200"
-              }`}
+              className="mb-1 block text-xs font-medium text-text-secondary"
             >
-              Email {accountType === "COMPANY" ? "Corporativo" : ""}
+              Email {accountType === "COMPANY" ? "corporativo" : ""}
             </label>
             <input
               data-cy="register-email"
@@ -401,9 +391,7 @@ function RegisterForm() {
           <div>
             <label
               htmlFor="register-password"
-              className={`mb-1 block text-xs font-semibold uppercase tracking-wider ${
-                theme === "light" ? "text-slate-700" : "text-slate-200"
-              }`}
+              className="mb-1 block text-xs font-medium text-text-secondary"
             >
               Senha
             </label>
@@ -437,9 +425,7 @@ function RegisterForm() {
           <div>
             <label
               htmlFor="register-confirm-password"
-              className={`mb-1 block text-xs font-semibold uppercase tracking-wider ${
-                theme === "light" ? "text-slate-700" : "text-slate-200"
-              }`}
+              className="mb-1 block text-xs font-medium text-text-secondary"
             >
               Confirmar senha
             </label>

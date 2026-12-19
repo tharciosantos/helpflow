@@ -11,7 +11,7 @@ Uma empresa contrata o mesmo sistema de suporte de outra, e os dados das duas n�
 
 **Projeto pessoal de portfólio**, publicado e consumido por quem abre o link.
 
-![Dashboard da Empresa / TI no tema claro, com fila de chamados e resumo geral](./docs/screenshots/04-dashboard-empresa-ti.png)
+![Dashboard da Empresa / TI no tema escuro, com fila de chamados, filtros unificados e resumo geral](./docs/screenshots/04-dashboard-empresa-ti.png)
 
 ---
 
@@ -22,7 +22,7 @@ Uma empresa contrata o mesmo sistema de suporte de outra, e os dados das duas n�
 | Visão | Conta | O que mostra |
 |---|---|---|
 | **Empresa / TI** (`AGENT`) | `agent.demo@helpflow.com` | Fila geral da organização, métricas, triagem (status, prioridade, responsável) e membros para atribuição |
-| **Funcionário** (`CLIENT`) | `client.demo@helpflow.com` | Abertura de chamado e histórico **só dos próprios** tickets |
+| **Funcionário** (`CLIENT`) | `client.demo@helpflow.com` | Abertura de chamado e histórico **só dos próprios** chamados |
 
 A senha das duas contas é `Demo@123456` — ela aparece no bundle da tela de login porque é uma conta de demonstração, e o seed a define só na criação, sem sobrescrever uma senha já alterada.
 
@@ -38,9 +38,9 @@ As duas imagens são o mesmo projeto visto pelos dois papéis: à esquerda, o `C
 
 O cadastro tem os dois lados do multi-tenant: criar o espaço da empresa (que recebe o código de convite) ou entrar com o código de uma empresa existente, como conta que nasce pendente até um `AGENT` aprovar.
 
-![Cadastro como empresa e como funcionário, lado a lado](./docs/screenshots/02-cadastro-multitenant.png)
+![Cadastro multi-tenant: criar espaço da empresa ou entrar por código de convite](./docs/screenshots/02-cadastro-multitenant.png)
 
-As capturas usam a empresa fictícia `DEMO-2026` e os nomes "Suporte HelpFlow (Demo)" / "Colaborador Demo".
+As capturas usam a empresa fictícia `DEMO-2026` ("HelpFlow Corporativo (Demo)") e as contas "Agente Demo" / "Cliente Demo".
 
 > O app tem tema claro e escuro nativos; o tema escuro é o padrão e ambos são renderizados no servidor, sem FOUC.
 
@@ -130,6 +130,7 @@ Quem se cadastra com o código de uma empresa nasce `PENDING`: o login recusa e 
 
 - **Sino com polling de 30s**, para atribuição, comentário e mudança de status.
 - **Painel responsivo** — bottom-sheet no mobile, flyout no desktop.
+- **Design system** com tokens semânticos em Tailwind CSS 4 e fonte Geist.
 - **Tema claro/escuro** persistido em cookie e renderizado no servidor, sem FOUC.
 - **Acessibilidade** — rótulos semânticos, foco visível, focus trap nos painéis e respeito a `prefers-reduced-motion`.
 
@@ -284,9 +285,9 @@ CI em dois jobs: **lint + unit** em Node 22; **Cypress** com banco, migrations e
 src/
 ├── app/
 │   ├── (auth)/              # login, cadastro, recuperação de senha
-│   ├── (dashboard)/         # dashboard, criação, edição e detalhes de tickets
+│   ├── (dashboard)/         # dashboard, criação, edição e detalhes de chamados
 │   ├── api/                 # Route Handlers REST
-│   └── components/          # TicketList, EditTicketForm, ThemeToggle, NotificationBell...
+│   └── components/          # ui/ (Button, Input, Card, Alert), TicketList, EditTicketForm, NotificationBell...
 ├── lib/
 │   ├── __tests__/           # 26 suítes unitárias
 │   ├── auth.js              # NextAuth, tokenVersion

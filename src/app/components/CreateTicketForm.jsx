@@ -48,22 +48,16 @@ export default function CreateTicketForm({ onTicketCreated }) {
   return (
     <form
       onSubmit={handleSubmit}
-      className={`rounded-2xl border p-4 sm:p-8 min-w-0 shadow-xs transition-colors ${
-        theme === 'light'
-          ? 'bg-white border-slate-200/90'
-          : 'bg-slate-900/80 border-slate-800'
-      }`}
+      className="min-w-0 rounded-xl border border-border-default bg-surface p-5 sm:p-6"
     >
-      <div className="space-y-5">
+      <div className="space-y-4">
         {/* Título */}
         <div>
           <label
             htmlFor="title"
-            className={`block text-xs font-bold uppercase tracking-wider mb-1.5 ${
-              theme === 'light' ? 'text-slate-700' : 'text-slate-300'
-            }`}
+            className="mb-1.5 block text-xs font-medium text-text-secondary"
           >
-            Título do Chamado <span className="text-red-500">*</span>
+            Título do chamado <span className="text-red-500">*</span>
           </label>
           <input
             data-cy="ticket-create-title"
@@ -76,13 +70,9 @@ export default function CreateTicketForm({ onTicketCreated }) {
             minLength={5}
             maxLength={100}
             placeholder="Ex: Erro ao emitir relatório mensal no dashboard"
-            className={`block w-full rounded-xl border px-3.5 py-2.5 text-sm transition focus:outline-none focus:ring-2 ${
-              theme === 'light'
-                ? 'bg-white border-slate-300 text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:ring-emerald-400/20'
-                : 'bg-slate-800/60 border-slate-700 text-white placeholder:text-slate-500 focus:bg-slate-800 focus:border-emerald-400 focus:ring-emerald-400/20'
-            }`}
+            className="h-10 w-full rounded-lg border border-border-strong bg-subtle px-3 text-sm text-text-primary placeholder:text-text-muted transition-colors focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
           />
-          <p className={`mt-1 text-xs ${theme === 'light' ? 'text-slate-400' : 'text-slate-500'}`}>
+          <p className="mt-1 text-xs text-text-muted">
             Mínimo de 5 caracteres.
           </p>
         </div>
@@ -91,11 +81,9 @@ export default function CreateTicketForm({ onTicketCreated }) {
         <div>
           <label
             htmlFor="description"
-            className={`block text-xs font-bold uppercase tracking-wider mb-1.5 ${
-              theme === 'light' ? 'text-slate-700' : 'text-slate-300'
-            }`}
+            className="mb-1.5 block text-xs font-medium text-text-secondary"
           >
-            Descrição Detalhada <span className="text-red-500">*</span>
+            Descrição detalhada <span className="text-red-500">*</span>
           </label>
           <textarea
             data-cy="ticket-create-description"
@@ -106,23 +94,17 @@ export default function CreateTicketForm({ onTicketCreated }) {
             onChange={(e) => setDescription(e.target.value)}
             required
             placeholder="Explique o problema, comportamento esperado ou passos para reproduzir..."
-            className={`block w-full rounded-xl border px-3.5 py-2.5 text-sm leading-relaxed transition focus:outline-none focus:ring-2 ${
-              theme === 'light'
-                ? 'bg-white border-slate-300 text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:ring-emerald-400/20'
-                : 'bg-slate-800/60 border-slate-700 text-white placeholder:text-slate-500 focus:bg-slate-800 focus:border-emerald-400 focus:ring-emerald-400/20'
-            }`}
+            className="w-full rounded-lg border border-border-strong bg-subtle px-3 py-2.5 text-sm leading-relaxed text-text-primary placeholder:text-text-muted transition-colors focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
           />
         </div>
 
-        {/* Prioridade */}
+        {/* Prioridade — sem `block` para evitar quebra da seta nativa */}
         <div>
           <label
             htmlFor="priority"
-            className={`block text-xs font-bold uppercase tracking-wider mb-1.5 ${
-              theme === 'light' ? 'text-slate-700' : 'text-slate-300'
-            }`}
+            className="mb-1.5 block text-xs font-medium text-text-secondary"
           >
-            Nível de Prioridade
+            Nível de prioridade
           </label>
           <select
             data-cy="ticket-create-priority"
@@ -130,11 +112,7 @@ export default function CreateTicketForm({ onTicketCreated }) {
             name="priority"
             value={priority}
             onChange={(e) => setPriority(e.target.value)}
-            className={`block w-full rounded-xl border px-3.5 py-2.5 text-sm font-medium transition focus:outline-none focus:ring-2 ${
-              theme === 'light'
-                ? 'bg-white border-slate-300 text-slate-900 focus:border-emerald-500 focus:ring-emerald-400/20'
-                : 'bg-slate-800/60 border-slate-700 text-white focus:bg-slate-800 focus:border-emerald-400 focus:ring-emerald-400/20'
-            }`}
+            className="w-full rounded-lg border border-border-strong bg-subtle px-3 py-2.5 text-sm font-medium text-text-primary transition-colors focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
           >
             <option value="LOW">Baixa - Dúvidas e solicitações gerais</option>
             <option value="MEDIUM">Média - Problema que não impede a operação</option>
@@ -145,12 +123,12 @@ export default function CreateTicketForm({ onTicketCreated }) {
       </div>
 
       {/* Ações */}
-      <div className="mt-8 flex flex-col sm:flex-row items-center gap-3">
+      <div className="mt-6 flex flex-col sm:flex-row items-center gap-3">
         <button
           data-cy="ticket-create-submit"
           type="submit"
           disabled={loading}
-          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-3 text-sm font-semibold shadow-xs transition active:scale-[0.99] disabled:opacity-50"
+          className="inline-flex h-10 w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-brand px-5 text-sm font-medium text-white shadow-xs transition-colors hover:bg-brand-hover disabled:opacity-50"
         >
           <LuSend size={15} />
           {loading ? 'Criando chamado...' : 'Criar Chamado'}
@@ -161,10 +139,10 @@ export default function CreateTicketForm({ onTicketCreated }) {
         <div
           role="status"
           aria-live="polite"
-          className={`mt-4 rounded-xl border p-3 text-sm flex items-center gap-2 ${
+          className={`mt-4 flex items-center gap-2 rounded-lg border p-3 text-sm ${
             statusMessage.startsWith('Erro')
-              ? (theme === 'light' ? 'bg-red-50 border-red-200 text-red-700' : 'bg-red-950/40 border-red-900/60 text-red-300')
-              : (theme === 'light' ? 'bg-emerald-50 border-emerald-200 text-emerald-800' : 'bg-emerald-950/40 border-emerald-900/60 text-emerald-300')
+              ? 'border-red-500/30 bg-red-500/10 text-red-700 dark:text-red-300'
+              : 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
           }`}
         >
           {statusMessage.startsWith('Erro') ? <LuCircleAlert size={18} /> : <LuCircleCheck size={18} />}

@@ -166,10 +166,8 @@ export default function EditTicketForm({ ticket, onTicketUpdated, isAgent = fals
 
             {/* TÍTULO */}
             <div>
-                <label htmlFor="title" className={`block text-xs font-bold uppercase tracking-wider mb-1.5 ${
-                    theme === 'light' ? 'text-slate-700' : 'text-slate-300'
-                }`}>
-                    Título do Chamado <span className="text-red-500">*</span>
+                <label htmlFor="title" className="mb-1.5 block text-xs font-medium text-text-secondary">
+                    Título do chamado <span className="text-red-500">*</span>
                 </label>
                 <input
                     data-cy="ticket-edit-title"
@@ -178,46 +176,34 @@ export default function EditTicketForm({ ticket, onTicketUpdated, isAgent = fals
                     name="title"
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
-                    className={`block w-full rounded-xl border px-3.5 py-2.5 text-sm transition focus:outline-none focus:ring-2 ${
-                        theme === 'light'
-                            ? 'bg-white border-slate-300 text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:ring-emerald-400/20'
-                            : 'bg-slate-800/60 border-slate-700 text-white placeholder:text-slate-500 focus:bg-slate-800 focus:border-emerald-400 focus:ring-emerald-400/20'
-                    }`}
+                    className="h-10 w-full rounded-lg border border-border-strong bg-subtle px-3 text-sm text-text-primary placeholder:text-text-muted transition-colors focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
                     required
                 />
             </div>
 
             {/* DESCRIÇÃO */}
             <div>
-                <label htmlFor="description" className={`block text-xs font-bold uppercase tracking-wider mb-1.5 ${
-                    theme === 'light' ? 'text-slate-700' : 'text-slate-300'
-                }`}>
-                    Descrição do Problema <span className="text-red-500">*</span>
+                <label htmlFor="description" className="mb-1.5 block text-xs font-medium text-text-secondary">
+                    Descrição do problema <span className="text-red-500">*</span>
                 </label>
                 <textarea
                     data-cy="ticket-edit-description"
                     id="description"
                     name="description"
-                    rows="5"
+                    rows={4}
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
-                    className={`block w-full rounded-xl border px-3.5 py-2.5 text-sm leading-relaxed transition focus:outline-none focus:ring-2 ${
-                        theme === 'light'
-                            ? 'bg-white border-slate-300 text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:ring-emerald-400/20'
-                            : 'bg-slate-800/60 border-slate-700 text-white placeholder:text-slate-500 focus:bg-slate-800 focus:border-emerald-400 focus:ring-emerald-400/20'
-                    }`}
+                    className="w-full rounded-lg border border-border-strong bg-subtle px-3 py-2.5 text-sm leading-relaxed text-text-primary placeholder:text-text-muted transition-colors focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
                     required
                 ></textarea>
             </div>
 
-            {/* STATUS + PRIORIDADE + RESPONSÁVEL lado a lado em telas maiores */}
+            {/* STATUS + PRIORIDADE + RESPONSÁVEL — selects sem `block` */}
             {isAgent && (
                 <div className="space-y-4">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                         <div>
-                            <label htmlFor="status" className={`block text-xs font-bold uppercase tracking-wider mb-1.5 ${
-                                theme === 'light' ? 'text-slate-700' : 'text-slate-300'
-                            }`}>
+                            <label htmlFor="status" className="mb-1.5 block text-xs font-medium text-text-secondary">
                                 Status
                             </label>
                             <select
@@ -225,11 +211,7 @@ export default function EditTicketForm({ ticket, onTicketUpdated, isAgent = fals
                                 id="status"
                                 value={status}
                                 onChange={(e) => setStatus(e.target.value)}
-                                className={`block w-full rounded-xl border px-3.5 py-2.5 text-sm font-medium transition focus:outline-none focus:ring-2 ${
-                                    theme === 'light'
-                                        ? 'bg-white border-slate-300 text-slate-900 focus:border-emerald-500 focus:ring-emerald-400/20'
-                                        : 'bg-slate-800/60 border-slate-700 text-white focus:bg-slate-800 focus:border-emerald-400 focus:ring-emerald-400/20'
-                                }`}
+                                className="w-full rounded-lg border border-border-strong bg-subtle px-3 py-2.5 text-sm font-medium text-text-primary transition-colors focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
                             >
                                 <option value="OPEN">Aberto</option>
                                 <option value="IN_PROGRESS">Em Progresso</option>
@@ -238,9 +220,7 @@ export default function EditTicketForm({ ticket, onTicketUpdated, isAgent = fals
                         </div>
 
                         <div>
-                            <label htmlFor="priority" className={`block text-xs font-bold uppercase tracking-wider mb-1.5 ${
-                                theme === 'light' ? 'text-slate-700' : 'text-slate-300'
-                            }`}>
+                            <label htmlFor="priority" className="mb-1.5 block text-xs font-medium text-text-secondary">
                                 Prioridade
                             </label>
                             <select
@@ -248,11 +228,7 @@ export default function EditTicketForm({ ticket, onTicketUpdated, isAgent = fals
                                 id="priority"
                                 value={priority}
                                 onChange={(e) => setPriority(e.target.value)}
-                                className={`block w-full rounded-xl border px-3.5 py-2.5 text-sm font-medium transition focus:outline-none focus:ring-2 ${
-                                    theme === 'light'
-                                        ? 'bg-white border-slate-300 text-slate-900 focus:border-emerald-500 focus:ring-emerald-400/20'
-                                        : 'bg-slate-800/60 border-slate-700 text-white focus:bg-slate-800 focus:border-emerald-400 focus:ring-emerald-400/20'
-                                }`}
+                                className="w-full rounded-lg border border-border-strong bg-subtle px-3 py-2.5 text-sm font-medium text-text-primary transition-colors focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
                             >
                                 <option value="LOW">Baixa</option>
                                 <option value="MEDIUM">Média</option>
@@ -263,21 +239,15 @@ export default function EditTicketForm({ ticket, onTicketUpdated, isAgent = fals
                     </div>
 
                     <div>
-                        <label htmlFor="agentId" className={`block text-xs font-bold uppercase tracking-wider mb-1.5 ${
-                            theme === 'light' ? 'text-slate-700' : 'text-slate-300'
-                        }`}>
-                            Responsável pelo Chamado
+                        <label htmlFor="agentId" className="mb-1.5 block text-xs font-medium text-text-secondary">
+                            Responsável pelo chamado
                         </label>
                         <select
                             data-cy="ticket-edit-agent"
                             id="agentId"
                             value={agentId}
                             onChange={(e) => setAgentId(e.target.value)}
-                            className={`block w-full rounded-xl border px-3.5 py-2.5 text-sm font-medium transition focus:outline-none focus:ring-2 ${
-                                theme === 'light'
-                                    ? 'bg-white border-slate-300 text-slate-900 focus:border-emerald-500 focus:ring-emerald-400/20'
-                                    : 'bg-slate-800/60 border-slate-700 text-white focus:bg-slate-800 focus:border-emerald-400 focus:ring-emerald-400/20'
-                            }`}
+                            className="w-full rounded-lg border border-border-strong bg-subtle px-3 py-2.5 text-sm font-medium text-text-primary transition-colors focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
                         >
                             <option value="">Não atribuído</option>
                             {agents.map((member) => (
@@ -288,46 +258,76 @@ export default function EditTicketForm({ ticket, onTicketUpdated, isAgent = fals
                         </select>
                     </div>
 
-                                        <div className="grid gap-4 sm:grid-cols-2">
+                    <div className="grid gap-3.5 sm:grid-cols-2">
                         <div>
-                            <label htmlFor="dueDate" className={`block text-xs font-bold uppercase tracking-wider mb-1.5 ${theme === 'light' ? 'text-slate-700' : 'text-slate-300'}`}>Data do prazo</label>
-                            <input data-cy="ticket-edit-duedate" type="date" id="dueDate" value={dueDate} min={todayStr} onChange={(e) => { setDueDate(e.target.value); setDueDirty(true); }} className={`block w-full rounded-xl border px-3.5 py-2.5 text-sm transition focus:outline-none focus:ring-2 ${theme === 'light' ? 'bg-white border-slate-300 text-slate-900 focus:border-emerald-500 focus:ring-emerald-400/20' : 'bg-slate-800/60 border-slate-700 text-white focus:bg-slate-800 focus:border-emerald-400 focus:ring-emerald-400/20'}`} />
+                            <label htmlFor="dueDate" className="mb-1.5 block text-xs font-medium text-text-secondary">Data do prazo</label>
+                            <input
+                                data-cy="ticket-edit-duedate"
+                                type="date"
+                                id="dueDate"
+                                value={dueDate}
+                                min={todayStr}
+                                onChange={(e) => { setDueDate(e.target.value); setDueDirty(true); }}
+                                className="h-10 w-full rounded-lg border border-border-strong bg-subtle px-3 text-sm text-text-primary transition-colors focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                            />
                         </div>
                         <div>
-                            <label htmlFor="dueTime" className={`block text-xs font-bold uppercase tracking-wider mb-1.5 ${theme === 'light' ? 'text-slate-700' : 'text-slate-300'}`}>Hora do prazo</label>
-                            <select data-cy="ticket-edit-duetime" id="dueTime" value={dueTime} onChange={(e) => { setDueTime(e.target.value); setDueDirty(true); }} className={`block w-full rounded-xl border px-3.5 py-2.5 text-sm transition focus:outline-none focus:ring-2 ${theme === 'light' ? 'bg-white border-slate-300 text-slate-900 focus:border-emerald-500 focus:ring-emerald-400/20' : 'bg-slate-800/60 border-slate-700 text-white focus:bg-slate-800 focus:border-emerald-400 focus:ring-emerald-400/20'}`}>
+                            <label htmlFor="dueTime" className="mb-1.5 block text-xs font-medium text-text-secondary">Hora do prazo</label>
+                            <select
+                                data-cy="ticket-edit-duetime"
+                                id="dueTime"
+                                value={dueTime}
+                                onChange={(e) => { setDueTime(e.target.value); setDueDirty(true); }}
+                                className="w-full rounded-lg border border-border-strong bg-subtle px-3 py-2.5 text-sm text-text-primary transition-colors focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                            >
                                 <option value="">Sem hora definida</option>
                                 {timeOptions.map((t) => (<option key={t} value={t}>{t}</option>))}
                             </select>
                         </div>
                     </div>
-                    {dueSummary && (<p data-cy="ticket-edit-due-summary" className={`mt-2 rounded-lg px-3 py-2 text-xs font-medium ${dueDirty && isPastDue ? (theme === 'light' ? 'bg-red-50 text-red-700' : 'bg-red-950/40 text-red-300') : (theme === 'light' ? 'bg-emerald-50 text-emerald-700' : 'bg-emerald-950/40 text-emerald-300')}`}>{dueDirty && isPastDue ? `Data no passado — escolha hoje ou uma data futura.` : `Prazo: ${dueSummary}`}</p>)}
-                    <div className="mt-2 flex flex-wrap gap-1.5">
-                        <button type="button" data-cy="chip-amanha" onClick={() => { const b = new Date(); b.setDate(b.getDate() + 1); setDueDate(b.getFullYear() + '-' + pad2(b.getMonth() + 1) + '-' + pad2(b.getDate())); if (!dueTime) setDueTime('09:00'); setDueDirty(true); }} className={`rounded-lg border px-2.5 py-1 text-xs font-semibold transition ${theme === 'light' ? 'border-slate-300 bg-slate-50 text-slate-600 hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-300' : 'border-slate-700 bg-slate-800/60 text-slate-300 hover:bg-emerald-950/40 hover:text-emerald-300 hover:border-emerald-800'}`}>Amanhã</button>
+                    {dueSummary && (
+                        <p
+                            data-cy="ticket-edit-due-summary"
+                            className={`rounded-lg border px-3 py-2 text-xs font-medium ${
+                                dueDirty && isPastDue
+                                    ? 'border-red-500/30 bg-red-500/10 text-red-700 dark:text-red-300'
+                                    : 'border-brand-border bg-brand-soft text-brand-text'
+                            }`}
+                        >
+                            {dueDirty && isPastDue ? 'Data no passado — escolha hoje ou uma data futura.' : `Prazo: ${dueSummary}`}
+                        </p>
+                    )}
+                    <div className="flex flex-wrap gap-1.5">
+                        <button
+                            type="button"
+                            data-cy="chip-amanha"
+                            onClick={() => { const b = new Date(); b.setDate(b.getDate() + 1); setDueDate(b.getFullYear() + '-' + pad2(b.getMonth() + 1) + '-' + pad2(b.getDate())); if (!dueTime) setDueTime('09:00'); setDueDirty(true); }}
+                            className="rounded-md border border-border-strong bg-subtle px-2.5 py-1 text-xs font-medium text-text-secondary transition-colors hover:border-brand-border hover:bg-brand-soft hover:text-brand-text"
+                        >
+                            Amanhã
+                        </button>
                     </div>
-<div className="flex items-end pb-1">
-                            <label className="inline-flex cursor-pointer items-center gap-2 text-sm">
-                                <input
-                                    data-cy="ticket-edit-recalc"
-                                    type="checkbox"
-                                    checked={recalcDue}
-                                    onChange={(e) => setRecalcDue(e.target.checked)}
-                                    className="h-4 w-4 rounded accent-emerald-600"
-                                />
-                                <span className={theme === 'light' ? 'text-slate-700' : 'text-slate-300'}>
-                                    Recalcular prazo ao trocar a prioridade
-                                </span>
-                            </label>
-                        </div>
+                    <div className="flex items-end pb-1">
+                        <label className="inline-flex cursor-pointer items-center gap-2 text-sm text-text-secondary">
+                            <input
+                                data-cy="ticket-edit-recalc"
+                                type="checkbox"
+                                checked={recalcDue}
+                                onChange={(e) => setRecalcDue(e.target.checked)}
+                                className="h-4 w-4 rounded accent-emerald-600"
+                            />
+                            <span>Recalcular prazo ao trocar a prioridade</span>
+                        </label>
                     </div>
+                </div>
             )}
 
-            <div className="mt-8 flex justify-end">
+            <div className="pt-2 flex justify-end">
                 <button
                     data-cy="ticket-edit-submit"
                     type="submit"
                     disabled={loading || (dueDirty && isPastDue)}
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-2.5 text-sm font-semibold shadow-xs transition active:scale-[0.99] disabled:opacity-50"
+                    className="inline-flex h-10 w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-brand px-5 text-sm font-medium text-white shadow-xs transition-colors hover:bg-brand-hover disabled:opacity-50"
                 >
                     {loading ? 'Salvando...' : 'Salvar Alterações'}
                 </button>
