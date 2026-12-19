@@ -530,7 +530,7 @@ export default function TicketDetailsPage() {
                                 className="inline-flex h-9 items-center gap-2 rounded-lg border border-red-500/30 bg-red-500/10 px-3.5 text-sm font-medium text-red-600 dark:text-red-400 transition-colors hover:bg-red-600 hover:text-white hover:border-red-600 disabled:opacity-50 disabled:cursor-not-allowed"
                             >
                                 <LuTrash2 size={15} />
-                                {isDeleting ? 'Excluindo...' : 'Excluir chamado'}
+                                {isDeleting ? 'Removendo...' : 'Remover chamado'}
                             </button>
                         )}
                     </div>
