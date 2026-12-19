@@ -307,9 +307,7 @@ export default function NotificationBell({ variant = 'nav' }) {
             aria-label="Notificações"
             data-cy="notification-dropdown"
             style={panelStyle || { visibility: 'hidden' }}
-            className={`animate-notification-in flex flex-col overflow-hidden rounded-2xl border shadow-2xl ring-1 ring-black/5 sm:pb-0 dark:ring-white/10 ${
-              isLight ? 'bg-white border-slate-200' : 'bg-slate-900 border-slate-700'
-            }`}
+            className="animate-notification-in flex flex-col overflow-hidden rounded-xl border border-border-strong bg-surface shadow-2xl ring-1 ring-black/10 dark:ring-white/10"
           >
             <div className={`flex shrink-0 items-center justify-between gap-2 border-b px-4 py-3.5 ${
               isLight ? 'border-slate-200 bg-slate-50/70' : 'border-slate-800 bg-slate-950/30'

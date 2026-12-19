@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { LuPause, LuPlay } from "react-icons/lu";
 import {
     createScope,
     createTimeline,
@@ -156,7 +157,7 @@ export default function DemoTicketFlow({ theme = "dark" }) {
             aria-labelledby="demo-ticket-title"
         >
             <div
-                className="absolute -inset-6 rounded-full bg-teal-500/10 blur-3xl"
+                className="absolute -inset-6 rounded-full bg-emerald-500/10 blur-3xl"
                 aria-hidden="true"
             />
 
@@ -206,7 +207,7 @@ export default function DemoTicketFlow({ theme = "dark" }) {
 
                     <span
                         data-ticket-badge
-                        className={`rounded-full px-2.5 py-0.5 text-xs font-semibold transition-all duration-500 ${statusesWithBadges[currentStep].badgeClasses}`}
+                        className={`rounded-full px-2.5 py-0.5 text-xs font-semibold transition-colors duration-150 ${statusesWithBadges[currentStep].badgeClasses}`}
                         role="status"
                         aria-live="polite"
                         aria-atomic="true"
@@ -240,24 +241,24 @@ export default function DemoTicketFlow({ theme = "dark" }) {
                                     key={status.code}
                                     data-flow-step
                                     aria-current={isCurrent ? "step" : undefined}
-                                    className={`flex items-center gap-2.5 text-xs sm:text-sm transition-all duration-500 ${
+                                    className={`flex items-center gap-2.5 text-xs sm:text-sm transition-colors duration-150 ${
                                         isCurrent || isCompleted
                                             ? theme === "light"
                                                 ? "text-slate-900 font-medium"
                                                 : "text-white font-medium"
                                             : theme === "light"
-                                                ? "text-slate-400"
-                                                : "text-slate-600"
+                                                ? "text-slate-500"
+                                                : "text-slate-400"
                                     }`}
                                 >
                                     <span
-                                        className={`h-2.5 w-2.5 rounded-full transition-all duration-500 ${isCurrent
+                                        className={`h-2.5 w-2.5 rounded-full transition-colors duration-150 ${isCurrent
                                             ? "bg-emerald-600 ring-4 ring-emerald-500/20 dark:bg-emerald-400 dark:ring-emerald-400/20 scale-110"
                                             : isCompleted
                                                 ? "bg-emerald-400 dark:bg-emerald-600"
                                                 : theme === "light"
                                                     ? "bg-slate-300"
-                                                    : "bg-slate-700"
+                                                    : "bg-slate-600"
                                             }`}
                                     />
 
@@ -296,40 +297,27 @@ export default function DemoTicketFlow({ theme = "dark" }) {
             {/* Controle de Animação (oculto quando o movimento é reduzido) */}
             {canAnimate && (
                 <button
+                    type="button"
                     onClick={(e) => {
                         e.stopPropagation();
                         toggleAnimation();
                     }}
-                    className={`relative z-10 mx-auto mt-3 flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-all focus:outline-none focus:ring-2 focus:ring-emerald-400/30 ${
+                    className={`relative z-10 mx-auto mt-3 flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500 ${
                         theme === "light"
-                            ? "border-slate-300 bg-white text-slate-700 hover:border-emerald-400 hover:text-emerald-600"
-                            : "border-slate-700 bg-slate-800/80 text-slate-300 hover:border-slate-500 hover:bg-slate-800 hover:text-slate-100"
+                            ? "border-slate-300 bg-white text-slate-700 hover:border-emerald-500 hover:text-emerald-700"
+                            : "border-slate-700 bg-slate-900 text-slate-200 hover:border-slate-500 hover:bg-slate-800 hover:text-white"
                     }`}
                     aria-label={isPaused ? "Retomar animação" : "Pausar animação"}
                     aria-pressed={isPaused}
                 >
                     {isPaused ? (
                         <>
-                            <svg
-                                className="h-4 w-4"
-                                fill="currentColor"
-                                viewBox="0 0 20 20"
-                                aria-hidden="true"
-                            >
-                                <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z" />
-                            </svg>
+                            <LuPlay size={14} aria-hidden="true" />
                             <span>Retomar</span>
                         </>
                     ) : (
                         <>
-                            <svg
-                                className="h-4 w-4"
-                                fill="currentColor"
-                                viewBox="0 0 20 20"
-                                aria-hidden="true"
-                            >
-                                <path d="M5.75 3a.75.75 0 00-.75.75v12.5c0 .414.336.75.75.75h1.5a.75.75 0 00.75-.75V3.75A.75.75 0 007.25 3h-1.5zM12.75 3a.75.75 0 00-.75.75v12.5c0 .414.336.75.75.75h1.5a.75.75 0 00.75-.75V3.75a.75.75 0 00-.75-.75h-1.5z" />
-                            </svg>
+                            <LuPause size={14} aria-hidden="true" />
                             <span>Pausar</span>
                         </>
                     )}

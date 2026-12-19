@@ -2,29 +2,73 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-@theme {
+@theme inline {
   /* Mapeamento das variáveis do Next.js/Geist */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 
-  /* Cores personalizadas Esmeralda com Neutros */
-  --color-primary: #059669;
+  /* Tokens semânticos do Design System */
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-subtle: var(--bg-subtle);
+  --color-hover: var(--bg-hover);
+  --color-border-default: var(--border-default);
+  --color-border-strong: var(--border-strong);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+
+  /* Cores de marca (Emerald) */
+  --color-primary: var(--brand-solid);
   --color-secondary: #10b981;
+  --color-brand: var(--brand-solid);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-text: var(--brand-text);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-border: var(--brand-border);
 }
 
-/* Tema escuro (suave e refinado em slate escuro) */
+/* Tema escuro (padrão Precision SaaS) */
 :root {
-  --background: #0b1120;
+  --background: #090d16;
   --foreground: #f8fafc;
+  --bg-canvas: #090d16;
+  --bg-surface: #111827;
+  --bg-subtle: #161f30;
+  --bg-hover: #1e293b;
+  --border-default: #1f2937;
+  --border-strong: #334155;
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #8b9bb4;
+  --brand-solid: #059669;
+  --brand-hover: #047857;
+  --brand-text: #34d399;
+  --brand-soft: rgba(16, 185, 129, 0.12);
+  --brand-border: rgba(16, 185, 129, 0.30);
   color-scheme: dark;
 }
 
-/* Tema claro (off-white limpo e descansado) */
+/* Tema claro (limpo e alto contraste) */
 :root.light {
   --background: #f8fafc;
   --foreground: #0f172a;
+  --bg-canvas: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f1f5f9;
+  --bg-hover: #e2e8f0;
+  --border-default: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --brand-solid: #059669;
+  --brand-hover: #047857;
+  --brand-text: #047857;
+  --brand-soft: #ecfdf5;
+  --brand-border: #a7f3d0;
   color-scheme: light;
 }
 
@@ -32,7 +76,6 @@ body {
   background-color: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
-  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 /* ——— Responsivo mobile: hardening global ——— */

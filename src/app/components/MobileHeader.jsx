@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { HiMenu, HiX } from 'react-icons/hi';
+import { LuMenu, LuX } from 'react-icons/lu';
 import SidebarNav from './SidebarNav';
 import NotificationBell from './NotificationBell';
 import UserProfile from './UserProfile';
@@ -64,14 +64,8 @@ export default function MobileHeader() {
 
   return (
     <>
-      <header className={`md:hidden sticky top-0 z-40 px-4 py-3 flex justify-between items-center gap-2 border-b transition-colors [padding-top:max(0.75rem,env(safe-area-inset-top))] ${
-        theme === 'light'
-          ? 'bg-white border-slate-200 text-slate-900'
-          : 'bg-slate-900 border-slate-800 text-white'
-      }`}>
-        <Link href="/dashboard" data-cy="mobile-header-dashboard-link" className={`min-w-0 truncate text-lg font-bold tracking-tight ${
-          theme === 'light' ? 'text-slate-900' : 'text-white'
-        }`}>
+      <header className="md:hidden sticky top-0 z-40 px-4 py-3 flex justify-between items-center gap-2 border-b border-border-default bg-surface text-text-primary [padding-top:max(0.75rem,env(safe-area-inset-top))]">
+        <Link href="/dashboard" data-cy="mobile-header-dashboard-link" className="min-w-0 truncate text-lg font-bold tracking-tight text-text-primary">
           HelpFlow
         </Link>
         <div className="flex shrink-0 items-center gap-1.5">
@@ -82,12 +76,12 @@ export default function MobileHeader() {
             type="button"
             data-cy="mobile-menu-open"
             onClick={() => setIsSidebarOpen(true)}
-            className={`${theme === 'light' ? 'text-slate-700 hover:text-slate-900' : 'text-slate-300 hover:text-white'} rounded-lg p-2 -m-1 min-h-[44px] min-w-[44px] inline-flex items-center justify-center`}
+            className="text-text-secondary hover:text-text-primary rounded-lg p-2 -m-1 min-h-[44px] min-w-[44px] inline-flex items-center justify-center"
             aria-label="Abrir menu"
             aria-expanded={isSidebarOpen}
             aria-controls="mobile-nav-drawer"
           >
-            <HiMenu size={24} />
+            <LuMenu size={22} />
           </button>
         </div>
       </header>
@@ -126,7 +120,7 @@ export default function MobileHeader() {
                   className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg -m-1 p-2 ${theme === 'light' ? 'text-slate-500 hover:text-slate-900' : 'text-slate-400 hover:text-white'}`}
                   aria-label="Fechar menu"
                 >
-                  <HiX size={24} />
+                  <LuX size={22} />
                 </button>
               </div>
               <div onClick={closeDrawer}>

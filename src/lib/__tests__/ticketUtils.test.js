@@ -34,24 +34,24 @@ describe('getStatusDisplayNamePT', () => {
 // getStatusBadgeClasses
 // ─────────────────────────────────────────────
 describe('getStatusBadgeClasses', () => {
-    it('deve retornar classes verdes para OPEN', () => {
+    it('deve retornar classes emerald para OPEN', () => {
         const classes = getStatusBadgeClasses('OPEN');
-        expect(classes).toContain('green');
+        expect(classes).toContain('emerald');
     });
 
-    it('deve retornar classes amarelas para IN_PROGRESS', () => {
+    it('deve retornar classes amber para IN_PROGRESS', () => {
         const classes = getStatusBadgeClasses('IN_PROGRESS');
-        expect(classes).toContain('yellow');
+        expect(classes).toContain('amber');
     });
 
-    it('deve retornar classes cinzas para CLOSED', () => {
+    it('deve retornar classes slate para CLOSED', () => {
         const classes = getStatusBadgeClasses('CLOSED');
-        expect(classes).toContain('gray');
+        expect(classes).toContain('slate');
     });
 
-    it('deve retornar classes padrão (cinza) para status desconhecido', () => {
+    it('deve retornar classes padrão (slate) para status desconhecido', () => {
         const classes = getStatusBadgeClasses('QUALQUER_COISA');
-        expect(classes).toContain('gray');
+        expect(classes).toContain('slate');
     });
 
     it('deve retornar uma string não vazia para qualquer entrada', () => {
@@ -85,9 +85,9 @@ describe('getPriorityBadge', () => {
         expect(label).toBe('Urgente');
     });
 
-    it('deve retornar classes verdes para LOW', () => {
+    it('deve retornar classes slate para LOW', () => {
         const { classes } = getPriorityBadge('LOW');
-        expect(classes).toContain('green');
+        expect(classes).toContain('slate');
     });
 
     it('deve retornar classes azuis para MEDIUM', () => {
@@ -110,7 +110,7 @@ describe('getPriorityBadge', () => {
         expect(result).toHaveProperty('label');
         expect(result).toHaveProperty('classes');
         expect(result.label).toBe('INVALIDO'); // retorna o próprio valor como label
-        expect(result.classes).toContain('gray');
+        expect(result.classes).toContain('slate');
     });
 
     it('deve retornar { label, classes } para todos os valores válidos', () => {
