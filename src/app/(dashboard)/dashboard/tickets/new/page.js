@@ -17,16 +17,12 @@ export default function NewTicketPage() {
   };
 
   return (
-    <div className="max-w-2xl mx-auto min-w-0 space-y-5 sm:space-y-6">
+    <div className="max-w-2xl mx-auto min-w-0 space-y-5">
       {/* Voltar ao Dashboard */}
       <div>
         <Link
           href="/dashboard"
-          className={`inline-flex items-center gap-2 text-sm font-medium transition ${
-            theme === 'light'
-              ? 'text-slate-500 hover:text-teal-600'
-              : 'text-slate-400 hover:text-teal-400'
-          }`}
+          className="inline-flex items-center gap-2 text-sm font-medium text-text-secondary transition-colors hover:text-brand-text"
         >
           <LuArrowLeft size={16} />
           Voltar para o Dashboard
@@ -34,23 +30,15 @@ export default function NewTicketPage() {
       </div>
 
       {/* Cabeçalho */}
-      <div className="flex min-w-0 items-start gap-3 sm:items-center sm:gap-3.5">
-        <div className={`flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-xl border ${
-          theme === 'light'
-            ? 'bg-teal-50 border-teal-200/80 text-teal-600'
-            : 'bg-teal-950/40 border-teal-800/60 text-teal-400'
-        }`}>
-          <LuTicketPlus size={22} />
+      <div className="flex min-w-0 items-start gap-3 sm:items-center">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-brand-border bg-brand-soft text-brand-text">
+          <LuTicketPlus size={20} />
         </div>
         <div className="min-w-0">
-          <h1 className={`text-xl sm:text-2xl font-bold tracking-tight break-words ${
-            theme === 'light' ? 'text-slate-900' : 'text-white'
-          }`}>
+          <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-text-primary break-words">
             Abrir Novo Chamado
           </h1>
-          <p className={`text-sm ${
-            theme === 'light' ? 'text-slate-500' : 'text-slate-400'
-          }`}>
+          <p className="text-sm text-text-secondary">
             Descreva o chamado com clareza para agilizar o atendimento da equipe.
           </p>
         </div>

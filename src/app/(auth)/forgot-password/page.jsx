@@ -90,7 +90,7 @@ export default function ForgotPasswordPage() {
 
                         <Link
                             href="/login"
-                            className="block w-full text-center rounded-lg bg-emerald-600 hover:bg-emerald-700 px-4 py-2.5 font-semibold text-white transition shadow-xs"
+                            className="block w-full text-center rounded-lg bg-brand hover:bg-brand-hover px-4 py-2.5 text-sm font-medium text-white transition-colors shadow-xs"
                         >
                             Voltar para o Login
                         </Link>
@@ -117,11 +117,7 @@ export default function ForgotPasswordPage() {
             </div>
 
             <div className="relative w-full max-w-md">
-                <div className={`backdrop-blur-xl border rounded-2xl shadow-xl p-8 ${
-                    theme === "light"
-                        ? "bg-white border-slate-200"
-                        : "bg-slate-900/90 border-slate-800"
-                }`}>
+                <div className="rounded-xl border border-border-default bg-surface p-6 sm:p-8 shadow-xl">
                     <div className="text-center mb-8">
                         <Image
                             src="/icon.png"
@@ -177,7 +173,7 @@ export default function ForgotPasswordPage() {
                         <button
                             type="submit"
                             disabled={loading}
-                            className="w-full rounded-lg bg-emerald-600 hover:bg-emerald-700 px-4 py-2.5 font-semibold text-white transition shadow-xs disabled:opacity-50"
+                            className="h-10 w-full rounded-lg bg-brand hover:bg-brand-hover px-4 text-sm font-medium text-white transition-colors shadow-xs disabled:opacity-50"
                         >
                             {loading ? "Enviando..." : "Enviar link de recuperação"}
                         </button>

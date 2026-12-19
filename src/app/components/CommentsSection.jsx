@@ -45,9 +45,7 @@ export default function CommentsSection({
     ].sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
 
     return (
-        <div className={`rounded-2xl border shadow-sm p-4 sm:p-8 space-y-5 sm:space-y-6 min-w-0 ${
-            theme === 'light' ? 'bg-white border-slate-200' : 'bg-slate-900/90 border-slate-800'
-        }`}>
+        <div className="rounded-xl border border-border-default bg-surface p-4 sm:p-6 space-y-5 min-w-0">
             <div className="flex min-w-0 flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200/60 dark:border-slate-800/80">
                 <div className="flex items-center gap-2.5">
                     <div className={`p-2 rounded-lg ${
@@ -311,7 +309,7 @@ export default function CommentsSection({
                             type="submit"
                             data-cy="ticket-comment-submit"
                             disabled={isSubmittingComment || !commentText.trim()}
-                            className="rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 text-sm font-semibold transition disabled:opacity-50 disabled:cursor-not-allowed shadow-sm inline-flex items-center gap-2"
+                            className="inline-flex h-9 items-center gap-2 rounded-lg bg-brand px-4 text-sm font-medium text-white transition-colors hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-50"
                         >
                             <LuSend size={14} />
                             {isSubmittingComment ? 'Enviando...' : 'Enviar Mensagem'}

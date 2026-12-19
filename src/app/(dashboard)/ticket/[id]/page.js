@@ -290,51 +290,46 @@ export default function TicketDetailsPage() {
     // Mesma regra da API: CLIENT só exclui o próprio chamado enquanto OPEN.
     const canDeleteContent = canDeleteTicket(session?.user, ticket);
 
+    const STATUS_DOT = {
+        OPEN: 'bg-emerald-500',
+        IN_PROGRESS: 'bg-amber-500',
+        CLOSED: 'bg-slate-400',
+    };
+
     return (
-        <div className={`max-w-4xl mx-auto min-w-0 space-y-5 sm:space-y-6 pb-2 ${theme === 'light' ? 'text-slate-900' : 'text-white'}`}>
+        <div className="max-w-4xl mx-auto min-w-0 space-y-5 pb-2 text-text-primary">
             <div>
-                <Link 
-                    href="/dashboard" 
-                    data-cy="ticket-detail-back-link" 
-                    className={`inline-flex items-center gap-2 text-sm font-medium transition ${
-                        theme === 'light' ? 'text-slate-500 hover:text-emerald-600' : 'text-slate-400 hover:text-emerald-400'
-                    }`}
+                <Link
+                    href="/dashboard"
+                    data-cy="ticket-detail-back-link"
+                    className="inline-flex items-center gap-2 text-sm font-medium text-text-secondary transition-colors hover:text-brand-text"
                 >
                     <LuArrowLeft size={16} />
                     Voltar para a lista
                 </Link>
             </div>
 
-            {/* Card Principal de Informações do Ticket */}
-            <div className={`rounded-2xl border shadow-sm p-4 sm:p-8 space-y-5 sm:space-y-6 min-w-0 ${
-                theme === 'light'
-                    ? 'bg-white border-slate-200'
-                    : 'bg-slate-900/90 border-slate-800'
-            }`}>
+            {/* Card Principal de Informações do Chamado */}
+            <div className="rounded-xl border border-border-default bg-surface p-4 sm:p-6 space-y-5 min-w-0">
                 <div className="flex min-w-0 flex-col sm:flex-row sm:items-start justify-between gap-3 sm:gap-4">
                     <div className="space-y-1.5 flex-1 min-w-0">
-                        <span className={`inline-flex items-center font-mono text-xs font-semibold px-2.5 py-0.5 rounded-full border ${
-                            theme === 'light' 
-                                ? 'bg-slate-100 text-slate-600 border-slate-200' 
-                                : 'bg-slate-800/80 text-slate-300 border-slate-700'
-                        }`}>
+                        <span className="inline-flex items-center font-mono text-xs font-medium px-2 py-0.5 rounded-md border border-border-default bg-subtle text-text-secondary">
                             #{ticket.id.slice(-6)}
                         </span>
-                        <h1 className={`text-xl sm:text-3xl font-bold tracking-tight break-words ${
-                            theme === 'light' ? 'text-slate-900' : 'text-white'
-                        }`}>
+                        <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-text-primary break-words">
                             {ticket.title}
                         </h1>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-2 shrink-0">
-                        <span className={`px-3 py-1 text-xs sm:text-sm font-semibold rounded-full ${getStatusBadgeClasses(ticket.status, theme)}`}>
+                    <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+                        <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-medium rounded-full ${getStatusBadgeClasses(ticket.status, theme)}`}>
+                            <span className={`h-1.5 w-1.5 rounded-full ${STATUS_DOT[ticket.status] || 'bg-slate-400'}`} aria-hidden="true" />
                             {getStatusDisplayNamePT(ticket.status)}
                         </span>
                         {ticket.priority && (() => {
                             const { label, classes } = getPriorityBadge(ticket.priority, theme);
                             return (
-                                <span className={`px-3 py-1 text-xs sm:text-sm font-semibold rounded-full ${classes}`}>
+                                <span className={`px-2 py-0.5 text-xs font-medium rounded-md ${classes}`}>
                                     {label}
                                 </span>
                             );
@@ -342,101 +337,77 @@ export default function TicketDetailsPage() {
                     </div>
                 </div>
 
-                <div className={`rounded-xl p-4 sm:p-5 border min-w-0 ${
-                    theme === 'light'
-                        ? 'bg-slate-50 border-slate-200 text-slate-800'
-                        : 'bg-slate-950/40 border-slate-800/80 text-slate-200'
-                }`}>
-                    <h3 className={`text-[11px] font-bold uppercase tracking-wider mb-2 ${
-                        theme === 'light' ? 'text-slate-500' : 'text-slate-400'
-                    }`}>
-                        Descrição do Chamado
+                <div className="rounded-lg p-4 border border-border-default bg-subtle text-text-primary min-w-0">
+                    <h3 className="text-xs font-medium text-text-muted mb-1.5">
+                        Descrição do chamado
                     </h3>
-                    <p className="whitespace-pre-wrap break-words text-sm sm:text-base leading-relaxed [overflow-wrap:anywhere]">
+                    <p className="whitespace-pre-wrap break-words text-sm leading-relaxed [overflow-wrap:anywhere]">
                         {ticket.description}
                     </p>
                 </div>
 
-                <div className="grid grid-cols-1 min-[420px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-3 pt-2">
-                    <div className={`p-3.5 rounded-xl border flex items-center gap-3 ${
-                        theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-slate-800/40 border-slate-700/50'
-                    }`}>
-                        <div className={`p-2 rounded-lg ${
-                            theme === 'light' ? 'bg-blue-50 text-blue-600' : 'bg-blue-950/50 text-blue-400'
-                        }`}>
-                            <LuUser size={16} />
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 pt-4 border-t border-border-default">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                        <div className="p-2 rounded-lg shrink-0 bg-blue-500/10 text-blue-600 dark:text-blue-400">
+                            <LuUser size={15} />
                         </div>
                         <div className="min-w-0">
-                            <span className="block text-[11px] font-medium text-slate-400">Criado por</span>
-                            <span className="block text-xs font-semibold truncate" title={ticket.author?.name || 'Desconhecido'}>
+                            <span className="block text-xs text-text-muted">Criado por</span>
+                            <span className="block text-xs font-semibold text-text-primary truncate" title={ticket.author?.name || 'Desconhecido'}>
                                 {ticket.author?.name || 'Desconhecido'}
                             </span>
                         </div>
                     </div>
 
-                    <div className={`p-3.5 rounded-xl border flex items-center gap-3 ${
-                        theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-slate-800/40 border-slate-700/50'
-                    }`}>
-                        <div className={`p-2 rounded-lg ${
-                            theme === 'light' ? 'bg-blue-50 text-blue-600' : 'bg-blue-950/50 text-blue-400'
-                        }`}>
-                            <LuCalendar size={16} />
+                    <div className="flex items-center gap-2.5 min-w-0">
+                        <div className="p-2 rounded-lg shrink-0 bg-blue-500/10 text-blue-600 dark:text-blue-400">
+                            <LuCalendar size={15} />
                         </div>
                         <div className="min-w-0">
-                            <span className="block text-[11px] font-medium text-slate-400">Data de Abertura</span>
-                            <span className="block text-xs font-semibold">
+                            <span className="block text-xs text-text-muted">Abertura</span>
+                            <span className="block text-xs font-semibold text-text-primary tabular-nums">
                                 {new Date(ticket.createdAt).toLocaleDateString('pt-BR')}
                             </span>
                         </div>
                     </div>
 
-                    <div className={`p-3.5 rounded-xl border flex items-center gap-3 ${
-                        theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-slate-800/40 border-slate-700/50'
-                    }`}>
-                        <div className={`p-2 rounded-lg ${
-                            theme === 'light' ? 'bg-emerald-50 text-emerald-600' : 'bg-emerald-950/50 text-emerald-400'
-                        }`}>
-                            <LuShield size={16} />
+                    <div className="flex items-center gap-2.5 min-w-0">
+                        <div className="p-2 rounded-lg shrink-0 bg-emerald-500/10 text-brand-text">
+                            <LuShield size={15} />
                         </div>
                         <div className="min-w-0">
-                            <span className="block text-[11px] font-medium text-slate-400">Responsável Atual</span>
-                            <span className="block text-xs font-semibold truncate" title={ticket.agent?.name || 'Não atribuído'}>
+                            <span className="block text-xs text-text-muted">Responsável</span>
+                            <span className="block text-xs font-semibold text-text-primary truncate" title={ticket.agent?.name || 'Não atribuído'}>
                                 {ticket.agent?.name || 'Não atribuído'}
                             </span>
                         </div>
                     </div>
 
-                    <div className={`p-3.5 rounded-xl border flex items-center gap-3 ${
-                        theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-slate-800/40 border-slate-700/50'
-                    }`}>
-                        <div className={`p-2 rounded-lg ${
-                            theme === 'light' ? 'bg-emerald-50 text-emerald-600' : 'bg-emerald-950/50 text-emerald-400'
-                        }`}>
-                            <LuClock size={16} />
+                    <div className="flex items-center gap-2.5 min-w-0">
+                        <div className="p-2 rounded-lg shrink-0 bg-emerald-500/10 text-brand-text">
+                            <LuClock size={15} />
                         </div>
                         <div className="min-w-0">
-                            <span className="block text-[11px] font-medium text-slate-400">Última Atualização</span>
-                            <span className="block text-xs font-semibold">
+                            <span className="block text-xs text-text-muted">Atualização</span>
+                            <span className="block text-xs font-semibold text-text-primary tabular-nums">
                                 {new Date(ticket.updatedAt).toLocaleDateString('pt-BR')}
                             </span>
                         </div>
                     </div>
 
-                    <div className={`p-3.5 rounded-xl border flex items-center gap-3 ${
-                        theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-slate-800/40 border-slate-700/50'
-                    }`}>
-                        <div className={`p-2 rounded-lg ${
+                    <div className="flex items-center gap-2.5 min-w-0">
+                        <div className={`p-2 rounded-lg shrink-0 ${
                             ticket.firstResponseAt
-                                ? theme === 'light' ? 'bg-sky-50 text-sky-600' : 'bg-sky-950/50 text-sky-400'
-                                : theme === 'light' ? 'bg-amber-50 text-amber-600' : 'bg-amber-950/50 text-amber-400'
+                                ? 'bg-sky-500/10 text-sky-600 dark:text-sky-400'
+                                : 'bg-amber-500/10 text-amber-600 dark:text-amber-400'
                         }`}>
-                            <LuMessageSquare size={16} />
+                            <LuMessageSquare size={15} />
                         </div>
                         <div className="min-w-0">
-                            <span className="block text-[11px] font-medium text-slate-400">1ª Resposta</span>
+                            <span className="block text-xs text-text-muted">1ª Resposta</span>
                             <span
                                 data-cy="ticket-first-response"
-                                className="block text-xs font-semibold truncate"
+                                className="block text-xs font-semibold text-text-primary truncate"
                                 title={ticket.firstResponseAt ? new Date(ticket.firstResponseAt).toLocaleString('pt-BR') : 'Nenhum agente interagiu ainda'}
                             >
                                 {ticket.firstResponseAt
@@ -450,109 +421,81 @@ export default function TicketDetailsPage() {
 
             {/* Painel de Gestão e Triagem Rápida */}
             {canManageTicket && (
-                <div className={`rounded-2xl border shadow-sm p-4 sm:p-6 space-y-4 min-w-0 ${
-                    theme === 'light' ? 'bg-white border-slate-200' : 'bg-slate-900/90 border-slate-800'
-                }`}>
-                    <div className="flex items-center justify-between">
-                        <h2 className={`text-sm font-bold uppercase tracking-wider ${
-                            theme === 'light' ? 'text-slate-700' : 'text-slate-300'
-                        }`}>
-                            Ações Rápidas de Atendimento
-                        </h2>
-                    </div>
+                <div className="rounded-xl border border-border-default bg-surface p-4 sm:p-5 space-y-4 min-w-0">
+                    <h2 className="text-xs font-semibold uppercase tracking-wider text-text-secondary">
+                        Ações rápidas de atendimento
+                    </h2>
 
                     {session?.user?.role === 'AGENT' && (
-                        <div className={`p-4 rounded-xl border ${
-                            theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-slate-950/40 border-slate-800'
-                        }`}>
-                            <div className="grid grid-cols-1 min-[420px]:grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
-                                <div>
-                                    <label htmlFor="ticket-status-select" className={`block text-xs font-medium mb-1.5 ${
-                                        theme === 'light' ? 'text-slate-600' : 'text-slate-300'
-                                    }`}>
-                                        Status
-                                    </label>
-                                    <select
-                                        id="ticket-status-select"
-                                        data-cy="ticket-detail-status"
-                                        value={newStatus}
-                                        onChange={(e) => setNewStatus(e.target.value)}
-                                        className={`w-full border rounded-xl py-2 px-3 text-sm font-medium focus:outline-none focus:ring-2 ${
-                                            theme === 'light'
-                                                ? 'bg-slate-50 border-slate-300 text-slate-900 focus:border-emerald-500 focus:ring-emerald-400/20'
-                                                : 'bg-slate-800 border-slate-700 text-white focus:border-emerald-400 focus:ring-emerald-400/20'
-                                        }`}
-                                        disabled={isUpdating}
-                                    >
-                                        <option value="OPEN">Aberto</option>
-                                        <option value="IN_PROGRESS">Em Progresso</option>
-                                        <option value="CLOSED">Fechado</option>
-                                    </select>
-                                </div>
+                        <div className="grid grid-cols-1 min-[420px]:grid-cols-2 sm:grid-cols-3 gap-3">
+                            <div>
+                                <label htmlFor="ticket-status-select" className="block text-xs font-medium text-text-secondary mb-1">
+                                    Status
+                                </label>
+                                <select
+                                    id="ticket-status-select"
+                                    data-cy="ticket-detail-status"
+                                    value={newStatus}
+                                    onChange={(e) => setNewStatus(e.target.value)}
+                                    className="w-full rounded-lg border border-border-strong bg-subtle px-3 py-2 text-sm font-medium text-text-primary focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                                    disabled={isUpdating}
+                                >
+                                    <option value="OPEN">Aberto</option>
+                                    <option value="IN_PROGRESS">Em Progresso</option>
+                                    <option value="CLOSED">Fechado</option>
+                                </select>
+                            </div>
 
-                                <div>
-                                    <label htmlFor="ticket-priority-select" className={`block text-xs font-medium mb-1.5 ${
-                                        theme === 'light' ? 'text-slate-600' : 'text-slate-300'
-                                    }`}>
-                                        Prioridade
-                                    </label>
-                                    <select
-                                        id="ticket-priority-select"
-                                        data-cy="ticket-detail-priority"
-                                        value={newPriority}
-                                        onChange={(e) => setNewPriority(e.target.value)}
-                                        className={`w-full border rounded-xl py-2 px-3 text-sm font-medium focus:outline-none focus:ring-2 ${
-                                            theme === 'light'
-                                                ? 'bg-slate-50 border-slate-300 text-slate-900 focus:border-emerald-500 focus:ring-emerald-400/20'
-                                                : 'bg-slate-800 border-slate-700 text-white focus:border-emerald-400 focus:ring-emerald-400/20'
-                                        }`}
-                                        disabled={isUpdating}
-                                    >
-                                        <option value="LOW">Baixa</option>
-                                        <option value="MEDIUM">Média</option>
-                                        <option value="HIGH">Alta</option>
-                                        <option value="URGENT">Urgente</option>
-                                    </select>
-                                </div>
+                            <div>
+                                <label htmlFor="ticket-priority-select" className="block text-xs font-medium text-text-secondary mb-1">
+                                    Prioridade
+                                </label>
+                                <select
+                                    id="ticket-priority-select"
+                                    data-cy="ticket-detail-priority"
+                                    value={newPriority}
+                                    onChange={(e) => setNewPriority(e.target.value)}
+                                    className="w-full rounded-lg border border-border-strong bg-subtle px-3 py-2 text-sm font-medium text-text-primary focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                                    disabled={isUpdating}
+                                >
+                                    <option value="LOW">Baixa</option>
+                                    <option value="MEDIUM">Média</option>
+                                    <option value="HIGH">Alta</option>
+                                    <option value="URGENT">Urgente</option>
+                                </select>
+                            </div>
 
-                                <div>
-                                    <label htmlFor="ticket-agent-select" className={`block text-xs font-medium mb-1.5 ${
-                                        theme === 'light' ? 'text-slate-600' : 'text-slate-300'
-                                    }`}>
-                                        Responsável
-                                    </label>
-                                    <select
-                                        id="ticket-agent-select"
-                                        data-cy="ticket-detail-agent"
-                                        value={newAgentId}
-                                        onChange={(e) => setNewAgentId(e.target.value)}
-                                        className={`w-full border rounded-xl py-2 px-3 text-sm font-medium focus:outline-none focus:ring-2 ${
-                                            theme === 'light'
-                                                ? 'bg-slate-50 border-slate-300 text-slate-900 focus:border-emerald-500 focus:ring-emerald-400/20'
-                                                : 'bg-slate-800 border-slate-700 text-white focus:border-emerald-400 focus:ring-emerald-400/20'
-                                        }`}
-                                        disabled={isUpdating}
-                                    >
-                                        <option value="">Não atribuído</option>
-                                        {agents.map((member) => (
-                                            <option key={member.id} value={member.id}>
-                                                {member.name || member.email} {member.role === 'AGENT' ? '(TI / Suporte)' : '(Funcionário)'}
-                                            </option>
-                                        ))}
-                                    </select>
-                                </div>
+                            <div>
+                                <label htmlFor="ticket-agent-select" className="block text-xs font-medium text-text-secondary mb-1">
+                                    Responsável
+                                </label>
+                                <select
+                                    id="ticket-agent-select"
+                                    data-cy="ticket-detail-agent"
+                                    value={newAgentId}
+                                    onChange={(e) => setNewAgentId(e.target.value)}
+                                    className="w-full rounded-lg border border-border-strong bg-subtle px-3 py-2 text-sm font-medium text-text-primary focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                                    disabled={isUpdating}
+                                >
+                                    <option value="">Não atribuído</option>
+                                    {agents.map((member) => (
+                                        <option key={member.id} value={member.id}>
+                                            {member.name || member.email} {member.role === 'AGENT' ? '(TI / Suporte)' : '(Funcionário)'}
+                                        </option>
+                                    ))}
+                                </select>
                             </div>
                         </div>
                     )}
 
-                    <div className="flex flex-col min-[420px]:flex-row min-[420px]:flex-wrap min-[420px]:items-center min-[420px]:justify-between gap-3 pt-3 border-t border-slate-200/60 dark:border-slate-800/80">
+                    <div className="flex flex-col min-[420px]:flex-row min-[420px]:flex-wrap min-[420px]:items-center min-[420px]:justify-between gap-2.5 pt-3 border-t border-border-default">
                         <div className="flex flex-wrap items-center gap-2">
                             {session?.user?.role === 'AGENT' && (
                                 <button
                                     disabled={isUpdating}
                                     data-cy="ticket-detail-status-submit"
                                     onClick={handleQuickUpdate}
-                                    className="rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 text-sm font-semibold transition disabled:opacity-50 disabled:cursor-wait shadow-sm inline-flex items-center gap-2"
+                                    className="inline-flex h-9 items-center gap-2 rounded-lg bg-brand px-4 text-sm font-medium text-white transition-colors hover:bg-brand-hover disabled:opacity-50 disabled:cursor-wait"
                                 >
                                     {isUpdating ? 'Salvando...' : 'Salvar Alterações Rápidas'}
                                 </button>
@@ -562,26 +505,18 @@ export default function TicketDetailsPage() {
                                 <Link
                                     data-cy="ticket-detail-edit-link"
                                     href={`/dashboard/ticket/${ticket.id}/edit`}
-                                    className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2 text-sm font-medium transition ${
-                                        theme === 'light'
-                                            ? 'border-slate-300 bg-white hover:border-emerald-500 hover:text-emerald-600 text-slate-700 shadow-sm'
-                                            : 'border-slate-700 bg-slate-800/80 hover:border-emerald-400 hover:text-emerald-300 text-slate-200 shadow-sm'
-                                    }`}
+                                    className="inline-flex h-9 items-center gap-2 rounded-lg border border-border-strong bg-surface px-3.5 text-sm font-medium text-text-primary transition-colors hover:border-brand-border hover:bg-hover hover:text-brand-text"
                                 >
-                                    <LuPencil size={15} />
-                                    Editar Informações Completas
+                                    <LuPencil size={14} />
+                                    Editar informações completas
                                 </Link>
                             ) : (
                                 <span
                                     data-cy="ticket-edit-blocked"
                                     title="Só é possível editar o chamado enquanto ele está Aberto"
-                                    className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2 text-sm font-medium ${
-                                        theme === 'light'
-                                            ? 'border-slate-200 bg-slate-50 text-slate-400'
-                                            : 'border-slate-800 bg-slate-900/60 text-slate-500'
-                                    }`}
+                                    className="inline-flex h-9 items-center gap-2 rounded-lg border border-border-default bg-subtle px-3.5 text-sm font-medium text-text-muted"
                                 >
-                                    <LuPencil size={15} />
+                                    <LuPencil size={14} />
                                     Edição disponível só com o chamado Aberto
                                 </span>
                             )}
@@ -592,22 +527,16 @@ export default function TicketDetailsPage() {
                                 data-cy="ticket-detail-delete"
                                 onClick={() => setConfirmDeleteTicket(true)}
                                 disabled={isDeleting}
-                                className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2 text-sm font-medium transition-all ${
-                                    isDeleting
-                                        ? 'opacity-50 cursor-not-allowed border-slate-300 text-slate-400'
-                                        : theme === 'light'
-                                            ? 'border-red-200 bg-red-50/60 text-red-600 hover:bg-red-600 hover:text-white hover:border-red-600 shadow-sm'
-                                            : 'border-red-900/60 bg-red-950/40 text-red-400 hover:bg-red-600 hover:text-white hover:border-red-600 shadow-sm'
-                                }`}
+                                className="inline-flex h-9 items-center gap-2 rounded-lg border border-red-500/30 bg-red-500/10 px-3.5 text-sm font-medium text-red-600 dark:text-red-400 transition-colors hover:bg-red-600 hover:text-white hover:border-red-600 disabled:opacity-50 disabled:cursor-not-allowed"
                             >
-                                <LuTrash2 size={16} />
-                                {isDeleting ? 'Deletando...' : 'Deletar Ticket'}
+                                <LuTrash2 size={15} />
+                                {isDeleting ? 'Excluindo...' : 'Excluir chamado'}
                             </button>
                         )}
                     </div>
 
-                    {error && <p role="alert" className={`text-sm mt-2 ${theme === 'light' ? 'text-red-600' : 'text-red-500'}`}>{error}</p>}
-                    {success && <p role="status" className={`text-sm mt-2 ${theme === 'light' ? 'text-emerald-700' : 'text-emerald-300'}`}>{success}</p>}
+                    {error && <p role="alert" className="text-sm text-red-600 dark:text-red-400">{error}</p>}
+                    {success && <p role="status" className="text-sm text-brand-text">{success}</p>}
                 </div>
             )}
 
