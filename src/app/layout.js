@@ -4,6 +4,7 @@ import "./globals.css";
 import AuthProvider from "./components/AuthProvider";
 import ThemeProvider from "./components/ThemeProvider";
 import { ThemeInitScript } from "./components/ThemeInitScript";
+import AppToaster from "./components/AppToaster";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -55,6 +56,7 @@ export default async function RootLayout({ children }) {
           <AuthProvider>
             {children}
           </AuthProvider>
+          <AppToaster />
         </ThemeProvider>
       </body>
     </html>
