@@ -260,21 +260,21 @@ export default function TicketList({
                   </p>
 
                   {/* Metadados */}
-                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-border-default pt-2.5 text-xs text-text-muted [overflow-wrap:anywhere]">
-                    <span className="rounded-md border border-border-default bg-subtle px-2 py-0.5 font-mono text-xs font-medium text-text-secondary">
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-border-default pt-2.5 text-xs text-text-secondary [overflow-wrap:anywhere]">
+                    <span className="rounded-md border border-border-default bg-subtle px-2 py-0.5 font-mono text-xs font-medium text-text-subtle">
                       #{ticket.id.slice(-6)}
                     </span>
                     <span className="inline-flex items-center gap-1.5">
-                      <LuUser size={13} className="text-text-muted" />
+                      <LuUser size={13} className="text-text-secondary" aria-hidden="true" />
                       <span>{ticket.author?.name || ticket.author?.email}</span>
                     </span>
-                    <span className="inline-flex items-center gap-1.5">
-                      <LuCalendar size={13} className="text-text-muted" />
+                    <span className="inline-flex items-center gap-1.5 tabular-nums">
+                      <LuCalendar size={13} className="text-text-secondary" aria-hidden="true" />
                       <span>{new Date(ticket.createdAt).toLocaleDateString('pt-BR')}</span>
                     </span>
                     <span className="inline-flex items-center gap-1.5 sm:ml-auto">
-                      <LuShield size={13} className={ticket.agent ? 'text-brand-text' : 'text-text-muted'} />
-                      <span>Resp: <strong className="font-medium text-text-secondary">{ticket.agent?.name || ticket.agent?.email || 'Não atribuído'}</strong></span>
+                      <LuShield size={13} className={ticket.agent ? 'text-text-primary' : 'text-text-secondary'} aria-hidden="true" />
+                      <span>Resp: <strong className="font-medium text-text-primary">{ticket.agent?.name || ticket.agent?.email || 'Não atribuído'}</strong></span>
                     </span>
                   </div>
 

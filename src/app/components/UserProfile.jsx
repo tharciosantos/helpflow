@@ -17,11 +17,11 @@ export default function UserProfile() {
           className="w-10 h-10 rounded-full border border-border-default"
         />
         <div className="min-w-0 flex-1">
-          <p className="text-sm font-medium truncate text-text-primary">{session.user.name}</p>
-          <p className="text-xs truncate text-text-secondary">{session.user.email}</p>
+          <p className="text-sm font-medium truncate text-text-primary" title={session.user.name || undefined}>{session.user.name}</p>
+          <p className="text-xs truncate text-text-secondary" title={session.user.email || undefined}>{session.user.email}</p>
           {session.user.companyName && (
-            <p className="text-[11px] font-medium truncate mt-0.5 flex items-center gap-1 text-text-subtle">
-              <LuBuilding2 size={13} className="shrink-0" />
+            <p className="text-[11px] font-medium mt-0.5 flex items-center gap-1 text-text-subtle" title={session.user.companyName}>
+              <LuBuilding2 size={13} className="shrink-0" aria-hidden="true" />
               <span className="truncate">{session.user.companyName}</span>
             </p>
           )}
