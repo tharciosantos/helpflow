@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import Link from 'next/link';
 import { useSession } from "next-auth/react";
-import { LuPlus, LuSearch, LuLayers, LuClock, LuListFilter, LuCircleCheck, LuCopy, LuCheck, LuBuilding, LuShare2, LuCircleAlert, LuUser, LuUserCheck, LuArrowUpDown } from 'react-icons/lu';
+import { LuPlus, LuSearch, LuClock, LuListFilter, LuCircleCheck, LuCopy, LuCheck, LuBuilding, LuShare2, LuCircleAlert, LuUser, LuUserCheck, LuArrowUpDown } from 'react-icons/lu';
 import TicketList from "../../components/TicketList";
 import { formatDuration } from '@/lib/metrics';
 
@@ -362,6 +362,110 @@ export default function DashboardPage() {
         </section>
       )}
 
+      {/* Resumo Geral (KPIs horizontais) + Métricas de Atendimento */}
+      <section aria-label="Resumo Geral" className="min-w-0 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-xs font-semibold uppercase tracking-wider text-text-secondary">
+            Resumo Geral
+          </h2>
+          <span className="font-mono text-xs text-text-secondary tabular-nums">
+            {summaryTotal} {summaryTotal === 1 ? 'chamado' : 'chamados'} · {totalCount} {totalCount === 1 ? 'filtrado' : 'filtrados'}
+          </span>
+        </div>
+
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 min-w-0">
+          <div className="rounded-xl border border-border-default bg-surface p-3.5">
+            <div className="flex items-center justify-between text-xs text-text-secondary mb-1.5">
+              <span className="flex items-center gap-1.5 font-medium">
+                <span className="h-1.5 w-1.5 rounded-full bg-success" aria-hidden="true" />
+                Abertos
+              </span>
+              <LuClock size={14} className="text-text-secondary" aria-hidden="true" />
+            </div>
+            <span className="font-mono text-2xl font-bold text-text-primary tabular-nums">{openCount}</span>
+          </div>
+
+          <div className="rounded-xl border border-border-default bg-surface p-3.5">
+            <div className="flex items-center justify-between text-xs text-text-secondary mb-1.5">
+              <span className="flex items-center gap-1.5 font-medium">
+                <span className="h-1.5 w-1.5 rounded-full bg-warning" aria-hidden="true" />
+                Em progresso
+              </span>
+              <LuListFilter size={14} className="text-text-secondary" aria-hidden="true" />
+            </div>
+            <span className="font-mono text-2xl font-bold text-text-primary tabular-nums">{inProgressCount}</span>
+          </div>
+
+          <div
+            className={`rounded-xl border p-3.5 ${
+              overdueCount > 0
+                ? 'border-error-border bg-error-soft'
+                : 'border-border-default bg-surface'
+            }`}
+          >
+            <div className="flex items-center justify-between text-xs mb-1.5">
+              <span className={`flex items-center gap-1.5 font-medium ${overdueCount > 0 ? 'text-error' : 'text-text-secondary'}`}>
+                <span className="h-1.5 w-1.5 rounded-full bg-error" aria-hidden="true" />
+                Atrasados
+              </span>
+              <LuCircleAlert size={14} className={overdueCount > 0 ? 'text-error' : 'text-text-secondary'} aria-hidden="true" />
+            </div>
+            <span className={`font-mono text-2xl font-bold tabular-nums ${overdueCount > 0 ? 'text-error' : 'text-text-primary'}`}>
+              {overdueCount}
+            </span>
+          </div>
+
+          <div className="rounded-xl border border-border-default bg-surface p-3.5">
+            <div className="flex items-center justify-between text-xs text-text-secondary mb-1.5">
+              <span className="flex items-center gap-1.5 font-medium">
+                <span className="h-1.5 w-1.5 rounded-full bg-neutral-status" aria-hidden="true" />
+                Fechados
+              </span>
+              <LuCircleCheck size={14} className="text-text-secondary" aria-hidden="true" />
+            </div>
+            <span className="font-mono text-2xl font-bold text-text-primary tabular-nums">{closedCount}</span>
+          </div>
+        </div>
+
+        <div
+          data-cy="metrics-card"
+          className="flex flex-col gap-2.5 rounded-xl border border-border-default bg-surface px-4 py-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between"
+        >
+          <div className="flex items-center gap-2">
+            <span className="text-xs font-semibold uppercase tracking-wider text-text-secondary">
+              Métricas de Atendimento
+            </span>
+            <span className="rounded-md border border-border-default bg-subtle px-2 py-0.5 font-mono text-[11px] text-text-subtle tabular-nums">
+              {resolvedSample} {resolvedSample === 1 ? 'resolvido' : 'resolvidos'}
+            </span>
+          </div>
+
+          <div className="flex flex-col gap-2 min-[480px]:flex-row min-[480px]:flex-wrap min-[480px]:items-center min-[480px]:gap-5">
+            <div className="flex items-center gap-2 text-xs">
+              <LuCircleCheck size={14} className="shrink-0 text-text-secondary" aria-hidden="true" />
+              <span className="text-text-secondary">Tempo médio de resolução:</span>
+              <span
+                data-cy="metric-avg-resolution"
+                className="font-mono font-semibold text-text-primary tabular-nums"
+              >
+                {formatDuration(avgResolutionMs)}
+              </span>
+            </div>
+
+            <div className="flex items-center gap-2 text-xs">
+              <LuClock size={14} className="shrink-0 text-text-secondary" aria-hidden="true" />
+              <span className="text-text-secondary">Tempo até a 1ª resposta:</span>
+              <span
+                data-cy="metric-avg-first-response"
+                className="font-mono font-semibold text-text-primary tabular-nums"
+              >
+                {formatDuration(avgFirstResponseMs)}
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Barra unificada de Filtros + Atalhos */}
       <div className="rounded-xl border border-border-default bg-surface p-3.5 sm:p-4 min-w-0">
         <form onSubmit={applyFilters} className="grid gap-2.5 sm:gap-3 min-w-0 grid-cols-1 min-[420px]:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_160px_160px_auto_auto] lg:items-end">
@@ -484,184 +588,45 @@ export default function DashboardPage() {
         </div>
       </div>
 
-      {/* Resumo rápido + lista */}
-      <section className="grid min-w-0 gap-5 lg:grid-cols-[minmax(0,2fr)_minmax(280px,1fr)]">
-        {/* Lista de tickets + controles de paginação */}
-        <div className="flex min-w-0 flex-col gap-4">
-          <div className="rounded-xl border border-border-default bg-surface p-3 sm:p-4 min-w-0">
-            <TicketList
-              tickets={tickets}
-              loading={loading}
-              error={error}
-              onTicketDeleted={handleTicketDeleted}
-              onTicketUpdated={handleTicketUpdated}
-              session={session}
-              agents={agents}
-              hasActiveFilters={Boolean(filters.search || filters.status || filters.priority || filters.overdue || filters.mine)}
-            />
-          </div>
-
-          {/* Paginação - só aparece quando há mais de 1 página */}
-          {totalPages > 1 && (
-            <div className="flex flex-col min-[420px]:flex-row min-[420px]:items-center min-[420px]:justify-center items-stretch justify-stretch gap-2.5 min-[420px]:gap-4 py-1">
-              <button
-                data-cy="pagination-prev"
-                onClick={() => fetchPage(currentPage - 1)}
-                disabled={currentPage === 1}
-                className="h-9 rounded-lg border border-border-strong bg-surface px-4 text-sm font-medium text-text-primary transition-colors hover:bg-hover disabled:opacity-40"
-              >
-                ← Anterior
-              </button>
-              <span className="text-center text-sm font-medium text-text-secondary tabular-nums">
-                Página {currentPage} de {totalPages}
-              </span>
-              <button
-                data-cy="pagination-next"
-                onClick={() => fetchPage(currentPage + 1)}
-                disabled={currentPage === totalPages}
-                className="h-9 rounded-lg border border-border-strong bg-surface px-4 text-sm font-medium text-text-primary transition-colors hover:bg-hover disabled:opacity-40"
-              >
-                Próxima →
-              </button>
-            </div>
-          )}
+      {/* Lista de chamados em largura total */}
+      <section className="flex min-w-0 flex-col gap-4">
+        <div className="rounded-xl border border-border-default bg-surface p-3 sm:p-4 min-w-0">
+          <TicketList
+            tickets={tickets}
+            loading={loading}
+            error={error}
+            onTicketDeleted={handleTicketDeleted}
+            onTicketUpdated={handleTicketUpdated}
+            session={session}
+            agents={agents}
+            hasActiveFilters={Boolean(filters.search || filters.status || filters.priority || filters.overdue || filters.mine)}
+          />
         </div>
 
-        {/* Painel lateral com resumo e métricas */}
-        <aside className="min-w-0 space-y-4">
-          <div className="rounded-xl border border-border-default bg-surface p-4 min-w-0">
-            <div className="flex items-center justify-between mb-2">
-              <h2 className="text-xs font-semibold uppercase tracking-wider text-text-primary">
-                Resumo Geral
-              </h2>
-              <span className="font-mono text-xs text-text-muted tabular-nums">
-                {totalCount} {totalCount === 1 ? 'chamado' : 'chamados'}
-              </span>
-            </div>
-            <p className="mb-3.5 text-xs text-text-muted leading-relaxed">
-              Visão geral independente dos filtros; busca e filtros afetam apenas a lista e o card Filtrados.
-            </p>
-
-            <div className="grid grid-cols-2 min-w-0 gap-2">
-              <div className="rounded-lg border border-border-default bg-subtle p-3">
-                <div className="flex items-center justify-between text-xs text-text-subtle mb-1">
-                  <span>Total</span>
-                  <LuLayers size={14} className="text-text-subtle" />
-                </div>
-                <span className="font-mono text-2xl font-bold text-text-primary tabular-nums">{summaryTotal}</span>
-              </div>
-
-              <div className="rounded-lg border border-border-default bg-subtle p-3">
-                <div className="flex items-center justify-between text-xs text-text-subtle mb-1">
-                  <span>Filtrados</span>
-                  <LuSearch size={14} className="text-text-subtle" />
-                </div>
-                <span className="font-mono text-2xl font-bold text-text-primary tabular-nums">{totalCount}</span>
-              </div>
-
-              <div className="rounded-lg border border-border-default bg-subtle p-3">
-                <div className="flex items-center justify-between text-xs text-text-subtle mb-1">
-                  <span className="flex items-center gap-1.5 font-medium">
-                    <span className="h-1.5 w-1.5 rounded-full bg-success" aria-hidden="true" />
-                    Abertos
-                  </span>
-                  <LuClock size={14} className="text-text-subtle" />
-                </div>
-                <span className="font-mono text-2xl font-bold text-text-primary tabular-nums">{openCount}</span>
-              </div>
-
-              <div className="rounded-lg border border-border-default bg-subtle p-3">
-                <div className="flex items-center justify-between text-xs text-text-subtle mb-1">
-                  <span className="flex items-center gap-1.5 font-medium">
-                    <span className="h-1.5 w-1.5 rounded-full bg-warning" aria-hidden="true" />
-                    Em progresso
-                  </span>
-                  <LuListFilter size={14} className="text-text-subtle" />
-                </div>
-                <span className="font-mono text-2xl font-bold text-text-primary tabular-nums">{inProgressCount}</span>
-              </div>
-
-              <div className="rounded-lg border border-error-border bg-error-soft p-3">
-                <div className="flex items-center justify-between text-xs text-text-subtle mb-1">
-                  <span className="flex items-center gap-1.5 font-medium text-error">
-                    <span className="h-1.5 w-1.5 rounded-full bg-error" aria-hidden="true" />
-                    Atrasados
-                  </span>
-                  <LuCircleAlert size={14} className="text-error" />
-                </div>
-                <span className="font-mono text-2xl font-bold text-error tabular-nums">{overdueCount}</span>
-              </div>
-
-              <div className="rounded-lg border border-border-default bg-subtle p-3">
-                <div className="flex items-center justify-between text-xs text-text-subtle mb-1">
-                  <span className="flex items-center gap-1.5 font-medium">
-                    <span className="h-1.5 w-1.5 rounded-full bg-neutral-status" aria-hidden="true" />
-                    Fechados
-                  </span>
-                  <LuCircleCheck size={14} className="text-text-subtle" />
-                </div>
-                <span className="font-mono text-2xl font-bold text-text-primary tabular-nums">{closedCount}</span>
-              </div>
-            </div>
+        {/* Paginação - só aparece quando há mais de 1 página */}
+        {totalPages > 1 && (
+          <div className="flex flex-col min-[420px]:flex-row min-[420px]:items-center min-[420px]:justify-center items-stretch justify-stretch gap-2.5 min-[420px]:gap-4 py-1">
+            <button
+              data-cy="pagination-prev"
+              onClick={() => fetchPage(currentPage - 1)}
+              disabled={currentPage === 1}
+              className="h-9 rounded-lg border border-border-strong bg-surface px-4 text-sm font-medium text-text-primary transition-colors hover:bg-hover disabled:opacity-40"
+            >
+              ← Anterior
+            </button>
+            <span className="text-center text-sm font-medium text-text-secondary tabular-nums">
+              Página {currentPage} de {totalPages}
+            </span>
+            <button
+              data-cy="pagination-next"
+              onClick={() => fetchPage(currentPage + 1)}
+              disabled={currentPage === totalPages}
+              className="h-9 rounded-lg border border-border-strong bg-surface px-4 text-sm font-medium text-text-primary transition-colors hover:bg-hover disabled:opacity-40"
+            >
+              Próxima →
+            </button>
           </div>
-
-          <div
-            data-cy="metrics-card"
-            className="rounded-xl border border-border-default bg-surface p-4"
-          >
-            <div className="flex items-center justify-between mb-3">
-              <h2 className="text-xs font-semibold uppercase tracking-wider text-text-primary">
-                Métricas de Atendimento
-              </h2>
-              <span className="font-mono text-xs text-text-secondary tabular-nums">
-                {resolvedSample} {resolvedSample === 1 ? 'resolvido' : 'resolvidos'}
-              </span>
-            </div>
-
-            <div className="space-y-2">
-              <div className="flex items-center justify-between gap-3 rounded-lg border border-border-default bg-subtle px-3 py-2.5">
-                <span className="flex items-center gap-2 text-xs font-medium text-text-subtle">
-                  <LuCircleCheck size={14} className="text-text-subtle" />
-                  Tempo médio de resolução
-                </span>
-                <span
-                  data-cy="metric-avg-resolution"
-                  className="font-mono text-sm font-semibold text-text-primary tabular-nums"
-                >
-                  {formatDuration(avgResolutionMs)}
-                </span>
-              </div>
-
-              <div className="flex items-center justify-between gap-3 rounded-lg border border-border-default bg-subtle px-3 py-2.5">
-                <span className="flex items-center gap-2 text-xs font-medium text-text-subtle">
-                  <LuClock size={14} className="text-text-subtle" />
-                  Tempo até a 1ª resposta
-                </span>
-                <span
-                  data-cy="metric-avg-first-response"
-                  className="font-mono text-sm font-semibold text-text-primary tabular-nums"
-                >
-                  {formatDuration(avgFirstResponseMs)}
-                </span>
-              </div>
-            </div>
-
-            <p className="mt-3 text-xs leading-relaxed text-text-secondary">
-              Médias sobre os chamados já resolvidos, dentro do seu escopo de visão. Os filtros da lista não alteram estes números.
-            </p>
-          </div>
-
-          <div className="rounded-xl border border-border-default bg-surface p-4 text-xs leading-relaxed text-text-secondary">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-text-primary mb-1.5">
-              Dica rápida
-            </h3>
-            <p>
-              Use os status <span className="font-semibold text-success">Aberto</span>,{' '}
-              <span className="font-semibold text-warning">Em Progresso</span> e{' '}
-              <span className="font-semibold text-text-primary">Fechado</span> para organizar o fluxo de atendimento da equipe.
-            </p>
-          </div>
-        </aside>
+        )}
       </section>
     </div>
   );
