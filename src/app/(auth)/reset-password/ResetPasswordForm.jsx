@@ -2,9 +2,9 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { LuCheck, LuX } from "react-icons/lu";
+import BrandMark from "@/app/components/BrandMark";
 import ThemeToggle from "@/app/components/ThemeToggle";
 
 export default function ResetPasswordForm({ token }) {
@@ -128,14 +128,7 @@ export default function ResetPasswordForm({ token }) {
             <div className="relative w-full max-w-md">
                 <div className="rounded-xl border border-border-default bg-surface p-6 sm:p-8">
                     <div className="text-center mb-8">
-                        <Image
-                            src="/icon.png"
-                            alt="HelpFlow Logo"
-                            width={64}
-                            height={64}
-                            className="mx-auto mb-4 rounded-2xl"
-                            priority
-                        />
+                        <BrandMark size="lg" showWordmark={false} className="mx-auto mb-4" />
                         <h1 className="text-3xl font-bold mb-2 text-text-primary">Nova senha</h1>
                         <p className="text-text-secondary">
                             Digite sua nova senha abaixo

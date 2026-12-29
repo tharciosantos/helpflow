@@ -7,6 +7,7 @@ import SidebarNav from './SidebarNav';
 import NotificationBell from './NotificationBell';
 import UserProfile from './UserProfile';
 import ThemeToggle from './ThemeToggle';
+import BrandMark from './BrandMark';
 import useFocusTrap from './useFocusTrap';
 import { usePathname } from 'next/navigation';
 
@@ -63,8 +64,8 @@ export default function MobileHeader() {
   return (
     <>
       <header className="md:hidden sticky top-0 z-40 px-4 py-3 flex justify-between items-center gap-2 border-b border-border-default bg-surface text-text-primary [padding-top:max(0.75rem,env(safe-area-inset-top))]">
-        <Link href="/dashboard" data-cy="mobile-header-dashboard-link" className="min-w-0 truncate text-lg font-bold tracking-tight text-text-primary">
-          HelpFlow
+        <Link href="/dashboard" data-cy="mobile-header-dashboard-link" className="min-w-0 truncate">
+          <BrandMark size="sm" wordmarkClassName="truncate" />
         </Link>
         <div className="flex shrink-0 items-center gap-1.5">
           <ThemeToggle />
@@ -104,7 +105,7 @@ export default function MobileHeader() {
           >
             <div className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain">
               <div className="flex justify-between items-center mb-6">
-                <h1 className="text-2xl font-bold tracking-tight text-text-primary">HelpFlow</h1>
+                <BrandMark size="md" wordmarkClassName="text-xl" />
                 <button
                   type="button"
                   data-cy="mobile-menu-close"

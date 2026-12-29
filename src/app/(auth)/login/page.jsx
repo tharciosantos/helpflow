@@ -4,9 +4,9 @@ import { useState } from "react";
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import Image from "next/image";
 import { FaGithub } from "react-icons/fa";
 import { LuShield, LuUser } from "react-icons/lu";
+import BrandMark from "@/app/components/BrandMark";
 import ThemeToggle from "@/app/components/ThemeToggle";
 
 export default function LoginPage() {
@@ -104,14 +104,7 @@ export default function LoginPage() {
                 <div className="rounded-xl border border-border-default bg-surface p-6 sm:p-8">
                     {/* Header */}
                     <div className="text-center mb-6">
-                        <Image
-                            src="/icon.png"
-                            alt="HelpFlow Logo"
-                            width={56}
-                            height={56}
-                            className="mx-auto mb-3 rounded-xl"
-                            priority
-                        />
+                        <BrandMark size="lg" showWordmark={false} className="mx-auto mb-3" />
                         <h1 className="text-2xl font-semibold tracking-tight text-text-primary mb-1">HelpFlow</h1>
                         <p className="text-sm text-text-secondary">
                             Entre para gerenciar os chamados da sua empresa

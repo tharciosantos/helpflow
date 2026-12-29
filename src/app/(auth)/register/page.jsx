@@ -3,9 +3,9 @@
 import { Suspense, useRef, useState, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
-import Image from "next/image";
 import { signIn } from "next-auth/react";
 import { LuBuilding2, LuUserCheck } from "react-icons/lu";
+import BrandMark from "@/app/components/BrandMark";
 import ThemeToggle from "@/app/components/ThemeToggle";
 
 function RegisterForm() {
@@ -138,14 +138,7 @@ function RegisterForm() {
     <div className="relative w-full max-w-lg">
       <div className="rounded-xl border border-border-default bg-surface p-6 sm:p-8">
         <div className="text-center mb-6">
-          <Image
-            src="/icon.png"
-            alt="HelpFlow Logo"
-            width={56}
-            height={56}
-            className="mx-auto mb-3 rounded-xl"
-            priority
-          />
+          <BrandMark size="lg" showWordmark={false} className="mx-auto mb-3" />
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight mb-1.5 text-text-primary">
             Criar Conta no HelpFlow
           </h1>
@@ -434,7 +427,7 @@ function RegisterForm() {
 
 export default function RegisterPage() {
   return (
-    <main className="relative min-h-screen flex items-center justify-center p-4 bg-canvas transition-colors">
+    <main className="relative min-h-screen flex items-center justify-center px-4 py-8 sm:py-10 bg-canvas transition-colors">
       {/* Theme Toggle */}
       <div className="fixed right-4 top-4 z-50 sm:right-6 sm:top-6">
         <ThemeToggle />
