@@ -3,6 +3,7 @@
 import DemoTicketFlow from "./components/DemoTicketFlow";
 import ThemeToggle from "./components/ThemeToggle";
 import FeatureCard from "./components/FeatureCard";
+import BrandMark from "./components/BrandMark";
 import { useTheme } from "./components/ThemeProvider";
 import Link from "next/link";
 import { LuCircleCheck, LuArrowRight } from "react-icons/lu";
@@ -40,9 +41,7 @@ export default function Home() {
       <header className="sticky top-0 z-50 backdrop-blur-md border-b border-border-default bg-surface/90 px-4 py-2.5 sm:px-6 md:px-8 [padding-top:max(0.625rem,env(safe-area-inset-top))]">
         <div className="mx-auto flex max-w-5xl min-w-0 items-center justify-between gap-2">
           <div className="flex min-w-0 items-center gap-2 sm:gap-3">
-            <span className="truncate text-lg sm:text-xl font-bold tracking-tight text-text-primary">
-              HelpFlow
-            </span>
+            <BrandMark size="sm" wordmarkClassName="truncate sm:text-xl" />
             <span className="hidden sm:inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium border border-border-default bg-subtle text-text-subtle">
               Demonstração Aberta
             </span>
@@ -161,7 +160,7 @@ export default function Home() {
             Feito para funcionário e suporte não se atropelarem
           </h2>
 
-          <div className="mt-5 grid min-w-0 gap-3 sm:grid-cols-2 lg:grid-cols-3 sm:gap-4">
+          <div className="mt-5 grid min-w-0 gap-3 sm:grid-cols-3 sm:gap-4">
             <FeatureCard
               title="Empresa isolada"
               icon="Empresa isolada"
@@ -190,17 +189,17 @@ export default function Home() {
 
         {/* Faixa final de conversão */}
         <section className="pb-10 sm:pb-14">
-          <div className="rounded-2xl border border-border-default bg-surface p-6 sm:p-8 text-center">
-            <h2 className="mx-auto max-w-md text-xl sm:text-2xl font-bold tracking-tight text-balance text-text-primary">
+          <div className="rounded-2xl border border-brand bg-brand p-6 sm:p-8 text-center text-brand-foreground">
+            <h2 className="mx-auto max-w-md text-xl sm:text-2xl font-bold tracking-tight text-balance">
               Organize o suporte antes do próximo chamado urgente
             </h2>
-            <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-text-secondary">
+            <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-brand-foreground/80">
               Crie o espaço da sua empresa e convide a equipe em minutos.
             </p>
             <Link
               href="/register"
               data-cy="landing-cta-final"
-              className="mt-5 inline-flex h-11 sm:h-10 w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-brand hover:bg-brand-hover px-5 text-sm font-semibold text-brand-foreground transition-colors"
+              className="mt-5 inline-flex h-11 sm:h-10 w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-brand-foreground hover:opacity-90 px-5 text-sm font-semibold text-brand transition-opacity"
             >
               Começar agora
               <LuArrowRight size={17} aria-hidden="true" />

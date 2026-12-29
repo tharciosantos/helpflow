@@ -2,16 +2,13 @@
 
 import { useEffect } from 'react';
 import Link from 'next/link';
-import { LuHeadphones } from 'react-icons/lu';
-import { useTheme } from './ThemeProvider';
+import BrandMark from './BrandMark';
 import ThemeToggle from './ThemeToggle';
 import SidebarNav from './SidebarNav';
 import UserProfile from './UserProfile';
 import MobileHeader from './MobileHeader';
 
 export default function DashboardShell({ children }) {
-  const { theme } = useTheme();
-
   // App shell: enquanto o dashboard esta montado, o scroll pertence ao <main>,
   // nunca ao <body> nem ao <html>. Travar apenas o body nao bastava em alguns
   // navegadores: o viewport continuava com scroll proprio e apareciam duas
@@ -37,13 +34,8 @@ export default function DashboardShell({ children }) {
       <aside className="hidden md:flex w-64 shrink-0 flex-col justify-between p-5 border-r border-border-default bg-surface text-text-primary">
         <div>
           <div className="flex items-center justify-between mb-7">
-            <Link href="/dashboard" className="flex items-center gap-2.5 group">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand text-brand-foreground transition-transform duration-150 group-hover:scale-105">
-                <LuHeadphones size={17} />
-              </div>
-              <span className="text-lg font-bold tracking-tight text-text-primary">
-                HelpFlow
-              </span>
+            <Link href="/dashboard" className="group">
+              <BrandMark size="md" />
             </Link>
             <ThemeToggle />
           </div>

@@ -62,9 +62,9 @@ export default function DemoTicketFlow({ theme = "dark" }) {
             });
 
             utils.set("[data-ticket-card]", {
-                opacity: 0,
-                y: 20,
-                scale: 0.97,
+                opacity: 1,
+                y: 8,
+                scale: 0.99,
             });
 
             const timeline = createTimeline({
@@ -81,10 +81,9 @@ export default function DemoTicketFlow({ theme = "dark" }) {
                     setCurrentStep(0);
                 }, 0)
                 .add("[data-ticket-card]", {
-                    opacity: [0, 1],
-                    y: [20, 0],
-                    scale: [0.97, 1],
-                    duration: 500,
+                    y: [8, 0],
+                    scale: [0.99, 1],
+                    duration: 450,
                 })
                 .add(
                     steps,
