@@ -38,7 +38,7 @@ export default function DashboardShell({ children }) {
         <div>
           <div className="flex items-center justify-between mb-7">
             <Link href="/dashboard" className="flex items-center gap-2.5 group">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand text-white shadow-xs transition-transform duration-150 group-hover:scale-105">
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand text-brand-foreground transition-transform duration-150 group-hover:scale-105">
                 <LuHeadphones size={17} />
               </div>
               <span className="text-lg font-bold tracking-tight text-text-primary">

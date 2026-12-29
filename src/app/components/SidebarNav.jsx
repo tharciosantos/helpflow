@@ -16,8 +16,8 @@ export default function SidebarNav({ dataCyPrefix = 'sidebar', showNotifications
   const getLinkClasses = (path) => {
     const isActive = activeHref === path;
     return isActive
-      ? 'bg-brand-soft text-brand-text font-medium border border-brand-border'
-      : 'text-text-secondary border border-transparent hover:bg-hover hover:text-text-primary';
+      ? 'bg-brand-soft text-brand-text font-semibold border border-border-strong'
+      : 'text-text-secondary border border-transparent hover:bg-hover/60 hover:text-text-primary';
   };
 
   return (

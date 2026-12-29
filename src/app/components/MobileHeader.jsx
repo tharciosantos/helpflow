@@ -7,13 +7,11 @@ import SidebarNav from './SidebarNav';
 import NotificationBell from './NotificationBell';
 import UserProfile from './UserProfile';
 import ThemeToggle from './ThemeToggle';
-import { useTheme } from './ThemeProvider';
 import useFocusTrap from './useFocusTrap';
 import { usePathname } from 'next/navigation';
 
 export default function MobileHeader() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
-  const { theme } = useTheme();
   const pathname = usePathname();
   const drawerRef = useRef(null);
   const openButtonRef = useRef(null);
@@ -102,22 +100,16 @@ export default function MobileHeader() {
             role="dialog"
             aria-modal="true"
             aria-label="Menu de navegação"
-            className={`fixed top-0 left-0 h-dvh w-[85vw] max-w-xs px-5 pt-5 pb-5 flex flex-col min-h-0 z-50 transform transition-transform duration-300 ease-in-out motion-reduce:transition-none md:hidden border-r [padding-bottom:max(1.25rem,env(safe-area-inset-bottom))] ${
-            theme === 'light'
-              ? 'bg-white text-slate-900 border-slate-200'
-              : 'bg-slate-900 text-white border-slate-800'
-          } ${drawerSlid ? 'translate-x-0' : '-translate-x-full'}`}
+            className={`fixed top-0 left-0 h-dvh w-[85vw] max-w-xs px-5 pt-5 pb-5 flex flex-col min-h-0 overflow-x-hidden z-50 transform transition-transform duration-300 ease-in-out motion-reduce:transition-none md:hidden border-r border-border-default bg-surface text-text-primary [padding-bottom:max(1.25rem,env(safe-area-inset-bottom))] ${drawerSlid ? 'translate-x-0' : '-translate-x-full'}`}
           >
-            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+            <div className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain">
               <div className="flex justify-between items-center mb-6">
-                <h1 className={`text-2xl font-bold tracking-tight ${
-                  theme === 'light' ? 'text-slate-900' : 'text-white'
-                }`}>HelpFlow</h1>
+                <h1 className="text-2xl font-bold tracking-tight text-text-primary">HelpFlow</h1>
                 <button
                   type="button"
                   data-cy="mobile-menu-close"
                   onClick={closeDrawer}
-                  className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg -m-1 p-2 ${theme === 'light' ? 'text-slate-500 hover:text-slate-900' : 'text-slate-400 hover:text-white'}`}
+                  className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg -m-1 p-2 text-text-secondary hover:bg-hover hover:text-text-primary"
                   aria-label="Fechar menu"
                 >
                   <LuX size={22} />
@@ -127,7 +119,7 @@ export default function MobileHeader() {
                  <SidebarNav dataCyPrefix="mobile-sidebar" showNotifications={false} />
               </div>
             </div>
-            <div className={`shrink-0 border-t pt-4 ${theme === 'light' ? 'border-slate-200' : 'border-slate-800'}`}>
+            <div className="shrink-0 min-w-0 border-t border-border-default pt-4">
               <UserProfile />
             </div>
           </aside>

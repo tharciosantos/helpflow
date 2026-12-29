@@ -13,7 +13,6 @@ import {
   nextPollDelay,
   POLL_INTERVAL_MS,
 } from '@/lib/notificationConnection';
-import { useTheme } from './ThemeProvider';
 import useFocusTrap from './useFocusTrap';
 
 const TYPE_LABEL = {
@@ -23,9 +22,9 @@ const TYPE_LABEL = {
 };
 
 const TYPE_STYLES = {
-  ASSIGNED: 'bg-sky-100 text-sky-700 border-sky-200 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-800/50',
-  COMMENT: 'bg-violet-100 text-violet-700 border-violet-200 dark:bg-violet-950/60 dark:text-violet-300 dark:border-violet-800/50',
-  STATUS: 'bg-amber-100 text-amber-700 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800/50',
+  ASSIGNED: 'bg-subtle text-text-primary border-border-strong',
+  COMMENT: 'bg-surface text-text-subtle border-border-default',
+  STATUS: 'bg-warning-soft text-warning border-warning-border',
 };
 
 function timeAgo(dateStr) {
@@ -59,8 +58,6 @@ function sortNotifications(list) {
 // o sino junto (o painel em portal nunca chegaria a abrir).
 export default function NotificationBell({ variant = 'nav' }) {
   const { data: session } = useSession();
-  const { theme } = useTheme();
-  const isLight = theme === 'light';
   const isIcon = variant === 'icon';
   const panelId = useId();
   const [notifications, setNotifications] = useState([]);
@@ -249,9 +246,7 @@ export default function NotificationBell({ variant = 'nav' }) {
 
   if (!session?.user) return null;
 
-  const btnBase = isLight
-    ? 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
-    : 'text-slate-400 hover:bg-slate-800/60 hover:text-slate-200';
+  const btnBase = 'text-text-secondary hover:bg-hover hover:text-text-primary';
   return (
     <div className={isIcon ? 'relative shrink-0' : 'relative'} ref={containerRef}>
       <button
@@ -274,7 +269,7 @@ export default function NotificationBell({ variant = 'nav' }) {
           {unreadCount > 0 && (
             <span
               data-cy={isIcon ? 'notification-badge-mobile' : undefined}
-              className={`absolute -right-1.5 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-bold leading-none text-white ${isIcon ? '' : 'md:hidden'}`}
+              className={`absolute -right-1.5 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-danger px-1 text-[10px] font-bold leading-none text-danger-foreground ${isIcon ? '' : 'md:hidden'}`}
             >
               {unreadCount > 9 ? '9+' : unreadCount}
             </span>
@@ -284,7 +279,7 @@ export default function NotificationBell({ variant = 'nav' }) {
         {!isIcon && unreadCount > 0 && (
           <span
             data-cy="notification-badge"
-            className="ml-auto inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1.5 text-[11px] font-bold text-white"
+            className="ml-auto inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-danger px-1.5 text-[11px] font-bold text-danger-foreground"
           >
             {unreadCount > 9 ? '9+' : unreadCount}
           </span>
@@ -307,20 +302,16 @@ export default function NotificationBell({ variant = 'nav' }) {
             aria-label="Notificações"
             data-cy="notification-dropdown"
             style={panelStyle || { visibility: 'hidden' }}
-            className="animate-notification-in flex flex-col overflow-hidden rounded-xl border border-border-strong bg-surface shadow-2xl ring-1 ring-black/10 dark:ring-white/10"
+            className="animate-notification-in flex flex-col overflow-hidden rounded-xl border border-border-default bg-surface text-text-primary shadow-sm"
           >
-            <div className={`flex shrink-0 items-center justify-between gap-2 border-b px-4 py-3.5 ${
-              isLight ? 'border-slate-200 bg-slate-50/70' : 'border-slate-800 bg-slate-950/30'
-            }`}>
+            <div className="flex shrink-0 items-center justify-between gap-2 border-b border-border-default bg-subtle px-4 py-3.5">
               <div className="flex min-w-0 items-center gap-2.5">
-                <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${
-                  isLight ? 'bg-emerald-50 text-emerald-600' : 'bg-emerald-950/60 text-emerald-400'
-                }`}>
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border-default bg-surface text-text-primary">
                   <LuBell size={16} />
                 </span>
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-bold leading-tight">Notificações</p>
-                  <p className="truncate text-[11px] leading-tight text-slate-500 dark:text-slate-400">
+                  <p className="truncate text-sm font-bold leading-tight text-text-primary">Notificações</p>
+                  <p className="truncate text-[11px] leading-tight text-text-subtle">
                     {getUnreadSummary({ unreadCount, failures })}
                   </p>
                 </div>
@@ -333,7 +324,7 @@ export default function NotificationBell({ variant = 'nav' }) {
                     onClick={markAllRead}
                     disabled={markingAll}
                     aria-label={markingAll ? 'Marcando todas como lidas' : 'Marcar todas como lidas'}
-                    className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-emerald-600 transition-colors hover:bg-emerald-50 disabled:opacity-50 dark:text-emerald-400 dark:hover:bg-emerald-950/40"
+                    className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-text-primary transition-colors hover:bg-surface disabled:opacity-50"
                   >
                     <LuCheckCheck size={15} />
                     <span className="hidden min-[420px]:inline">{markingAll ? 'Lendo...' : 'Ler todas'}</span>
@@ -343,7 +334,7 @@ export default function NotificationBell({ variant = 'nav' }) {
                   type="button"
                   onClick={() => setOpen(false)}
                   aria-label="Fechar notificações"
-                  className="inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+                  className="inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded-lg text-text-subtle transition-colors hover:bg-surface hover:text-text-primary"
                 >
                   <LuX size={18} />
                 </button>
@@ -357,11 +348,7 @@ export default function NotificationBell({ variant = 'nav' }) {
                   <div
                     data-cy="notification-connection-warning"
                     role="status"
-                    className={`flex items-start gap-2 border-b px-4 py-2.5 text-xs ${
-                      isLight
-                        ? 'border-amber-200 bg-amber-50 text-amber-800'
-                        : 'border-amber-900/60 bg-amber-950/40 text-amber-300'
-                    }`}
+                    className="flex items-start gap-2 border-b border-warning-border bg-warning-soft px-4 py-2.5 text-xs text-warning"
                   >
                     <LuCircleAlert size={14} className="mt-0.5 shrink-0" />
                     <div className="min-w-0">
@@ -371,7 +358,7 @@ export default function NotificationBell({ variant = 'nav' }) {
                         type="button"
                         data-cy="notification-retry"
                         onClick={() => load()}
-                        className="mt-1.5 rounded-md border border-amber-400/60 px-2 py-1 text-[11px] font-semibold transition hover:bg-amber-100/60 dark:hover:bg-amber-900/40"
+                        className="mt-1.5 rounded-md border border-warning-border px-2 py-1 text-[11px] font-semibold transition hover:bg-surface/60"
                       >
                         Tentar novamente
                       </button>
@@ -382,44 +369,42 @@ export default function NotificationBell({ variant = 'nav' }) {
 
               {notifications.length === 0 ? (
                 <div className="flex flex-col items-center gap-2.5 px-6 py-10 text-center">
-                  <span className={`flex h-12 w-12 items-center justify-center rounded-full ${
-                    isLight ? 'bg-slate-100 text-slate-400' : 'bg-slate-800/70 text-slate-500'
-                  }`}>
+                  <span className="flex h-12 w-12 items-center justify-center rounded-full bg-subtle text-text-subtle">
                     <LuBell size={22} />
                   </span>
                   <div>
-                    <p className={`text-sm font-semibold ${isLight ? 'text-slate-700' : 'text-slate-200'}`}>
+                    <p className="text-sm font-semibold text-text-primary">
                       Nenhuma notificação
                     </p>
-                    <p className="mt-1 text-xs leading-relaxed text-slate-500">
+                    <p className="mt-1 text-xs leading-relaxed text-text-secondary">
                       Quando um chamado for atribuído, comentado ou mudar de status, o aviso aparece aqui.
                     </p>
                   </div>
                 </div>
               ) : (
-                <ul className="divide-y divide-slate-200/60 dark:divide-slate-800/60">
+                <ul className="divide-y divide-border-default">
                   {notifications.map((n) => (
                     <li
                       key={n.id}
                       data-cy="notification-item"
                       className={`px-4 py-3.5 text-sm transition-colors ${
                         n.readAt
-                          ? isLight ? 'hover:bg-slate-50' : 'hover:bg-slate-800/40'
-                          : isLight ? 'bg-emerald-50/60 hover:bg-emerald-50' : 'bg-emerald-950/25 hover:bg-emerald-950/35'
+                          ? 'hover:bg-subtle/60'
+                          : 'bg-subtle/70 hover:bg-subtle'
                       }`}
                     >
                       <div className="flex min-w-0 items-start justify-between gap-2.5">
                         <div className="min-w-0 flex-1">
                           <div className="flex flex-wrap items-center gap-1.5">
-                            <span className={`inline-block rounded-full border px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${TYPE_STYLES[n.type] || 'bg-slate-200 text-slate-700 border-slate-300 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700'}`}>
+                            <span className={`inline-block rounded-full border px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${TYPE_STYLES[n.type] || 'bg-subtle text-text-subtle border-border-default'}`}>
                               {TYPE_LABEL[n.type] || n.type}
                             </span>
                             {!n.readAt && (
-                              <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-500" aria-label="Não lida" />
+                              <span className="h-2 w-2 shrink-0 rounded-full bg-brand" aria-label="Não lida" />
                             )}
-                            <span className="ml-auto shrink-0 text-[11px] text-slate-400">{timeAgo(n.createdAt)}</span>
+                            <span className="ml-auto shrink-0 text-[11px] text-text-subtle">{timeAgo(n.createdAt)}</span>
                           </div>
-                          <p className="mt-1.5 break-words text-[13px] leading-relaxed text-slate-700 [overflow-wrap:anywhere] dark:text-slate-200">{n.message}</p>
+                          <p className="mt-1.5 break-words text-[13px] leading-relaxed text-text-primary [overflow-wrap:anywhere]">{n.message}</p>
                           <div className="mt-2 flex flex-wrap items-center gap-3">
                             {/* AUD-42: o servidor marca `canOpen: false` quando o
                                 usuário perdeu acesso ao chamado (reatribuição);
@@ -428,7 +413,7 @@ export default function NotificationBell({ variant = 'nav' }) {
                               <Link
                                 href={`/ticket/${n.ticket.id}`}
                                 onClick={() => { if (!n.readAt) markRead(n.id); setOpen(false); }}
-                                className="inline-flex min-h-[32px] items-center text-xs font-bold text-emerald-600 hover:underline dark:text-emerald-400"
+                                className="inline-flex min-h-[32px] items-center text-xs font-semibold text-text-primary hover:underline"
                               >
                                 Abrir chamado →
                               </Link>
@@ -438,7 +423,7 @@ export default function NotificationBell({ variant = 'nav' }) {
                                 type="button"
                                 data-cy="notification-mark-read"
                                 onClick={() => markRead(n.id)}
-                                className="inline-flex min-h-[32px] items-center gap-1 text-xs font-semibold text-slate-400 hover:text-emerald-500"
+                                className="inline-flex min-h-[32px] items-center gap-1 text-xs font-medium text-text-subtle hover:text-text-primary"
                               >
                                 <LuCheck size={14} />
                                 Marcar lida

@@ -11,14 +11,14 @@ export default function ThemeToggle() {
     <button
       type="button"
       onClick={toggleTheme}
-      className="relative flex h-9 w-9 items-center justify-center rounded-lg border border-border-strong bg-surface text-text-secondary transition-colors hover:border-emerald-500/60 hover:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500"
+      className="relative flex h-9 w-9 items-center justify-center rounded-lg border border-border-default bg-surface text-text-secondary transition-colors hover:border-border-strong hover:bg-hover hover:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
       aria-label={isLight ? "Ativar modo escuro" : "Ativar modo claro"}
       title={isLight ? "Ativar modo escuro" : "Ativar modo claro"}
     >
       {isLight ? (
-        <LuSun size={18} className="text-amber-600" aria-hidden="true" />
+        <LuSun size={18} aria-hidden="true" />
       ) : (
-        <LuMoon size={18} className="text-slate-300" aria-hidden="true" />
+        <LuMoon size={18} aria-hidden="true" />
       )}
     </button>
   );

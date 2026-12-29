@@ -1,7 +1,7 @@
 'use client';
 
 const FIELD_BASE =
-  'w-full rounded-lg border border-border-strong bg-subtle px-3 py-2 text-sm text-text-primary placeholder:text-text-muted transition-colors focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 disabled:cursor-not-allowed disabled:opacity-60';
+  'w-full rounded-lg border border-border-strong bg-surface px-3 py-2 text-sm text-text-primary placeholder:text-text-secondary transition-colors focus:border-focus-ring focus:outline-none focus:ring-2 focus:ring-focus-ring/15 disabled:cursor-not-allowed disabled:opacity-60';
 
 export function Input({ className = '', ...props }) {
   return <input className={`h-10 ${FIELD_BASE} ${className}`} {...props} />;

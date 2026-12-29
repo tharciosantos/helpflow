@@ -1,12 +1,12 @@
 const VARIANTS = {
   error:
-    'border-red-500/30 bg-red-500/10 text-red-700 dark:text-red-300',
+    'border-error-border bg-error-soft text-error',
   success:
-    'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300',
+    'border-success-border bg-success-soft text-success',
   warning:
-    'border-amber-500/30 bg-amber-500/10 text-amber-800 dark:text-amber-300',
+    'border-warning-border bg-warning-soft text-warning',
   info:
-    'border-border-strong bg-subtle text-text-secondary',
+    'border-border-default bg-subtle text-text-subtle',
 };
 
 export default function Alert({
