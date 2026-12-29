@@ -21,11 +21,11 @@ export async function sendResetPasswordEmail(email, resetUrl) {
         <!DOCTYPE html>
         <html>
         <body style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
-          <h2 style="color: #14b8a6;">Recuperação de Senha</h2>
+          <h2 style="color: #18181B;">Recuperação de Senha</h2>
           <p>Olá,</p>
           <p>Você solicitou a redefinição da sua senha.</p>
           <p>Clique no botão abaixo para criar uma nova senha:</p>
-          <a href="${resetUrl}" style="display: inline-block; background-color: #14b8a6; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; margin: 20px 0;">
+          <a href="${resetUrl}" style="display: inline-block; background-color: #18181B; color: #FFFFFF; padding: 12px 24px; text-decoration: none; border-radius: 6px; margin: 20px 0;">
             Redefinir Senha
           </a>
           <p style="color: #666; font-size: 14px;">
@@ -35,7 +35,7 @@ export async function sendResetPasswordEmail(email, resetUrl) {
             Este link expira em 15 minutos.
           </p>
           <hr style="border: none; border-top: 1px solid #eee; margin: 20px 0;">
-          <p style="color: #999; font-size: 12px;">
+          <p style="color: #666; font-size: 12px;">
             HelpFlow - Sistema de suporte simplificado
           </p>
         </body>

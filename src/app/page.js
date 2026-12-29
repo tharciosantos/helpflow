@@ -33,24 +33,17 @@ const STEPS = [
 
 export default function Home() {
   const { theme } = useTheme();
-  const isLight = theme === "light";
 
   return (
     <div className="min-h-screen min-w-0 bg-canvas text-text-primary">
       {/* Header com Logo, Badge de Demonstração e Theme Toggle */}
-      <header className="sticky top-0 z-50 backdrop-blur-md border-b border-border-default bg-surface/85 px-4 py-2.5 sm:px-6 md:px-8 [padding-top:max(0.625rem,env(safe-area-inset-top))]">
+      <header className="sticky top-0 z-50 backdrop-blur-md border-b border-border-default bg-surface/90 px-4 py-2.5 sm:px-6 md:px-8 [padding-top:max(0.625rem,env(safe-area-inset-top))]">
         <div className="mx-auto flex max-w-5xl min-w-0 items-center justify-between gap-2">
           <div className="flex min-w-0 items-center gap-2 sm:gap-3">
-            <span className={`truncate text-lg sm:text-xl font-bold tracking-tight ${
-              isLight ? "text-slate-900" : "text-white"
-            }`}>
-              Help<span className="text-emerald-600 dark:text-emerald-400">Flow</span>
+            <span className="truncate text-lg sm:text-xl font-bold tracking-tight text-text-primary">
+              HelpFlow
             </span>
-            <span className={`hidden sm:inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold border ${
-              isLight
-                ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-                : "bg-emerald-950/50 text-emerald-300 border-emerald-800/40"
-            }`}>
+            <span className="hidden sm:inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium border border-border-default bg-subtle text-text-subtle">
               Demonstração Aberta
             </span>
           </div>
@@ -58,21 +51,17 @@ export default function Home() {
           <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             <Link
               href="/login"
-              className={`rounded-lg px-2.5 sm:px-3 py-2 text-sm font-medium transition ${
-                isLight
-                  ? "text-slate-600 hover:text-slate-950"
-                  : "text-slate-300 hover:text-white"
-              }`}
+              className="rounded-lg px-2.5 sm:px-3 py-2 text-sm font-medium text-text-secondary transition-colors hover:text-text-primary"
             >
               Entrar
             </Link>
             <Link
               href="/register"
-              className="rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white px-3 sm:px-3.5 py-2 sm:py-1.5 text-sm font-semibold transition shadow-xs whitespace-nowrap"
+              className="rounded-lg bg-brand hover:bg-brand-hover text-brand-foreground px-3 sm:px-3.5 py-2 sm:py-1.5 text-sm font-medium transition-colors whitespace-nowrap"
             >
               Criar Conta
             </Link>
-            <div className="border-l pl-2 sm:pl-3 ml-0.5 sm:ml-1 border-slate-300 dark:border-slate-700">
+            <div className="border-l border-border-default pl-2 sm:pl-3 ml-0.5 sm:ml-1">
               <ThemeToggle />
             </div>
           </div>
@@ -85,24 +74,16 @@ export default function Home() {
         <section className="pb-8 pt-8 sm:pb-12 sm:pt-12">
           <div className="grid min-w-0 items-center gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">
             <div className="min-w-0">
-              <div className={`inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold border ${
-                isLight
-                  ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-                  : "bg-emerald-950/50 text-emerald-300 border-emerald-800/40"
-              }`}>
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
+              <div className="inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-medium border border-border-default bg-subtle text-text-subtle">
+                <span className="h-1.5 w-1.5 rounded-full bg-text-primary" aria-hidden="true" />
                 Service desk por empresa, sem mistura
               </div>
 
-              <h1 className={`mt-3 text-[1.75rem] sm:text-4xl lg:text-[2.75rem] font-bold leading-[1.1] tracking-tight text-balance ${
-                isLight ? "text-slate-900" : "text-white"
-              }`}>
+              <h1 className="mt-3 text-[1.75rem] sm:text-4xl lg:text-[2.75rem] font-bold leading-[1.1] tracking-tight text-balance text-text-primary">
                 Cada chamado na empresa certa, com o dono certo.
               </h1>
 
-              <p className={`mt-3 max-w-xl text-sm sm:text-base leading-relaxed ${
-                isLight ? "text-slate-600" : "text-slate-300"
-              }`}>
+              <p className="mt-3 max-w-xl text-sm sm:text-base leading-relaxed text-text-secondary">
                 O HelpFlow separa por empresa, organiza a triagem e mostra o
                 andamento em tempo real — do “abri o chamado” ao “resolvido”.
               </p>
@@ -111,11 +92,9 @@ export default function Home() {
                 {PROOF_POINTS.map((point) => (
                   <li
                     key={point}
-                    className={`flex items-start gap-2 text-[13px] sm:text-sm font-medium ${
-                      isLight ? "text-slate-700" : "text-slate-200"
-                    }`}
+                    className="flex items-start gap-2 text-[13px] sm:text-sm font-medium text-text-primary"
                   >
-                    <LuCircleCheck size={17} className="mt-0.5 shrink-0 text-emerald-500" aria-hidden="true" />
+                    <LuCircleCheck size={17} className="mt-0.5 shrink-0 text-text-secondary" aria-hidden="true" />
                     <span>{point}</span>
                   </li>
                 ))}
@@ -125,16 +104,14 @@ export default function Home() {
                 <Link
                   href="/register"
                   data-cy="landing-cta-primary"
-                  className="inline-flex h-11 sm:h-10 items-center justify-center gap-2 rounded-lg bg-brand hover:bg-brand-hover text-white px-5 text-sm font-semibold transition-colors shadow-xs"
+                  className="inline-flex h-11 sm:h-10 items-center justify-center gap-2 rounded-lg bg-brand hover:bg-brand-hover text-brand-foreground px-5 text-sm font-semibold transition-colors"
                 >
                   Criar conta grátis
                   <LuArrowRight size={17} aria-hidden="true" />
                 </Link>
               </div>
 
-              <p className={`mt-3 text-xs leading-relaxed ${
-                isLight ? "text-slate-500" : "text-slate-400"
-              }`}>
+              <p className="mt-3 text-xs leading-relaxed text-text-secondary">
                 Sem cartão. Demonstração com dados fictícios — nenhum dado real é exposto.
               </p>
             </div>
@@ -147,15 +124,11 @@ export default function Home() {
         </section>
 
         {/* Como funciona */}
-        <section className={`border-t py-8 sm:py-12 ${
-          isLight ? "border-slate-200" : "border-slate-800"
-        }`}>
-          <p className="text-xs font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">
+        <section className="border-t border-border-default py-8 sm:py-12">
+          <p className="text-xs font-semibold uppercase tracking-widest text-text-secondary">
             Como funciona
           </p>
-          <h2 className={`mt-2 max-w-xl text-xl sm:text-2xl font-bold tracking-tight text-balance ${
-            isLight ? "text-slate-900" : "text-white"
-          }`}>
+          <h2 className="mt-2 max-w-xl text-xl sm:text-2xl font-bold tracking-tight text-balance text-text-primary">
             Do convite à resolução em 3 passos
           </h2>
 
@@ -163,27 +136,15 @@ export default function Home() {
             {STEPS.map((step) => (
               <li
                 key={step.number}
-                className={`rounded-xl border p-4 sm:p-5 ${
-                  isLight
-                    ? "border-slate-200 bg-white"
-                    : "border-slate-800 bg-slate-900/90"
-                }`}
+                className="rounded-xl border border-border-default bg-surface p-4 sm:p-5"
               >
-                <span className={`inline-flex h-8 w-8 items-center justify-center rounded-lg text-sm font-bold ${
-                  isLight
-                    ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                    : "bg-emerald-950/50 text-emerald-300 border border-emerald-800/40"
-                }`}>
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border-default bg-subtle text-sm font-bold text-text-primary">
                   {step.number}
                 </span>
-                <h3 className={`mt-3 text-sm sm:text-base font-bold ${
-                  isLight ? "text-slate-900" : "text-white"
-                }`}>
+                <h3 className="mt-3 text-sm sm:text-base font-bold text-text-primary">
                   {step.title}
                 </h3>
-                <p className={`mt-1.5 text-[13px] sm:text-sm leading-relaxed ${
-                  isLight ? "text-slate-600" : "text-slate-400"
-                }`}>
+                <p className="mt-1.5 text-[13px] sm:text-sm leading-relaxed text-text-secondary">
                   {step.description}
                 </p>
               </li>
@@ -192,15 +153,11 @@ export default function Home() {
         </section>
 
         {/* Recursos */}
-        <section className={`border-t py-8 sm:py-12 ${
-          isLight ? "border-slate-200" : "border-slate-800"
-        }`}>
-          <p className="text-xs font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">
+        <section className="border-t border-border-default py-8 sm:py-12">
+          <p className="text-xs font-semibold uppercase tracking-widest text-text-secondary">
             Recursos
           </p>
-          <h2 className={`mt-2 max-w-xl text-xl sm:text-2xl font-bold tracking-tight text-balance ${
-            isLight ? "text-slate-900" : "text-white"
-          }`}>
+          <h2 className="mt-2 max-w-xl text-xl sm:text-2xl font-bold tracking-tight text-balance text-text-primary">
             Feito para funcionário e suporte não se atropelarem
           </h2>
 
@@ -233,23 +190,17 @@ export default function Home() {
 
         {/* Faixa final de conversão */}
         <section className="pb-10 sm:pb-14">
-          <div className={`rounded-2xl border p-6 sm:p-8 text-center ${
-            isLight
-              ? "bg-emerald-600 border-emerald-600 text-white"
-              : "bg-emerald-950/60 border-emerald-800/50 text-white"
-          }`}>
-            <h2 className="mx-auto max-w-md text-xl sm:text-2xl font-bold tracking-tight text-balance">
+          <div className="rounded-2xl border border-border-default bg-surface p-6 sm:p-8 text-center">
+            <h2 className="mx-auto max-w-md text-xl sm:text-2xl font-bold tracking-tight text-balance text-text-primary">
               Organize o suporte antes do próximo chamado urgente
             </h2>
-            <p className={`mx-auto mt-2 max-w-md text-sm leading-relaxed ${
-              isLight ? "text-emerald-50" : "text-slate-300"
-            }`}>
+            <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-text-secondary">
               Crie o espaço da sua empresa e convide a equipe em minutos.
             </p>
             <Link
               href="/register"
               data-cy="landing-cta-final"
-              className="mt-5 inline-flex h-11 sm:h-10 w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-white px-5 text-sm font-semibold text-emerald-700 transition-colors hover:bg-emerald-50 shadow-xs"
+              className="mt-5 inline-flex h-11 sm:h-10 w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-brand hover:bg-brand-hover px-5 text-sm font-semibold text-brand-foreground transition-colors"
             >
               Começar agora
               <LuArrowRight size={17} aria-hidden="true" />
@@ -259,9 +210,7 @@ export default function Home() {
       </main>
 
       {/* Footer minimalista discreto */}
-      <footer className={`py-3 text-center text-[11px] border-t transition-colors [padding-bottom:max(0.75rem,env(safe-area-inset-bottom))] ${
-        isLight ? "border-slate-200 text-slate-400" : "border-slate-800 text-slate-500"
-      }`}>
+      <footer className="py-3 text-center text-[11px] border-t border-border-default text-text-secondary transition-colors [padding-bottom:max(0.75rem,env(safe-area-inset-bottom))]">
         <div className="max-w-5xl mx-auto px-4 flex flex-col min-[420px]:flex-row items-center justify-between gap-0.5 min-[420px]:gap-2">
           <span className="truncate">HelpFlow © {new Date().getFullYear()} - Plataforma de Atendimento</span>
           <span className="shrink-0">Desenvolvido por Tharcio Santos</span>
