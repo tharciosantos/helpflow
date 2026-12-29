@@ -11,7 +11,7 @@ Uma empresa contrata o mesmo sistema de suporte de outra, e os dados das duas n�
 
 **Projeto pessoal de portfólio**, publicado e consumido por quem abre o link.
 
-![Dashboard da Empresa / TI no tema escuro, com fila de chamados, filtros unificados e resumo geral](./docs/screenshots/04-dashboard-empresa-ti.png)
+![Dashboard da Empresa / TI no tema claro neutro, com fila de chamados, filtros unificados e resumo geral](./docs/screenshots/04-dashboard-empresa-ti.png)
 
 ---
 
@@ -42,7 +42,7 @@ O cadastro tem os dois lados do multi-tenant: criar o espaço da empresa (que re
 
 As capturas usam a empresa fictícia `DEMO-2026` ("HelpFlow Corporativo (Demo)") e as contas "Agente Demo" / "Cliente Demo".
 
-> O app tem tema claro e escuro nativos; o tema escuro é o padrão e ambos são renderizados no servidor, sem FOUC.
+> O app tem tema claro e escuro nativos; o tema claro neutro é o padrão e ambos são renderizados no servidor, sem FOUC.
 
 ---
 
@@ -130,8 +130,8 @@ Quem se cadastra com o código de uma empresa nasce `PENDING`: o login recusa e 
 
 - **Sino com polling de 30s**, para atribuição, comentário e mudança de status.
 - **Painel responsivo** — bottom-sheet no mobile, flyout no desktop.
-- **Design system** com tokens semânticos em Tailwind CSS 4 e fonte Geist.
-- **Tema claro/escuro** persistido em cookie e renderizado no servidor, sem FOUC.
+- **Design system** com tokens semânticos em Tailwind CSS 4 (paleta neutra minimalista com acentos semânticos para status, prioridade e feedback) e fonte Geist.
+- **Tema claro (padrão) e escuro** persistido em cookie e renderizado no servidor, sem FOUC.
 - **Acessibilidade** — rótulos semânticos, foco visível, focus trap nos painéis e respeito a `prefers-reduced-motion`.
 
 ### Segurança
