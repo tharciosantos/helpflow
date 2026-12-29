@@ -2,7 +2,7 @@
 
 ## Visão Geral
 
-- Sistema de help desk multi-tenant (`CLIENT` / `AGENT`) em Next.js 15.5 (App Router), React 19, JavaScript (ES2022), Tailwind CSS v4, Prisma 6 + PostgreSQL, NextAuth v4 (JWT), Zod 4, Upstash Redis (fallback em memória) e Nodemailer.
+- Sistema de help desk multi-tenant (`CLIENT` / `AGENT`) em Next.js 16 (App Router), React 19, JavaScript (ES2022), Tailwind CSS v4, Prisma 6 + PostgreSQL, NextAuth v4 (JWT), Zod 4, Sonner, Upstash Redis (fallback em memória) e Nodemailer.
 - Testes: Vitest com **331 testes** unitários de funções puras em `src/lib/` (ambiente `node`, sem jsdom/Testing Library) e Cypress E2E com 10 specs / **55 cenários** em `cypress/e2e/`.
 - Node: `>=22.23.4`.
 
