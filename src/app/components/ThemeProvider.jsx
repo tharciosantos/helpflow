@@ -3,7 +3,7 @@
 import { createContext, useContext, useEffect, useState, useSyncExternalStore } from "react";
 
 const ThemeContext = createContext({
-  theme: "dark",
+  theme: "light",
   toggleTheme: () => {},
 });
 
@@ -36,12 +36,12 @@ function subscribeToTheme(callback) {
   };
 }
 
-// Snapshot do cliente: lê do DOM (classe .light no <html>).
+// Snapshot do cliente: lê do DOM (classe .dark no <html>; padrão é light).
 function getClientSnapshot() {
-  return document.documentElement.classList.contains("light") ? "light" : "dark";
+  return document.documentElement.classList.contains("dark") ? "dark" : "light";
 }
 
-export default function ThemeProvider({ children, initialTheme = "dark" }) {
+export default function ThemeProvider({ children, initialTheme = "light" }) {
   // Snapshot do servidor: usa a prop 'initialTheme' lida do cookie via SSR layout.
   const getServerSnapshot = () => initialTheme;
 

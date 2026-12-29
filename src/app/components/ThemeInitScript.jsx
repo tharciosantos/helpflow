@@ -30,14 +30,9 @@ const themeInitScript = `(function(){try{
     }
   }
 
-  // 3. Preferência do sistema (primeiro acesso, sem preferência salva)
-  if (!theme && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
-    theme = 'light';
-  }
-
-  // 4. Fallback final
+  // 3. Fallback final: tema claro como padrão
   if (!theme) {
-    theme = 'dark';
+    theme = 'light';
   }
 
   // Aplicar no DOM antes da primeira pintura

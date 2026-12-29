@@ -10,11 +10,13 @@ import {
     LuCalendar,
     LuShield,
     LuClock,
+    LuCircleAlert,
     LuPencil,
     LuTrash2,
     LuMessageSquare
 } from 'react-icons/lu';
 import { getStatusDisplayNamePT, getStatusBadgeClasses, getPriorityBadge } from '@/lib/ticketUtils';
+import { isOverdue } from '@/lib/sla';
 import { formatDuration } from '@/lib/metrics';
 import { canDeleteTicket, canEditTicketContent } from '@/lib/ticketAuthorization';
 import CommentsSection from '../../../components/CommentsSection';
@@ -270,17 +272,17 @@ export default function TicketDetailsPage() {
                 data-cy="ticket-detail-loading"
                 className="flex h-64 items-center justify-center"
             >
-                <div className="h-8 w-8 animate-spin rounded-full border-4 border-emerald-500 border-t-transparent"></div>
+                <div className="h-8 w-8 animate-spin rounded-full border-4 border-brand border-t-transparent"></div>
             </div>
         );
     }
 
     if (error && !ticket && !isDeleting) {
-        return <div className={`p-8 text-center ${theme === 'light' ? 'text-red-600' : 'text-red-400'}`}>{error}</div>;
+        return <div className="p-8 text-center text-error">{error}</div>;
     }
 
     if (!ticket) {
-        return <div className={`p-8 text-center ${theme === 'light' ? 'text-slate-500' : 'text-gray-400'}`}>Chamado não encontrado.</div>;
+        return <div className="p-8 text-center text-text-secondary">Chamado não encontrado.</div>;
     }
 
     const canManageTicket = session?.user?.role === 'AGENT' || session?.user?.id === ticket.authorId;
@@ -291,9 +293,9 @@ export default function TicketDetailsPage() {
     const canDeleteContent = canDeleteTicket(session?.user, ticket);
 
     const STATUS_DOT = {
-        OPEN: 'bg-emerald-500',
-        IN_PROGRESS: 'bg-amber-500',
-        CLOSED: 'bg-slate-400',
+        OPEN: 'bg-success',
+        IN_PROGRESS: 'bg-warning',
+        CLOSED: 'bg-neutral-status',
     };
 
     return (
@@ -323,13 +325,23 @@ export default function TicketDetailsPage() {
 
                     <div className="flex flex-wrap items-center gap-1.5 shrink-0">
                         <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-medium rounded-full ${getStatusBadgeClasses(ticket.status, theme)}`}>
-                            <span className={`h-1.5 w-1.5 rounded-full ${STATUS_DOT[ticket.status] || 'bg-slate-400'}`} aria-hidden="true" />
+                            <span className={`h-1.5 w-1.5 rounded-full ${STATUS_DOT[ticket.status] || 'bg-neutral-status'}`} aria-hidden="true" />
                             {getStatusDisplayNamePT(ticket.status)}
                         </span>
+                        {isOverdue(ticket) && (
+                            <span
+                                data-cy="ticket-detail-overdue"
+                                className="inline-flex items-center gap-1 rounded-md border border-error-border bg-error-soft px-2 py-0.5 text-xs font-medium text-error"
+                                title={`Prazo expirado em ${new Date(ticket.dueAt).toLocaleString('pt-BR')}`}
+                            >
+                                <LuCircleAlert size={12} aria-hidden="true" />
+                                Atrasado
+                            </span>
+                        )}
                         {ticket.priority && (() => {
                             const { label, classes } = getPriorityBadge(ticket.priority, theme);
                             return (
-                                <span className={`px-2 py-0.5 text-xs font-medium rounded-md ${classes}`}>
+                                <span className={`px-2 py-0.5 text-xs rounded-md ${classes}`}>
                                     {label}
                                 </span>
                             );
@@ -338,7 +350,7 @@ export default function TicketDetailsPage() {
                 </div>
 
                 <div className="rounded-lg p-4 border border-border-default bg-subtle text-text-primary min-w-0">
-                    <h3 className="text-xs font-medium text-text-muted mb-1.5">
+                    <h3 className="text-xs font-medium text-text-subtle mb-1.5">
                         Descrição do chamado
                     </h3>
                     <p className="whitespace-pre-wrap break-words text-sm leading-relaxed [overflow-wrap:anywhere]">
@@ -348,11 +360,11 @@ export default function TicketDetailsPage() {
 
                 <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 pt-4 border-t border-border-default">
                     <div className="flex items-center gap-2.5 min-w-0">
-                        <div className="p-2 rounded-lg shrink-0 bg-blue-500/10 text-blue-600 dark:text-blue-400">
+                        <div className="p-2 rounded-lg shrink-0 bg-subtle text-text-subtle">
                             <LuUser size={15} />
                         </div>
                         <div className="min-w-0">
-                            <span className="block text-xs text-text-muted">Criado por</span>
+                            <span className="block text-xs text-text-secondary">Criado por</span>
                             <span className="block text-xs font-semibold text-text-primary truncate" title={ticket.author?.name || 'Desconhecido'}>
                                 {ticket.author?.name || 'Desconhecido'}
                             </span>
@@ -360,11 +372,11 @@ export default function TicketDetailsPage() {
                     </div>
 
                     <div className="flex items-center gap-2.5 min-w-0">
-                        <div className="p-2 rounded-lg shrink-0 bg-blue-500/10 text-blue-600 dark:text-blue-400">
+                        <div className="p-2 rounded-lg shrink-0 bg-subtle text-text-subtle">
                             <LuCalendar size={15} />
                         </div>
                         <div className="min-w-0">
-                            <span className="block text-xs text-text-muted">Abertura</span>
+                            <span className="block text-xs text-text-secondary">Abertura</span>
                             <span className="block text-xs font-semibold text-text-primary tabular-nums">
                                 {new Date(ticket.createdAt).toLocaleDateString('pt-BR')}
                             </span>
@@ -372,11 +384,11 @@ export default function TicketDetailsPage() {
                     </div>
 
                     <div className="flex items-center gap-2.5 min-w-0">
-                        <div className="p-2 rounded-lg shrink-0 bg-emerald-500/10 text-brand-text">
+                        <div className="p-2 rounded-lg shrink-0 bg-subtle text-text-subtle">
                             <LuShield size={15} />
                         </div>
                         <div className="min-w-0">
-                            <span className="block text-xs text-text-muted">Responsável</span>
+                            <span className="block text-xs text-text-secondary">Responsável</span>
                             <span className="block text-xs font-semibold text-text-primary truncate" title={ticket.agent?.name || 'Não atribuído'}>
                                 {ticket.agent?.name || 'Não atribuído'}
                             </span>
@@ -384,11 +396,11 @@ export default function TicketDetailsPage() {
                     </div>
 
                     <div className="flex items-center gap-2.5 min-w-0">
-                        <div className="p-2 rounded-lg shrink-0 bg-emerald-500/10 text-brand-text">
+                        <div className="p-2 rounded-lg shrink-0 bg-subtle text-text-subtle">
                             <LuClock size={15} />
                         </div>
                         <div className="min-w-0">
-                            <span className="block text-xs text-text-muted">Atualização</span>
+                            <span className="block text-xs text-text-secondary">Atualização</span>
                             <span className="block text-xs font-semibold text-text-primary tabular-nums">
                                 {new Date(ticket.updatedAt).toLocaleDateString('pt-BR')}
                             </span>
@@ -398,13 +410,13 @@ export default function TicketDetailsPage() {
                     <div className="flex items-center gap-2.5 min-w-0">
                         <div className={`p-2 rounded-lg shrink-0 ${
                             ticket.firstResponseAt
-                                ? 'bg-sky-500/10 text-sky-600 dark:text-sky-400'
-                                : 'bg-amber-500/10 text-amber-600 dark:text-amber-400'
+                                ? 'bg-success-soft text-success'
+                                : 'bg-warning-soft text-warning'
                         }`}>
                             <LuMessageSquare size={15} />
                         </div>
                         <div className="min-w-0">
-                            <span className="block text-xs text-text-muted">1ª Resposta</span>
+                            <span className="block text-xs text-text-secondary">1ª Resposta</span>
                             <span
                                 data-cy="ticket-first-response"
                                 className="block text-xs font-semibold text-text-primary truncate"
@@ -437,7 +449,7 @@ export default function TicketDetailsPage() {
                                     data-cy="ticket-detail-status"
                                     value={newStatus}
                                     onChange={(e) => setNewStatus(e.target.value)}
-                                    className="w-full rounded-lg border border-border-strong bg-subtle px-3 py-2 text-sm font-medium text-text-primary focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                                    className="w-full rounded-lg border border-border-strong bg-surface px-3 py-2 text-sm font-medium text-text-primary focus:border-focus-ring focus:outline-none focus:ring-2 focus:ring-focus-ring/15"
                                     disabled={isUpdating}
                                 >
                                     <option value="OPEN">Aberto</option>
@@ -455,7 +467,7 @@ export default function TicketDetailsPage() {
                                     data-cy="ticket-detail-priority"
                                     value={newPriority}
                                     onChange={(e) => setNewPriority(e.target.value)}
-                                    className="w-full rounded-lg border border-border-strong bg-subtle px-3 py-2 text-sm font-medium text-text-primary focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                                    className="w-full rounded-lg border border-border-strong bg-surface px-3 py-2 text-sm font-medium text-text-primary focus:border-focus-ring focus:outline-none focus:ring-2 focus:ring-focus-ring/15"
                                     disabled={isUpdating}
                                 >
                                     <option value="LOW">Baixa</option>
@@ -474,7 +486,7 @@ export default function TicketDetailsPage() {
                                     data-cy="ticket-detail-agent"
                                     value={newAgentId}
                                     onChange={(e) => setNewAgentId(e.target.value)}
-                                    className="w-full rounded-lg border border-border-strong bg-subtle px-3 py-2 text-sm font-medium text-text-primary focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                                    className="w-full rounded-lg border border-border-strong bg-surface px-3 py-2 text-sm font-medium text-text-primary focus:border-focus-ring focus:outline-none focus:ring-2 focus:ring-focus-ring/15"
                                     disabled={isUpdating}
                                 >
                                     <option value="">Não atribuído</option>
@@ -495,7 +507,7 @@ export default function TicketDetailsPage() {
                                     disabled={isUpdating}
                                     data-cy="ticket-detail-status-submit"
                                     onClick={handleQuickUpdate}
-                                    className="inline-flex h-9 items-center gap-2 rounded-lg bg-brand px-4 text-sm font-medium text-white transition-colors hover:bg-brand-hover disabled:opacity-50 disabled:cursor-wait"
+                                    className="inline-flex h-9 items-center gap-2 rounded-lg bg-brand px-4 text-sm font-medium text-brand-foreground transition-colors hover:bg-brand-hover disabled:opacity-50 disabled:cursor-wait"
                                 >
                                     {isUpdating ? 'Salvando...' : 'Salvar Alterações Rápidas'}
                                 </button>
@@ -505,7 +517,7 @@ export default function TicketDetailsPage() {
                                 <Link
                                     data-cy="ticket-detail-edit-link"
                                     href={`/dashboard/ticket/${ticket.id}/edit`}
-                                    className="inline-flex h-9 items-center gap-2 rounded-lg border border-border-strong bg-surface px-3.5 text-sm font-medium text-text-primary transition-colors hover:border-brand-border hover:bg-hover hover:text-brand-text"
+                                    className="inline-flex h-9 items-center gap-2 rounded-lg border border-border-strong bg-surface px-3.5 text-sm font-medium text-text-primary transition-colors hover:bg-hover"
                                 >
                                     <LuPencil size={14} />
                                     Editar informações completas
@@ -514,7 +526,7 @@ export default function TicketDetailsPage() {
                                 <span
                                     data-cy="ticket-edit-blocked"
                                     title="Só é possível editar o chamado enquanto ele está Aberto"
-                                    className="inline-flex h-9 items-center gap-2 rounded-lg border border-border-default bg-subtle px-3.5 text-sm font-medium text-text-muted"
+                                    className="inline-flex h-9 items-center gap-2 rounded-lg border border-border-default bg-subtle px-3.5 text-sm font-medium text-text-subtle"
                                 >
                                     <LuPencil size={14} />
                                     Edição disponível só com o chamado Aberto
@@ -527,7 +539,7 @@ export default function TicketDetailsPage() {
                                 data-cy="ticket-detail-delete"
                                 onClick={() => setConfirmDeleteTicket(true)}
                                 disabled={isDeleting}
-                                className="inline-flex h-9 items-center gap-2 rounded-lg border border-red-500/30 bg-red-500/10 px-3.5 text-sm font-medium text-red-600 dark:text-red-400 transition-colors hover:bg-red-600 hover:text-white hover:border-red-600 disabled:opacity-50 disabled:cursor-not-allowed"
+                                className="inline-flex h-9 items-center gap-2 rounded-lg border border-error-border bg-error-soft px-3.5 text-sm font-medium text-error transition-colors hover:bg-danger hover:text-danger-foreground hover:border-danger disabled:opacity-50 disabled:cursor-not-allowed"
                             >
                                 <LuTrash2 size={15} />
                                 {isDeleting ? 'Removendo...' : 'Remover chamado'}
@@ -535,8 +547,8 @@ export default function TicketDetailsPage() {
                         )}
                     </div>
 
-                    {error && <p role="alert" className="text-sm text-red-600 dark:text-red-400">{error}</p>}
-                    {success && <p role="status" className="text-sm text-brand-text">{success}</p>}
+                    {error && <p role="alert" className="text-sm text-error">{error}</p>}
+                    {success && <p role="status" className="text-sm text-success">{success}</p>}
                 </div>
             )}
 

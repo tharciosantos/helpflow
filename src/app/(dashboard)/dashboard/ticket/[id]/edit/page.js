@@ -7,13 +7,11 @@ import { LuArrowLeft, LuPencil } from 'react-icons/lu';
 import EditTicketForm from '../../../../../components/EditTicketForm';
 import { useSession } from 'next-auth/react';
 import { canEditTicketContent } from '@/lib/ticketAuthorization';
-import { useTheme } from '../../../../../components/ThemeProvider';
 
 export default function EditTicketPage() {
     const { id } = useParams();
     const router = useRouter();
     const { data: session, status: sessionStatus } = useSession();
-    const { theme } = useTheme();
     const [ticket, setTicket] = useState(null);
     const [agents, setAgents] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -61,11 +59,11 @@ export default function EditTicketPage() {
     };
 
     if (loading || sessionStatus === 'loading') {
-        return <p className={`text-center mt-12 ${theme === 'light' ? 'text-slate-500' : 'text-slate-400'}`}>Carregando chamado...</p>;
+        return <p className="text-center mt-12 text-text-secondary">Carregando chamado...</p>;
     }
 
     if (error) {
-        return <p className={`text-center mt-12 ${theme === 'light' ? 'text-red-600' : 'text-red-400'}`}>{error}</p>;
+        return <p className="text-center mt-12 text-error">{error}</p>;
     }
 
     // CLIENT só edita conteúdo com o chamado OPEN: sem esta barreira o

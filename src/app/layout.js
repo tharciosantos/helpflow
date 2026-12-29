@@ -32,19 +32,13 @@ export default async function RootLayout({ children }) {
   // 100% de qualquer flash (FOUC) visual.
   const cookieStore = await cookies();
   const themeCookie = cookieStore.get("helpflow-theme")?.value;
-  const initialTheme = themeCookie === "light" ? "light" : "dark";
-  const htmlClassName = initialTheme === "light" ? "light" : "dark";
+  const initialTheme = themeCookie === "dark" ? "dark" : "light";
+  const htmlClassName = initialTheme === "dark" ? "dark" : "light";
 
   return (
     // suppressHydrationWarning é mantido como salvaguarda caso o script
     // de fallback (ThemeInitScript) precise ajustar a classe no primeiro acesso.
     <html lang="pt-BR" className={htmlClassName} suppressHydrationWarning>
-      {/* Script de fallback para primeira visita (sem cookie salvo), detectando
-          o matchMedia do SO antes da primeira pintura.
-          Fica como filho direto do <html>, sem um <head> explícito: o Next.js
-          gerencia o <head> e declarar outro lá dentro causa hydration mismatch
-          (React error #418) no primeiro render. */}
-      <ThemeInitScript />
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
         // suppressHydrationWarning também no <body>: algumas extensões de
@@ -53,6 +47,10 @@ export default async function RootLayout({ children }) {
         // em produção é inofensivo e não existe. O atributo é apenas ignorado.
         suppressHydrationWarning
       >
+        {/* Script inline de sincronização do tema antes da hidratação.
+            Mantido dentro de <body> para evitar erro de aninhamento do React 19
+            (<script> como filho direto de <html>). */}
+        <ThemeInitScript />
         <ThemeProvider initialTheme={initialTheme}>
           <AuthProvider>
             {children}

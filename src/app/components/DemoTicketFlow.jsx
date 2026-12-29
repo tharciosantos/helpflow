@@ -157,11 +157,6 @@ export default function DemoTicketFlow({ theme = "dark" }) {
             aria-labelledby="demo-ticket-title"
         >
             <div
-                className="absolute -inset-6 rounded-full bg-emerald-500/10 blur-3xl"
-                aria-hidden="true"
-            />
-
-            <div
                 data-ticket-card
                 {...(canAnimate
                     ? {
@@ -179,27 +174,19 @@ export default function DemoTicketFlow({ theme = "dark" }) {
                             : "Clique para pausar animação",
                     }
                     : {})}
-                className={`relative overflow-hidden rounded-2xl border p-4 sm:p-5 shadow-xl transition-shadow ${
+                className={`relative overflow-hidden rounded-2xl border border-border-default bg-surface p-4 sm:p-5 transition-colors hover:border-border-strong ${
                     canAnimate ? "cursor-pointer" : ""
-                } ${
-                    theme === "light"
-                        ? "border-slate-200 bg-white shadow-slate-200/50 hover:shadow-md"
-                        : "border-slate-800 bg-slate-900/95 shadow-black/30 hover:shadow-md"
                 }`}
             >
                 <div className="flex items-start justify-between gap-3">
                     <div>
-                        <p className={`text-xs font-mono font-semibold ${
-                            theme === "light" ? "text-slate-500" : "text-slate-400"
-                        }`}>
+                        <p className="text-xs font-mono font-semibold text-text-secondary">
                             Chamado #1042
                         </p>
 
                         <h2
                             id="demo-ticket-title"
-                            className={`mt-1 text-base sm:text-lg font-bold leading-snug ${
-                                theme === "light" ? "text-slate-900" : "text-white"
-                            }`}
+                            className="mt-1 text-base sm:text-lg font-bold leading-snug text-text-primary"
                         >
                             Falha ao acessar relatório mensal
                         </h2>
@@ -216,18 +203,12 @@ export default function DemoTicketFlow({ theme = "dark" }) {
                     </span>
                 </div>
 
-                <p className={`mt-2 text-xs sm:text-sm leading-relaxed ${
-                    theme === "light" ? "text-slate-600" : "text-slate-400"
-                }`}>
+                <p className="mt-2 text-xs sm:text-sm leading-relaxed text-text-secondary">
                     O relatório não carrega após a seleção do período.
                 </p>
 
-                <div className={`mt-3.5 border-t pt-3 ${
-                    theme === "light" ? "border-slate-200" : "border-slate-800"
-                }`}>
-                    <p className={`text-[11px] font-bold uppercase tracking-wider ${
-                        theme === "light" ? "text-slate-500" : "text-slate-400"
-                    }`}>
+                <div className="mt-3.5 border-t border-border-default pt-3">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-text-secondary">
                         Andamento
                     </p>
 
@@ -243,22 +224,16 @@ export default function DemoTicketFlow({ theme = "dark" }) {
                                     aria-current={isCurrent ? "step" : undefined}
                                     className={`flex items-center gap-2.5 text-xs sm:text-sm transition-colors duration-150 ${
                                         isCurrent || isCompleted
-                                            ? theme === "light"
-                                                ? "text-slate-900 font-medium"
-                                                : "text-white font-medium"
-                                            : theme === "light"
-                                                ? "text-slate-500"
-                                                : "text-slate-400"
+                                            ? "text-text-primary font-medium"
+                                            : "text-text-secondary"
                                     }`}
                                 >
                                     <span
                                         className={`h-2.5 w-2.5 rounded-full transition-colors duration-150 ${isCurrent
-                                            ? "bg-emerald-600 ring-4 ring-emerald-500/20 dark:bg-emerald-400 dark:ring-emerald-400/20 scale-110"
+                                            ? "bg-brand ring-4 ring-focus-ring/15 scale-110"
                                             : isCompleted
-                                                ? "bg-emerald-400 dark:bg-emerald-600"
-                                                : theme === "light"
-                                                    ? "bg-slate-300"
-                                                    : "bg-slate-600"
+                                                ? "bg-text-subtle"
+                                                : "bg-border-strong"
                                             }`}
                                     />
 
@@ -278,17 +253,11 @@ export default function DemoTicketFlow({ theme = "dark" }) {
                     </ol>
                 </div>
 
-                <div className={`mt-3.5 flex items-center justify-between rounded-lg px-3 py-2 text-xs ${
-                    theme === "light"
-                        ? "bg-slate-100/70"
-                        : "bg-slate-950/70"
-                }`}>
-                    <span className={theme === "light" ? "text-slate-600" : "text-slate-400"}>
+                <div className="mt-3.5 flex items-center justify-between rounded-lg bg-subtle px-3 py-2 text-xs">
+                    <span className="text-text-subtle">
                         Responsável
                     </span>
-                    <span className={`font-semibold ${
-                        theme === "light" ? "text-slate-900" : "text-white"
-                    }`}>
+                    <span className="font-semibold text-text-primary">
                         Equipe de suporte
                     </span>
                 </div>
@@ -302,11 +271,7 @@ export default function DemoTicketFlow({ theme = "dark" }) {
                         e.stopPropagation();
                         toggleAnimation();
                     }}
-                    className={`relative z-10 mx-auto mt-3 flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500 ${
-                        theme === "light"
-                            ? "border-slate-300 bg-white text-slate-700 hover:border-emerald-500 hover:text-emerald-700"
-                            : "border-slate-700 bg-slate-900 text-slate-200 hover:border-slate-500 hover:bg-slate-800 hover:text-white"
-                    }`}
+                    className="relative z-10 mx-auto mt-3 flex items-center gap-1.5 rounded-lg border border-border-strong bg-surface px-3 py-1.5 text-xs font-medium text-text-primary transition-colors hover:bg-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                     aria-label={isPaused ? "Retomar animação" : "Pausar animação"}
                     aria-pressed={isPaused}
                 >

@@ -61,28 +61,16 @@ export default function FeatureCard({ title, description, delay = 0, theme = "da
     <article
       ref={ref}
       data-revealed={hasAnimated ? "true" : "false"}
-      className={`hover-lift group h-full rounded-xl border p-4 sm:p-5 transition-all duration-300 ${
+      className={`hover-lift group h-full rounded-xl border border-border-default bg-surface p-4 sm:p-5 transition-colors duration-200 hover:border-border-strong ${
         revealSkipped ? "" : hasAnimated ? "animate-reveal" : "scroll-reveal"
-      } ${
-        theme === "light"
-          ? "border-slate-200 bg-white hover:border-emerald-200 hover:shadow-md"
-          : "border-slate-800 bg-slate-900/90 hover:border-slate-700 hover:shadow-md"
       }`}
       style={{ animationDelay: `${delay}ms` }}
     >
-      <div className={`mb-3 inline-flex h-9 w-9 items-center justify-center rounded-xl border transition-transform duration-300 group-hover:scale-105 ${
-        theme === "light"
-          ? "border-emerald-200/80 bg-emerald-50 text-emerald-600"
-          : "border-emerald-900/40 bg-emerald-950/40 text-emerald-400"
-      }`}>
+      <div className="mb-3 inline-flex h-9 w-9 items-center justify-center rounded-xl border border-border-default bg-subtle text-text-primary transition-transform duration-300 group-hover:scale-105">
         <IconComponent size={17} />
       </div>
-      <h2 className={`text-sm sm:text-base font-bold ${
-        theme === "light" ? "text-slate-900" : "text-white"
-      }`}>{title}</h2>
-      <p className={`mt-1.5 text-[13px] sm:text-sm leading-relaxed ${
-        theme === "light" ? "text-slate-600" : "text-slate-400"
-      }`}>
+      <h2 className="text-sm sm:text-base font-bold text-text-primary">{title}</h2>
+      <p className="mt-1.5 text-[13px] sm:text-sm leading-relaxed text-text-secondary">
         {description}
       </p>
     </article>

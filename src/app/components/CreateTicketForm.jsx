@@ -2,10 +2,8 @@
 
 import { useState } from 'react';
 import { LuSend, LuCircleAlert, LuCircleCheck } from 'react-icons/lu';
-import { useTheme } from './ThemeProvider';
 
 export default function CreateTicketForm({ onTicketCreated }) {
-  const { theme } = useTheme();
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [statusMessage, setStatusMessage] = useState('');
@@ -57,7 +55,7 @@ export default function CreateTicketForm({ onTicketCreated }) {
             htmlFor="title"
             className="mb-1.5 block text-xs font-medium text-text-secondary"
           >
-            Título do chamado <span className="text-red-500">*</span>
+            Título do chamado <span className="text-error">*</span>
           </label>
           <input
             data-cy="ticket-create-title"
@@ -70,9 +68,9 @@ export default function CreateTicketForm({ onTicketCreated }) {
             minLength={5}
             maxLength={100}
             placeholder="Ex: Erro ao emitir relatório mensal no dashboard"
-            className="h-10 w-full rounded-lg border border-border-strong bg-subtle px-3 text-sm text-text-primary placeholder:text-text-muted transition-colors focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+            className="h-10 w-full rounded-lg border border-border-strong bg-surface px-3 text-sm text-text-primary placeholder:text-text-secondary transition-colors focus:border-focus-ring focus:outline-none focus:ring-2 focus:ring-focus-ring/15"
           />
-          <p className="mt-1 text-xs text-text-muted">
+          <p className="mt-1 text-xs text-text-secondary">
             Mínimo de 5 caracteres.
           </p>
         </div>
@@ -83,7 +81,7 @@ export default function CreateTicketForm({ onTicketCreated }) {
             htmlFor="description"
             className="mb-1.5 block text-xs font-medium text-text-secondary"
           >
-            Descrição detalhada <span className="text-red-500">*</span>
+            Descrição detalhada <span className="text-error">*</span>
           </label>
           <textarea
             data-cy="ticket-create-description"
@@ -94,7 +92,7 @@ export default function CreateTicketForm({ onTicketCreated }) {
             onChange={(e) => setDescription(e.target.value)}
             required
             placeholder="Explique o problema, comportamento esperado ou passos para reproduzir..."
-            className="w-full rounded-lg border border-border-strong bg-subtle px-3 py-2.5 text-sm leading-relaxed text-text-primary placeholder:text-text-muted transition-colors focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+            className="w-full rounded-lg border border-border-strong bg-surface px-3 py-2.5 text-sm leading-relaxed text-text-primary placeholder:text-text-secondary transition-colors focus:border-focus-ring focus:outline-none focus:ring-2 focus:ring-focus-ring/15"
           />
         </div>
 
@@ -112,7 +110,7 @@ export default function CreateTicketForm({ onTicketCreated }) {
             name="priority"
             value={priority}
             onChange={(e) => setPriority(e.target.value)}
-            className="w-full rounded-lg border border-border-strong bg-subtle px-3 py-2.5 text-sm font-medium text-text-primary transition-colors focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+            className="w-full rounded-lg border border-border-strong bg-surface px-3 py-2.5 text-sm font-medium text-text-primary transition-colors focus:border-focus-ring focus:outline-none focus:ring-2 focus:ring-focus-ring/15"
           >
             <option value="LOW">Baixa - Dúvidas e solicitações gerais</option>
             <option value="MEDIUM">Média - Problema que não impede a operação</option>
@@ -128,7 +126,7 @@ export default function CreateTicketForm({ onTicketCreated }) {
           data-cy="ticket-create-submit"
           type="submit"
           disabled={loading}
-          className="inline-flex h-10 w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-brand px-5 text-sm font-medium text-white shadow-xs transition-colors hover:bg-brand-hover disabled:opacity-50"
+          className="inline-flex h-10 w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-brand px-5 text-sm font-medium text-brand-foreground transition-colors hover:bg-brand-hover disabled:opacity-50"
         >
           <LuSend size={15} />
           {loading ? 'Criando chamado...' : 'Criar Chamado'}
@@ -141,8 +139,8 @@ export default function CreateTicketForm({ onTicketCreated }) {
           aria-live="polite"
           className={`mt-4 flex items-center gap-2 rounded-lg border p-3 text-sm ${
             statusMessage.startsWith('Erro')
-              ? 'border-red-500/30 bg-red-500/10 text-red-700 dark:text-red-300'
-              : 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
+              ? 'border-error-border bg-error-soft text-error'
+              : 'border-success-border bg-success-soft text-success'
           }`}
         >
           {statusMessage.startsWith('Erro') ? <LuCircleAlert size={18} /> : <LuCircleCheck size={18} />}

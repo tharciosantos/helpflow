@@ -2,10 +2,8 @@
 
 import { useState } from 'react';
 import { calendarDayDiff } from '@/lib/sla';
-import { useTheme } from './ThemeProvider';
 
 export default function EditTicketForm({ ticket, onTicketUpdated, isAgent = false, agents = [] }) {
-    const { theme } = useTheme();
     // Inicializa cada estado com o valor atual do ticket
     // Assim o formulário já abre preenchido com os dados existentes
     const [title, setTitle] = useState(ticket.title);
@@ -138,18 +136,14 @@ export default function EditTicketForm({ ticket, onTicketUpdated, isAgent = fals
                 <div
                     role="alert"
                     data-cy="ticket-edit-conflict"
-                    className={`rounded-xl border p-3 text-sm ${
-                        theme === 'light'
-                            ? 'bg-amber-50 border-amber-200 text-amber-800'
-                            : 'bg-amber-950/40 border-amber-900/60 text-amber-300'
-                    }`}
+                    className="rounded-xl border border-warning-border bg-warning-soft p-3 text-sm text-warning"
                 >
                     <p className="font-semibold">{conflict.message}</p>
                     <button
                         type="button"
                         data-cy="ticket-edit-conflict-reload"
                         onClick={() => window.location.reload()}
-                        className="mt-2 rounded-lg border border-amber-400/60 px-3 py-1.5 text-xs font-semibold transition hover:bg-amber-100/60 dark:hover:bg-amber-900/40"
+                        className="mt-2 rounded-lg border border-warning-border px-3 py-1.5 text-xs font-semibold transition hover:bg-surface/60"
                     >
                         Recarregar chamado
                     </button>
@@ -157,9 +151,7 @@ export default function EditTicketForm({ ticket, onTicketUpdated, isAgent = fals
             )}
 
             {error && (
-                <div role="alert" className={`rounded-xl border p-3 text-sm ${
-                    theme === 'light' ? 'bg-red-50 border-red-200 text-red-700' : 'bg-red-950/40 border-red-900/60 text-red-300'
-                }`}>
+                <div role="alert" className="rounded-xl border border-error-border bg-error-soft p-3 text-sm text-error">
                     {error}
                 </div>
             )}
@@ -167,7 +159,7 @@ export default function EditTicketForm({ ticket, onTicketUpdated, isAgent = fals
             {/* TÍTULO */}
             <div>
                 <label htmlFor="title" className="mb-1.5 block text-xs font-medium text-text-secondary">
-                    Título do chamado <span className="text-red-500">*</span>
+                    Título do chamado <span className="text-error">*</span>
                 </label>
                 <input
                     data-cy="ticket-edit-title"
@@ -176,7 +168,7 @@ export default function EditTicketForm({ ticket, onTicketUpdated, isAgent = fals
                     name="title"
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
-                    className="h-10 w-full rounded-lg border border-border-strong bg-subtle px-3 text-sm text-text-primary placeholder:text-text-muted transition-colors focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                    className="h-10 w-full rounded-lg border border-border-strong bg-surface px-3 text-sm text-text-primary placeholder:text-text-secondary transition-colors focus:border-focus-ring focus:outline-none focus:ring-2 focus:ring-focus-ring/15"
                     required
                 />
             </div>
@@ -184,7 +176,7 @@ export default function EditTicketForm({ ticket, onTicketUpdated, isAgent = fals
             {/* DESCRIÇÃO */}
             <div>
                 <label htmlFor="description" className="mb-1.5 block text-xs font-medium text-text-secondary">
-                    Descrição do problema <span className="text-red-500">*</span>
+                    Descrição do problema <span className="text-error">*</span>
                 </label>
                 <textarea
                     data-cy="ticket-edit-description"
@@ -193,7 +185,7 @@ export default function EditTicketForm({ ticket, onTicketUpdated, isAgent = fals
                     rows={4}
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
-                    className="w-full rounded-lg border border-border-strong bg-subtle px-3 py-2.5 text-sm leading-relaxed text-text-primary placeholder:text-text-muted transition-colors focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                    className="w-full rounded-lg border border-border-strong bg-surface px-3 py-2.5 text-sm leading-relaxed text-text-primary placeholder:text-text-secondary transition-colors focus:border-focus-ring focus:outline-none focus:ring-2 focus:ring-focus-ring/15"
                     required
                 ></textarea>
             </div>
@@ -211,7 +203,7 @@ export default function EditTicketForm({ ticket, onTicketUpdated, isAgent = fals
                                 id="status"
                                 value={status}
                                 onChange={(e) => setStatus(e.target.value)}
-                                className="w-full rounded-lg border border-border-strong bg-subtle px-3 py-2.5 text-sm font-medium text-text-primary transition-colors focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                                className="w-full rounded-lg border border-border-strong bg-surface px-3 py-2.5 text-sm font-medium text-text-primary transition-colors focus:border-focus-ring focus:outline-none focus:ring-2 focus:ring-focus-ring/15"
                             >
                                 <option value="OPEN">Aberto</option>
                                 <option value="IN_PROGRESS">Em Progresso</option>
@@ -228,7 +220,7 @@ export default function EditTicketForm({ ticket, onTicketUpdated, isAgent = fals
                                 id="priority"
                                 value={priority}
                                 onChange={(e) => setPriority(e.target.value)}
-                                className="w-full rounded-lg border border-border-strong bg-subtle px-3 py-2.5 text-sm font-medium text-text-primary transition-colors focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                                className="w-full rounded-lg border border-border-strong bg-surface px-3 py-2.5 text-sm font-medium text-text-primary transition-colors focus:border-focus-ring focus:outline-none focus:ring-2 focus:ring-focus-ring/15"
                             >
                                 <option value="LOW">Baixa</option>
                                 <option value="MEDIUM">Média</option>
@@ -247,7 +239,7 @@ export default function EditTicketForm({ ticket, onTicketUpdated, isAgent = fals
                             id="agentId"
                             value={agentId}
                             onChange={(e) => setAgentId(e.target.value)}
-                            className="w-full rounded-lg border border-border-strong bg-subtle px-3 py-2.5 text-sm font-medium text-text-primary transition-colors focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                            className="w-full rounded-lg border border-border-strong bg-surface px-3 py-2.5 text-sm font-medium text-text-primary transition-colors focus:border-focus-ring focus:outline-none focus:ring-2 focus:ring-focus-ring/15"
                         >
                             <option value="">Não atribuído</option>
                             {agents.map((member) => (
@@ -268,7 +260,7 @@ export default function EditTicketForm({ ticket, onTicketUpdated, isAgent = fals
                                 value={dueDate}
                                 min={todayStr}
                                 onChange={(e) => { setDueDate(e.target.value); setDueDirty(true); }}
-                                className="h-10 w-full rounded-lg border border-border-strong bg-subtle px-3 text-sm text-text-primary transition-colors focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                                className="h-10 w-full rounded-lg border border-border-strong bg-surface px-3 text-sm text-text-primary transition-colors focus:border-focus-ring focus:outline-none focus:ring-2 focus:ring-focus-ring/15"
                             />
                         </div>
                         <div>
@@ -278,7 +270,7 @@ export default function EditTicketForm({ ticket, onTicketUpdated, isAgent = fals
                                 id="dueTime"
                                 value={dueTime}
                                 onChange={(e) => { setDueTime(e.target.value); setDueDirty(true); }}
-                                className="w-full rounded-lg border border-border-strong bg-subtle px-3 py-2.5 text-sm text-text-primary transition-colors focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                                className="w-full rounded-lg border border-border-strong bg-surface px-3 py-2.5 text-sm text-text-primary transition-colors focus:border-focus-ring focus:outline-none focus:ring-2 focus:ring-focus-ring/15"
                             >
                                 <option value="">Sem hora definida</option>
                                 {timeOptions.map((t) => (<option key={t} value={t}>{t}</option>))}
@@ -290,8 +282,8 @@ export default function EditTicketForm({ ticket, onTicketUpdated, isAgent = fals
                             data-cy="ticket-edit-due-summary"
                             className={`rounded-lg border px-3 py-2 text-xs font-medium ${
                                 dueDirty && isPastDue
-                                    ? 'border-red-500/30 bg-red-500/10 text-red-700 dark:text-red-300'
-                                    : 'border-brand-border bg-brand-soft text-brand-text'
+                                    ? 'border-error-border bg-error-soft text-error'
+                                    : 'border-border-default bg-subtle text-text-subtle'
                             }`}
                         >
                             {dueDirty && isPastDue ? 'Data no passado — escolha hoje ou uma data futura.' : `Prazo: ${dueSummary}`}
@@ -302,7 +294,7 @@ export default function EditTicketForm({ ticket, onTicketUpdated, isAgent = fals
                             type="button"
                             data-cy="chip-amanha"
                             onClick={() => { const b = new Date(); b.setDate(b.getDate() + 1); setDueDate(b.getFullYear() + '-' + pad2(b.getMonth() + 1) + '-' + pad2(b.getDate())); if (!dueTime) setDueTime('09:00'); setDueDirty(true); }}
-                            className="rounded-md border border-border-strong bg-subtle px-2.5 py-1 text-xs font-medium text-text-secondary transition-colors hover:border-brand-border hover:bg-brand-soft hover:text-brand-text"
+                            className="rounded-md border border-border-strong bg-subtle px-2.5 py-1 text-xs font-medium text-text-subtle transition-colors hover:bg-hover hover:text-text-primary"
                         >
                             Amanhã
                         </button>
@@ -314,7 +306,7 @@ export default function EditTicketForm({ ticket, onTicketUpdated, isAgent = fals
                                 type="checkbox"
                                 checked={recalcDue}
                                 onChange={(e) => setRecalcDue(e.target.checked)}
-                                className="h-4 w-4 rounded accent-emerald-600"
+                                className="h-4 w-4 rounded accent-[var(--brand-solid)]"
                             />
                             <span>Recalcular prazo ao trocar a prioridade</span>
                         </label>
@@ -327,7 +319,7 @@ export default function EditTicketForm({ ticket, onTicketUpdated, isAgent = fals
                     data-cy="ticket-edit-submit"
                     type="submit"
                     disabled={loading || (dueDirty && isPastDue)}
-                    className="inline-flex h-10 w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-brand px-5 text-sm font-medium text-white shadow-xs transition-colors hover:bg-brand-hover disabled:opacity-50"
+                    className="inline-flex h-10 w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-brand px-5 text-sm font-medium text-brand-foreground transition-colors hover:bg-brand-hover disabled:opacity-50"
                 >
                     {loading ? 'Salvando...' : 'Salvar Alterações'}
                 </button>

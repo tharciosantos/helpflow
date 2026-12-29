@@ -99,14 +99,9 @@ export default function LoginPage() {
                 <ThemeToggle />
             </div>
 
-            {/* Background subtle radial glow */}
-            <div className="absolute inset-0 pointer-events-none">
-                <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full blur-3xl bg-emerald-500/5 dark:bg-emerald-600/10" />
-            </div>
-
             {/* Card */}
             <div className="relative w-full max-w-md">
-                <div className="rounded-xl border border-border-default bg-surface p-6 sm:p-8 shadow-xl">
+                <div className="rounded-xl border border-border-default bg-surface p-6 sm:p-8">
                     {/* Header */}
                     <div className="text-center mb-6">
                         <Image
@@ -127,14 +122,14 @@ export default function LoginPage() {
                     <div className="rounded-xl border border-border-default bg-subtle p-3.5 mb-5">
                         <div className="flex items-center justify-between gap-2 mb-1.5">
                             <span className="text-xs font-semibold uppercase tracking-wider text-text-primary flex items-center gap-1.5">
-                                <span className="inline-block w-2 h-2 rounded-full bg-emerald-500" />
+                                <span className="inline-block w-2 h-2 rounded-full bg-text-primary" />
                                 Acesso de Demonstração (1-Clique)
                             </span>
-                            <span className="text-[11px] px-2 py-0.5 rounded-md font-mono font-medium bg-hover text-text-secondary">
+                            <span className="text-[11px] px-2 py-0.5 rounded-md font-mono font-medium border border-border-default bg-surface text-text-subtle">
                                 RBAC
                             </span>
                         </div>
-                        <p className="text-xs text-text-secondary mb-2.5">
+                        <p className="text-xs text-text-subtle mb-2.5">
                             Explore as duas visões do sistema sem cadastro:
                         </p>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -142,10 +137,10 @@ export default function LoginPage() {
                                 type="button"
                                 disabled={loading}
                                 onClick={() => handleDemoLogin("client")}
-                                className="text-left p-2.5 rounded-lg border border-border-strong bg-surface hover:border-brand-border hover:bg-brand-soft transition-colors text-xs disabled:opacity-50"
+                                className="text-left p-2.5 rounded-lg border border-border-strong bg-surface hover:bg-hover transition-colors text-xs disabled:opacity-50"
                             >
                                 <span className="flex items-center gap-1.5 font-semibold text-text-primary">
-                                    <LuUser size={14} className="shrink-0 text-brand-text" aria-hidden="true" />
+                                    <LuUser size={14} className="shrink-0 text-text-primary" aria-hidden="true" />
                                     <span>Funcionário</span>
                                 </span>
                                 <span className="block text-xs text-text-secondary mt-0.5">
@@ -157,10 +152,10 @@ export default function LoginPage() {
                                 type="button"
                                 disabled={loading}
                                 onClick={() => handleDemoLogin("agent")}
-                                className="text-left p-2.5 rounded-lg border border-border-strong bg-surface hover:border-brand-border hover:bg-brand-soft transition-colors text-xs disabled:opacity-50"
+                                className="text-left p-2.5 rounded-lg border border-border-strong bg-surface hover:bg-hover transition-colors text-xs disabled:opacity-50"
                             >
                                 <span className="flex items-center gap-1.5 font-semibold text-text-primary">
-                                    <LuShield size={14} className="shrink-0 text-brand-text" aria-hidden="true" />
+                                    <LuShield size={14} className="shrink-0 text-text-primary" aria-hidden="true" />
                                     <span>Empresa / TI</span>
                                 </span>
                                 <span className="block text-xs text-text-secondary mt-0.5">
@@ -172,7 +167,7 @@ export default function LoginPage() {
 
                     {/* Error */}
                     {error && (
-                        <div role="alert" className="rounded-lg border border-red-500/30 bg-red-500/10 p-3 mb-4 text-red-700 dark:text-red-300">
+                        <div role="alert" className="rounded-lg border border-error-border bg-error-soft p-3 mb-4 text-error">
                             <p className="text-sm">{error}</p>
                         </div>
                     )}
@@ -191,7 +186,7 @@ export default function LoginPage() {
                                 autoComplete="email"
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
-                                className="h-10 w-full rounded-lg border border-border-strong bg-subtle px-3 text-sm text-text-primary placeholder:text-text-muted transition-colors focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                                className="h-10 w-full rounded-lg border border-border-strong bg-surface px-3 text-sm text-text-primary placeholder:text-text-secondary transition-colors focus:border-focus-ring focus:outline-none focus:ring-2 focus:ring-focus-ring/15"
                                 placeholder="voce@exemplo.com"
                                 required
                             />
@@ -209,7 +204,7 @@ export default function LoginPage() {
                                 autoComplete="current-password"
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}
-                                className="h-10 w-full rounded-lg border border-border-strong bg-subtle px-3 text-sm text-text-primary placeholder:text-text-muted transition-colors focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                                className="h-10 w-full rounded-lg border border-border-strong bg-surface px-3 text-sm text-text-primary placeholder:text-text-secondary transition-colors focus:border-focus-ring focus:outline-none focus:ring-2 focus:ring-focus-ring/15"
                                 placeholder="••••••••"
                                 required
                             />
@@ -219,7 +214,7 @@ export default function LoginPage() {
                             data-cy="login-submit"
                             type="submit"
                             disabled={loading}
-                            className="h-10 w-full rounded-lg bg-brand px-4 text-sm font-medium text-white shadow-xs transition-colors hover:bg-brand-hover disabled:opacity-50"
+                            className="h-10 w-full rounded-lg bg-brand px-4 text-sm font-medium text-brand-foreground transition-colors hover:bg-brand-hover disabled:opacity-50"
                         >
                             {loading ? "Entrando..." : "Entrar"}
                         </button>

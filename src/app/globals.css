@@ -19,57 +19,127 @@
   --color-text-primary: var(--text-primary);
   --color-text-secondary: var(--text-secondary);
   --color-text-muted: var(--text-muted);
+  --color-text-subtle: var(--text-subtle);
 
-  /* Cores de marca (Emerald) */
+  /* Ação principal / marca (neutro) */
   --color-primary: var(--brand-solid);
-  --color-secondary: #10b981;
   --color-brand: var(--brand-solid);
   --color-brand-hover: var(--brand-hover);
+  --color-brand-foreground: var(--brand-foreground);
   --color-brand-text: var(--brand-text);
   --color-brand-soft: var(--brand-soft);
   --color-brand-border: var(--brand-border);
+  --color-focus-ring: var(--focus-ring);
+
+  /* Semânticos: status, prioridade e feedback */
+  --color-error: var(--status-error);
+  --color-error-soft: var(--status-error-soft);
+  --color-error-border: var(--status-error-border);
+  --color-danger: var(--danger-solid);
+  --color-danger-hover: var(--danger-hover);
+  --color-danger-foreground: var(--danger-foreground);
+
+  --color-warning: var(--status-warning);
+  --color-warning-soft: var(--status-warning-soft);
+  --color-warning-border: var(--status-warning-border);
+
+  --color-success: var(--status-success);
+  --color-success-soft: var(--status-success-soft);
+  --color-success-border: var(--status-success-border);
+
+  --color-neutral-status: var(--status-neutral);
+  --color-neutral-status-soft: var(--status-neutral-soft);
+  --color-neutral-status-border: var(--status-neutral-border);
 }
 
-/* Tema escuro (padrão Precision SaaS) */
-:root {
-  --background: #090d16;
-  --foreground: #f8fafc;
-  --bg-canvas: #090d16;
-  --bg-surface: #111827;
-  --bg-subtle: #161f30;
-  --bg-hover: #1e293b;
-  --border-default: #1f2937;
-  --border-strong: #334155;
-  --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
-  --text-muted: #8b9bb4;
-  --brand-solid: #059669;
-  --brand-hover: #047857;
-  --brand-text: #34d399;
-  --brand-soft: rgba(16, 185, 129, 0.12);
-  --brand-border: rgba(16, 185, 129, 0.30);
-  color-scheme: dark;
-}
-
-/* Tema claro (limpo e alto contraste) */
+/* Tema claro (padrão neutro e minimalista) */
+:root,
 :root.light {
-  --background: #f8fafc;
-  --foreground: #0f172a;
-  --bg-canvas: #f8fafc;
+  --background: #fafafa;
+  --foreground: #18181b;
+  --bg-canvas: #fafafa;
   --bg-surface: #ffffff;
-  --bg-subtle: #f1f5f9;
-  --bg-hover: #e2e8f0;
-  --border-default: #e2e8f0;
-  --border-strong: #cbd5e1;
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --text-muted: #64748b;
-  --brand-solid: #059669;
-  --brand-hover: #047857;
-  --brand-text: #047857;
-  --brand-soft: #ecfdf5;
-  --brand-border: #a7f3d0;
+  --bg-subtle: #f4f4f5;
+  --bg-hover: #f4f4f5;
+  --border-default: #e4e4e7;
+  --border-strong: #d4d4d8;
+  --text-primary: #18181b;
+  --text-secondary: #71717a;
+  /* #52525B garante contraste >= 4.5:1 sobre superfícies cinzas (#F4F4F5) */
+  --text-muted: #52525b;
+  --text-subtle: #52525b;
+  --brand-solid: #18181b;
+  --brand-hover: #27272a;
+  --brand-foreground: #ffffff;
+  --brand-text: #18181b;
+  --brand-soft: #f4f4f5;
+  --brand-border: #e4e4e7;
+  --focus-ring: #18181b;
+
+  --status-error: #b91c1c;
+  --status-error-soft: #fef2f2;
+  --status-error-border: #fecaca;
+  --danger-solid: #b91c1c;
+  --danger-hover: #991b1b;
+  --danger-foreground: #ffffff;
+
+  --status-warning: #b45309;
+  --status-warning-soft: #fffbeb;
+  --status-warning-border: #fde68a;
+
+  --status-success: #15803d;
+  --status-success-soft: #f0fdf4;
+  --status-success-border: #bbf7d0;
+
+  --status-neutral: #52525b;
+  --status-neutral-soft: #f4f4f5;
+  --status-neutral-border: #e4e4e7;
+
   color-scheme: light;
+}
+
+/* Tema escuro (escala zinc neutra) */
+:root.dark {
+  --background: #09090b;
+  --foreground: #fafafa;
+  --bg-canvas: #09090b;
+  --bg-surface: #18181b;
+  --bg-subtle: #27272a;
+  --bg-hover: #27272a;
+  --border-default: #27272a;
+  --border-strong: #3f3f46;
+  --text-primary: #fafafa;
+  --text-secondary: #a1a1aa;
+  --text-muted: #a1a1aa;
+  --text-subtle: #d4d4d8;
+  --brand-solid: #fafafa;
+  --brand-hover: #e4e4e7;
+  --brand-foreground: #18181b;
+  --brand-text: #fafafa;
+  --brand-soft: #27272a;
+  --brand-border: #3f3f46;
+  --focus-ring: #fafafa;
+
+  --status-error: #f87171;
+  --status-error-soft: rgba(248, 113, 113, 0.12);
+  --status-error-border: rgba(248, 113, 113, 0.30);
+  --danger-solid: #dc2626;
+  --danger-hover: #b91c1c;
+  --danger-foreground: #ffffff;
+
+  --status-warning: #fbbf24;
+  --status-warning-soft: rgba(251, 191, 36, 0.12);
+  --status-warning-border: rgba(251, 191, 36, 0.30);
+
+  --status-success: #4ade80;
+  --status-success-soft: rgba(74, 222, 128, 0.12);
+  --status-success-border: rgba(74, 222, 128, 0.30);
+
+  --status-neutral: #d4d4d8;
+  --status-neutral-soft: rgba(161, 161, 170, 0.14);
+  --status-neutral-border: rgba(161, 161, 170, 0.28);
+
+  color-scheme: dark;
 }
 
 body {
@@ -115,7 +185,7 @@ svg {
 }
 
 :focus-visible {
-  outline: 2px solid #10b981;
+  outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
 }
 
