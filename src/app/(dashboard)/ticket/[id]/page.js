@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useSession } from 'next-auth/react';
+import { toast } from 'sonner';
 import {
     LuArrowLeft,
     LuUser,
@@ -40,7 +41,6 @@ export default function TicketDetailsPage() {
     const [confirmDeleteTicket, setConfirmDeleteTicket] = useState(false);
     const [confirmDeleteCommentId, setConfirmDeleteCommentId] = useState(null);
     const [isUpdating, setIsUpdating] = useState(false);
-    const [success, setSuccess] = useState('');
 
     // Estados de Comentários / Interações
     const [comments, setComments] = useState([]);
@@ -63,7 +63,6 @@ export default function TicketDetailsPage() {
 
         setLoading(true);
         setError('');
-        setSuccess('');
         try {
             const res = await fetch(`/api/tickets/${id}`, { signal: controller.signal });
             if (!res.ok) {
@@ -105,15 +104,6 @@ export default function TicketDetailsPage() {
     // Aborta a requisição em andamento ao desmontar (ex.: voltar ao dashboard).
     useEffect(() => () => abortRef.current?.abort(), []);
 
-    // Item 11: o aviso de sucesso some sozinho depois de 4 s. O timer guarda um
-    // só id e é zerado a cada novo aviso — sem isso, salvar duas vezes em menos
-    // de 4 s apagava o segundo aviso no prazo do primeiro — e é limpo no
-    // desmontar para o setState não cair num componente que já saiu da tela.
-    const successTimerRef = useRef(null);
-    useEffect(() => () => {
-        if (successTimerRef.current) clearTimeout(successTimerRef.current);
-    }, []);
-
     useEffect(() => {
         if (session?.user?.role === 'AGENT') {
             const fetchAgents = async () => {
@@ -132,7 +122,6 @@ export default function TicketDetailsPage() {
 
     const handleQuickUpdate = async () => {
         setError('');
-        setSuccess('');
         setIsUpdating(true);
         try {
             const res = await fetch(`/api/tickets/${id}`, {
@@ -167,12 +156,12 @@ export default function TicketDetailsPage() {
             setNewStatus(updated.status);
             setNewPriority(updated.priority);
             setNewAgentId(updated.agentId || '');
-            setSuccess('Alterações salvas com sucesso!');
-            if (successTimerRef.current) clearTimeout(successTimerRef.current);
-            successTimerRef.current = setTimeout(() => setSuccess(''), 4000);
+            toast.success('Alterações salvas com sucesso!');
         } catch (err) {
             console.error('Erro ao atualizar chamado:', err);
-            setError(err.message || 'Erro ao atualizar o chamado.');
+            const message = err.message || 'Erro ao atualizar o chamado.';
+            setError(message);
+            toast.error(message);
         } finally {
             setIsUpdating(false);
         }
@@ -181,7 +170,6 @@ export default function TicketDetailsPage() {
     const handleDeleteTicket = async () => {
         setIsDeleting(true);
         setError('');
-        setSuccess('');
 
         try {
             const res = await fetch(`/api/tickets/${id}`, {
@@ -193,11 +181,14 @@ export default function TicketDetailsPage() {
                 throw new Error(body.message || 'Falha ao excluir o chamado');
             }
 
+            toast.success('Chamado excluído com sucesso.');
             router.push('/dashboard');
             router.refresh();
         } catch (err) {
             console.error('Erro ao excluir chamado:', err);
-            setError(err.message || 'Erro ao excluir o chamado');
+            const message = err.message || 'Erro ao excluir o chamado';
+            setError(message);
+            toast.error(message);
             setIsDeleting(false);
             setConfirmDeleteTicket(false);
         }
@@ -548,7 +539,6 @@ export default function TicketDetailsPage() {
                     </div>
 
                     {error && <p role="alert" className="text-sm text-error">{error}</p>}
-                    {success && <p role="status" className="text-sm text-success">{success}</p>}
                 </div>
             )}
 

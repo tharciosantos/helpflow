@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import Link from 'next/link';
 import { useSession } from "next-auth/react";
+import { toast } from "sonner";
 import { LuPlus, LuSearch, LuClock, LuListFilter, LuCircleCheck, LuCopy, LuCheck, LuBuilding, LuShare2, LuCircleAlert, LuUser, LuUserCheck, LuArrowUpDown } from 'react-icons/lu';
 import TicketList from "../../components/TicketList";
 import { formatDuration } from '@/lib/metrics';
@@ -41,6 +42,7 @@ export default function DashboardPage() {
   const handleCopy = (text, type) => {
     navigator.clipboard.writeText(text);
     setCopiedType(type);
+    toast.success(type === 'code' ? 'Código da empresa copiado!' : 'Link de convite copiado!');
     if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
     copyTimerRef.current = setTimeout(() => setCopiedType(''), 2500);
   };
@@ -157,9 +159,13 @@ export default function DashboardPage() {
       // 409 = outra pessoa já decidiu; o filtro local reflete o estado real
       // em ambos os casos (e zera a lista, escondendo o card).
       setPendingUsers((prev) => prev.filter((user) => user.id !== userId));
-      if (response.ok) fetchAgents();
+      if (response.ok) {
+        fetchAgents();
+        toast.success(action === 'APPROVE' ? 'Conta aprovada com sucesso.' : 'Conta recusada.');
+      }
     } catch (err) {
       setPendingError(err.message);
+      toast.error(err.message);
     } finally {
       setDecidingId('');
     }

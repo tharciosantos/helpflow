@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { toast } from "sonner";
 import { LuTicket, LuInbox, LuUser, LuCalendar, LuCircleAlert, LuPencil, LuTrash2, LuShield } from "react-icons/lu";
 import { getStatusDisplayNamePT, getStatusBadgeClasses, getPriorityBadge } from '@/lib/ticketUtils';
 import { canDeleteTicket, canEditTicketContent } from '@/lib/ticketAuthorization';
@@ -26,37 +27,25 @@ export default function TicketList({
   const [deletingId, setDeletingId] = useState(null);
   const [updatingId, setUpdatingId] = useState(null);
   const [pendingDeleteId, setPendingDeleteId] = useState(null);
-  const [errorMessage, setErrorMessage] = useState('');
-  const [successMessage, setSuccessMessage] = useState('');
   const [infoMessage, setInfoMessage] = useState('');
 
-  // Item 11: cada aviso some em 4 s e o timer anterior é cancelado — uma ação
-  // nova reinicia o prazo em vez de a mensagem nova herdar o do aviso antigo.
-  // Os ids vivem numa ref e são limpos no desmontar.
-  const feedbackTimersRef = useRef(new Map());
-  const showFeedback = (setter, message) => {
-    setter(message);
-    const pending = feedbackTimersRef.current.get(setter);
-    if (pending) clearTimeout(pending);
+  // Aviso inline de conflito 409 (preserva data-cy="ticket-list-conflict" nos E2E).
+  const conflictTimerRef = useRef(null);
+  const showConflictNotice = (message) => {
+    setInfoMessage(message);
+    if (conflictTimerRef.current) clearTimeout(conflictTimerRef.current);
     if (!message) return;
-    const timer = setTimeout(() => {
-      feedbackTimersRef.current.delete(setter);
-      setter('');
+    conflictTimerRef.current = setTimeout(() => {
+      conflictTimerRef.current = null;
+      setInfoMessage('');
     }, 4000);
-    feedbackTimersRef.current.set(setter, timer);
   };
 
-  useEffect(() => {
-    const timers = feedbackTimersRef.current;
-    return () => {
-      timers.forEach((timer) => clearTimeout(timer));
-      timers.clear();
-    };
+  useEffect(() => () => {
+    if (conflictTimerRef.current) clearTimeout(conflictTimerRef.current);
   }, []);
 
   const handleDelete = async (ticketId) => {
-    setErrorMessage('');
-    setSuccessMessage('');
     setDeletingId(ticketId);
     try {
       const res = await fetch(`/api/tickets/${ticketId}`, { method: "DELETE" });
@@ -66,9 +55,9 @@ export default function TicketList({
       }
       const deletedTicket = tickets.find(t => t.id === ticketId);
       onTicketDeleted?.(ticketId, deletedTicket?.status);
-      showFeedback(setSuccessMessage, 'Chamado excluído com sucesso.');
+      toast.success('Chamado excluído com sucesso.');
     } catch (err) {
-      showFeedback(setErrorMessage, err.message || 'Erro ao excluir o chamado.');
+      toast.error(err.message || 'Erro ao excluir o chamado.');
     } finally {
       setDeletingId(null);
       setPendingDeleteId(null);
@@ -79,10 +68,6 @@ export default function TicketList({
   // otimista do formulário de edição: enviam o `updatedAt` carregado e, se
   // outra pessoa alterou o chamado nesse meio-tempo, o servidor responde 409
   // em vez de a escrita sobrescrever a alteração dela em silêncio.
-  //
-  // O aviso é gravado AQUI, antes do `onTicketUpdated`, e não depois do retorno:
-  // o pai pode atualizar a lista e remontar o TicketList, e uma mensagem
-  // escrita depois disso se perdia junto com o estado do componente antigo.
   const patchTicket = async (ticket, payload, fallbackMessage) => {
     const res = await fetch(`/api/tickets/${ticket.id}`, {
       method: 'PATCH',
@@ -92,12 +77,9 @@ export default function TicketList({
 
     if (res.status === 409) {
       const data = await res.json().catch(() => ({}));
-      // A escrita não foi aplicada: o select volta para o valor que veio do
-      // servidor junto com o conflito, não para o que o usuário escolheu.
-      showFeedback(setInfoMessage, CONFLICT_NOTICE);
+      showConflictNotice(CONFLICT_NOTICE);
+      toast.warning(CONFLICT_NOTICE);
       if (data.current?.id) {
-        // O `current` do 409 é o registro do banco, sem as relações que a
-        // lista renderiza (author/agent): preserva as que já estavam na tela.
         onTicketUpdated?.({ ...ticket, ...data.current });
       }
       return 'conflict';
@@ -112,30 +94,26 @@ export default function TicketList({
   };
 
   const handleStatusChange = async (ticket, newStatus) => {
-    setErrorMessage('');
-    setSuccessMessage('');
     setUpdatingId(ticket.id);
     try {
       const result = await patchTicket(ticket, { status: newStatus }, 'Falha ao atualizar o status.');
       if (result === 'conflict') return;
-      setSuccessMessage('Status atualizado com sucesso.');
+      toast.success('Status atualizado com sucesso.');
     } catch (err) {
-      setErrorMessage(err.message || 'Erro ao atualizar o status.');
+      toast.error(err.message || 'Erro ao atualizar o status.');
     } finally {
       setUpdatingId(null);
     }
   };
 
   const handleAgentChange = async (ticket, agentId) => {
-    setErrorMessage('');
-    setSuccessMessage('');
     setUpdatingId(ticket.id);
     try {
       const result = await patchTicket(ticket, { agentId: agentId || null }, 'Falha ao atribuir o chamado.');
       if (result === 'conflict') return;
-      setSuccessMessage('Responsável atualizado com sucesso.');
+      toast.success('Responsável atualizado com sucesso.');
     } catch (err) {
-      setErrorMessage(err.message || 'Erro ao atribuir o chamado.');
+      toast.error(err.message || 'Erro ao atribuir o chamado.');
     } finally {
       setUpdatingId(null);
     }
@@ -174,16 +152,6 @@ export default function TicketList({
   return (
     <>
       <div className="space-y-3">
-        {errorMessage && (
-          <div role="alert" className="rounded-lg border border-error-border bg-error-soft p-3 text-sm text-error">
-            {errorMessage}
-          </div>
-        )}
-        {successMessage && (
-          <div role="status" className="rounded-lg border border-success-border bg-success-soft p-3 text-sm text-success">
-            {successMessage}
-          </div>
-        )}
         {infoMessage && (
           <div
             role="status"
