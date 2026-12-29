@@ -5,12 +5,10 @@ import Link from 'next/link';
 import { useSession } from "next-auth/react";
 import { LuPlus, LuSearch, LuLayers, LuClock, LuListFilter, LuCircleCheck, LuCopy, LuCheck, LuBuilding, LuShare2, LuCircleAlert, LuUser, LuUserCheck, LuArrowUpDown } from 'react-icons/lu';
 import TicketList from "../../components/TicketList";
-import { useTheme } from "../../components/ThemeProvider";
 import { formatDuration } from '@/lib/metrics';
 
 export default function DashboardPage() {
   const { data: session, status } = useSession();
-  const { theme } = useTheme();
   const [tickets, setTickets] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -242,7 +240,7 @@ export default function DashboardPage() {
         <Link
           data-cy="dashboard-new-ticket-link"
           href="/dashboard/tickets/new"
-          className="inline-flex h-10 w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-brand px-4 text-sm font-medium text-white shadow-xs transition-colors hover:bg-brand-hover"
+          className="inline-flex h-10 w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-brand px-4 text-sm font-medium text-brand-foreground transition-colors hover:bg-brand-hover"
         >
           <LuPlus size={17} />
           Novo chamado
@@ -253,34 +251,35 @@ export default function DashboardPage() {
       {session?.user?.role === 'AGENT' && session?.user?.companyCode && (
         <div
           data-cy="company-invite-card"
-          className="rounded-xl border border-brand-border bg-brand-soft p-4 min-w-0"
+          className="rounded-xl border border-border-default bg-subtle p-4 min-w-0"
         >
           <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between min-w-0">
             <div className="space-y-1 min-w-0">
               <div className="flex items-center gap-2 min-w-0">
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-emerald-500/15 text-brand-text">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-border-default bg-surface text-text-primary">
                   <LuBuilding size={15} />
                 </span>
                 <h2 className="text-sm sm:text-base font-semibold text-text-primary break-words min-w-0">
                   {session.user.companyName || 'Sua Empresa'} · Painel de Atendimento
                 </h2>
               </div>
-              <p className="text-xs sm:text-sm text-text-secondary">
+              <p className="text-xs sm:text-sm text-text-subtle">
                 Compartilhe o código ou link de cadastro com seus funcionários para que eles abram chamados privados para sua equipe.
               </p>
             </div>
 
             <div className="flex flex-col min-[420px]:flex-row min-[420px]:flex-wrap min-[420px]:items-center gap-2 xl:shrink-0">
-              <div className="flex h-9 items-center gap-2 rounded-lg border border-brand-border bg-surface px-3 font-mono text-sm font-semibold tracking-wider text-brand-text">
+              <div className="flex h-9 items-center gap-2 rounded-lg border border-border-strong bg-surface px-3 font-mono text-sm font-semibold tracking-wider text-text-primary">
                 <span>{session.user.companyCode}</span>
                 <button
                   type="button"
                   data-cy="copy-company-code"
                   onClick={() => handleCopy(session.user.companyCode, 'code')}
-                  className="rounded-md p-1 text-text-secondary transition-colors hover:bg-hover hover:text-brand-text"
+                  className="rounded-md p-1 text-text-secondary transition-colors hover:bg-hover hover:text-text-primary"
+                  aria-label="Copiar código da empresa"
                   title="Copiar código da empresa"
                 >
-                  {copiedType === 'code' ? <LuCheck size={15} className="text-brand-text" /> : <LuCopy size={15} />}
+                  {copiedType === 'code' ? <LuCheck size={15} className="text-success" aria-hidden="true" /> : <LuCopy size={15} aria-hidden="true" />}
                 </button>
               </div>
 
@@ -295,7 +294,7 @@ export default function DashboardPage() {
               >
                 {copiedType === 'link' ? (
                   <>
-                    <LuCheck size={14} className="text-brand-text" />
+                    <LuCheck size={14} className="text-success" />
                     <span>Link copiado!</span>
                   </>
                 ) : (
@@ -314,26 +313,26 @@ export default function DashboardPage() {
       {session?.user?.role === 'AGENT' && (pendingUsers.length > 0 || pendingError) && (
         <section
           data-cy="pending-approvals-card"
-          className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 min-w-0"
+          className="rounded-xl border border-warning-border bg-warning-soft p-4 min-w-0"
         >
           <div className="flex items-center gap-2">
-            <LuUserCheck size={17} className="text-amber-600 dark:text-amber-400" aria-hidden="true" />
+            <LuUserCheck size={17} className="text-warning" aria-hidden="true" />
             <h2 className="text-sm sm:text-base font-semibold text-text-primary">
               Aguardando aprovação ({pendingUsers.length})
             </h2>
           </div>
-          <p className="mt-1 text-xs sm:text-sm text-text-secondary">
+          <p className="mt-1 text-xs sm:text-sm text-text-subtle">
             Contas criadas com o código da empresa só entram depois da sua aprovação.
           </p>
           {pendingError && (
-            <p role="alert" className="mt-2 text-xs text-red-600 dark:text-red-400">{pendingError}</p>
+            <p role="alert" className="mt-2 text-xs text-error">{pendingError}</p>
           )}
-          <ul className="mt-3 divide-y divide-amber-500/20">
+          <ul className="mt-3 divide-y divide-warning-border">
             {pendingUsers.map((user) => (
               <li key={user.id} className="flex flex-col gap-2 py-2.5 min-[420px]:flex-row min-[420px]:items-center min-[420px]:justify-between">
                 <div className="min-w-0">
                   <p className="truncate text-sm font-medium text-text-primary">{user.name || user.email}</p>
-                  <p className="truncate text-xs text-text-secondary">
+                  <p className="truncate text-xs text-text-subtle">
                     {user.email}
                   </p>
                 </div>
@@ -343,7 +342,7 @@ export default function DashboardPage() {
                     data-cy={`approve-user-${user.id}`}
                     onClick={() => handleApprovalDecision(user.id, 'APPROVE')}
                     disabled={decidingId === user.id}
-                    className="h-8 rounded-lg bg-brand px-3 text-xs font-medium text-white transition-colors hover:bg-brand-hover disabled:opacity-50"
+                    className="h-8 rounded-lg bg-brand px-3 text-xs font-medium text-brand-foreground transition-colors hover:bg-brand-hover disabled:opacity-50"
                   >
                     Aprovar
                   </button>
@@ -369,7 +368,7 @@ export default function DashboardPage() {
           <label className="flex min-w-0 flex-col gap-1 text-xs font-medium text-text-secondary min-[420px]:col-span-2 lg:col-span-1">
             Buscar chamados
             <div className="relative min-w-0">
-              <span className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-text-muted">
+              <span className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-text-secondary">
                 <LuSearch size={15} />
               </span>
               <input
@@ -377,7 +376,7 @@ export default function DashboardPage() {
                 value={filters.search}
                 onChange={(event) => setFilters(prev => ({ ...prev, search: event.target.value }))}
                 placeholder="Título ou descrição..."
-                className="h-10 sm:h-9 w-full min-w-0 rounded-lg border border-border-strong bg-subtle pl-9 pr-3 text-sm text-text-primary placeholder:text-text-muted transition-colors focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                className="h-10 sm:h-9 w-full min-w-0 rounded-lg border border-border-strong bg-surface pl-9 pr-3 text-sm text-text-primary placeholder:text-text-secondary transition-colors focus:border-focus-ring focus:outline-none focus:ring-2 focus:ring-focus-ring/15"
               />
             </div>
           </label>
@@ -388,7 +387,7 @@ export default function DashboardPage() {
               data-cy="ticket-filter-status"
               value={filters.status}
               onChange={(event) => handleStatusFilter(event.target.value)}
-              className="w-full min-w-0 rounded-lg border border-border-strong bg-subtle px-3 py-2.5 sm:py-2 text-sm font-normal text-text-primary transition-colors focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+              className="w-full min-w-0 rounded-lg border border-border-strong bg-surface px-3 py-2.5 sm:py-2 text-sm font-normal text-text-primary transition-colors focus:border-focus-ring focus:outline-none focus:ring-2 focus:ring-focus-ring/15"
             >
               <option value="">Todos</option>
               <option value="OPEN">Aberto</option>
@@ -403,7 +402,7 @@ export default function DashboardPage() {
               data-cy="ticket-filter-priority"
               value={filters.priority}
               onChange={(event) => handlePriorityFilter(event.target.value)}
-              className="w-full min-w-0 rounded-lg border border-border-strong bg-subtle px-3 py-2.5 sm:py-2 text-sm font-normal text-text-primary transition-colors focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+              className="w-full min-w-0 rounded-lg border border-border-strong bg-surface px-3 py-2.5 sm:py-2 text-sm font-normal text-text-primary transition-colors focus:border-focus-ring focus:outline-none focus:ring-2 focus:ring-focus-ring/15"
             >
               <option value="">Todas</option>
               <option value="LOW">Baixa</option>
@@ -416,7 +415,7 @@ export default function DashboardPage() {
           <button
             data-cy="ticket-filter-submit"
             type="submit"
-            className="h-11 sm:h-9 w-full min-[420px]:w-auto rounded-lg bg-brand px-4 text-sm font-medium text-white transition-colors hover:bg-brand-hover"
+            className="h-11 sm:h-9 w-full min-[420px]:w-auto rounded-lg border border-border-strong bg-subtle px-4 text-sm font-medium text-text-primary transition-colors hover:bg-hover"
           >
             Filtrar
           </button>
@@ -424,7 +423,7 @@ export default function DashboardPage() {
             data-cy="ticket-filter-clear"
             type="button"
             onClick={clearFilters}
-            className="h-11 sm:h-9 w-full min-[420px]:w-auto rounded-lg border border-border-strong bg-surface px-3.5 text-sm font-medium text-text-primary transition-colors hover:bg-hover"
+            className="h-11 sm:h-9 w-full min-[420px]:w-auto rounded-lg border border-border-default bg-surface px-3.5 text-sm font-medium text-text-secondary transition-colors hover:bg-hover hover:text-text-primary"
           >
             Limpar
           </button>
@@ -435,7 +434,7 @@ export default function DashboardPage() {
           data-cy="ticket-productivity-bar"
           className="mt-3 flex min-w-0 flex-col gap-2 border-t border-border-default pt-3 min-[480px]:flex-row min-[480px]:flex-wrap min-[480px]:items-center"
         >
-          <span className="shrink-0 text-xs font-medium text-text-muted">
+          <span className="shrink-0 text-xs font-medium text-text-secondary">
             Atalhos
           </span>
 
@@ -446,8 +445,8 @@ export default function DashboardPage() {
             aria-pressed={filters.overdue}
             className={`inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-lg border px-3 text-xs font-medium transition-colors min-[480px]:flex-none ${
               filters.overdue
-                ? 'border-red-500 bg-red-600 text-white'
-                : 'border-border-strong bg-surface text-text-primary hover:border-red-500/40 hover:bg-red-500/10 hover:text-red-600 dark:hover:text-red-400'
+                ? 'border-danger bg-danger text-danger-foreground'
+                : 'border-border-strong bg-surface text-text-primary hover:border-error-border hover:bg-error-soft hover:text-error'
             }`}
           >
             <LuCircleAlert size={14} />
@@ -461,22 +460,22 @@ export default function DashboardPage() {
             aria-pressed={filters.mine}
             className={`inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-lg border px-3 text-xs font-medium transition-colors min-[480px]:flex-none ${
               filters.mine
-                ? 'border-emerald-500 bg-brand text-white'
-                : 'border-border-strong bg-surface text-text-primary hover:border-brand-border hover:bg-brand-soft hover:text-brand-text'
+                ? 'border-text-primary bg-subtle text-text-primary font-semibold'
+                : 'border-border-strong bg-surface text-text-primary hover:bg-hover'
             }`}
           >
             <LuUser size={14} />
             {session?.user?.role === 'AGENT' ? 'Só meus' : 'Só os que abri'}
           </button>
 
-          <label className="flex w-full min-[480px]:w-auto min-[480px]:ml-auto items-center gap-2 text-xs font-medium text-text-muted">
+          <label className="flex w-full min-[480px]:w-auto min-[480px]:ml-auto items-center gap-2 text-xs font-medium text-text-secondary">
             <LuArrowUpDown size={14} />
             <span>Ordenar</span>
             <select
               data-cy="ticket-sort"
               value={filters.sort}
               onChange={(event) => handleSortChange(event.target.value)}
-              className="min-w-0 flex-1 rounded-lg border border-border-strong bg-subtle px-2.5 py-2 sm:py-1.5 text-xs font-medium text-text-primary transition-colors focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+              className="min-w-0 flex-1 rounded-lg border border-border-strong bg-surface px-2.5 py-2 sm:py-1.5 text-xs font-medium text-text-primary transition-colors focus:border-focus-ring focus:outline-none focus:ring-2 focus:ring-focus-ring/15"
             >
               <option value="recent">Mais recentes</option>
               <option value="dueDate">Prazo mais próximo</option>
@@ -545,61 +544,61 @@ export default function DashboardPage() {
 
             <div className="grid grid-cols-2 min-w-0 gap-2">
               <div className="rounded-lg border border-border-default bg-subtle p-3">
-                <div className="flex items-center justify-between text-xs text-text-secondary mb-1">
+                <div className="flex items-center justify-between text-xs text-text-subtle mb-1">
                   <span>Total</span>
-                  <LuLayers size={14} className="text-brand-text" />
+                  <LuLayers size={14} className="text-text-subtle" />
                 </div>
                 <span className="font-mono text-2xl font-bold text-text-primary tabular-nums">{summaryTotal}</span>
               </div>
 
               <div className="rounded-lg border border-border-default bg-subtle p-3">
-                <div className="flex items-center justify-between text-xs text-text-secondary mb-1">
+                <div className="flex items-center justify-between text-xs text-text-subtle mb-1">
                   <span>Filtrados</span>
-                  <LuSearch size={14} className="text-brand-text" />
+                  <LuSearch size={14} className="text-text-subtle" />
                 </div>
                 <span className="font-mono text-2xl font-bold text-text-primary tabular-nums">{totalCount}</span>
               </div>
 
               <div className="rounded-lg border border-border-default bg-subtle p-3">
-                <div className="flex items-center justify-between text-xs text-text-secondary mb-1">
+                <div className="flex items-center justify-between text-xs text-text-subtle mb-1">
                   <span className="flex items-center gap-1.5 font-medium">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-success" aria-hidden="true" />
                     Abertos
                   </span>
-                  <LuClock size={14} className="text-text-muted" />
+                  <LuClock size={14} className="text-text-subtle" />
                 </div>
                 <span className="font-mono text-2xl font-bold text-text-primary tabular-nums">{openCount}</span>
               </div>
 
               <div className="rounded-lg border border-border-default bg-subtle p-3">
-                <div className="flex items-center justify-between text-xs text-text-secondary mb-1">
+                <div className="flex items-center justify-between text-xs text-text-subtle mb-1">
                   <span className="flex items-center gap-1.5 font-medium">
-                    <span className="h-1.5 w-1.5 rounded-full bg-amber-500" aria-hidden="true" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-warning" aria-hidden="true" />
                     Em progresso
                   </span>
-                  <LuListFilter size={14} className="text-text-muted" />
+                  <LuListFilter size={14} className="text-text-subtle" />
                 </div>
                 <span className="font-mono text-2xl font-bold text-text-primary tabular-nums">{inProgressCount}</span>
               </div>
 
-              <div className="rounded-lg border border-red-500/30 bg-red-500/10 p-3">
-                <div className="flex items-center justify-between text-xs text-text-secondary mb-1">
-                  <span className="flex items-center gap-1.5 font-medium">
-                    <span className="h-1.5 w-1.5 rounded-full bg-red-500" aria-hidden="true" />
+              <div className="rounded-lg border border-error-border bg-error-soft p-3">
+                <div className="flex items-center justify-between text-xs text-text-subtle mb-1">
+                  <span className="flex items-center gap-1.5 font-medium text-error">
+                    <span className="h-1.5 w-1.5 rounded-full bg-error" aria-hidden="true" />
                     Atrasados
                   </span>
-                  <LuCircleAlert size={14} className="text-red-500 dark:text-red-400" />
+                  <LuCircleAlert size={14} className="text-error" />
                 </div>
-                <span className="font-mono text-2xl font-bold text-red-700 dark:text-red-400 tabular-nums">{overdueCount}</span>
+                <span className="font-mono text-2xl font-bold text-error tabular-nums">{overdueCount}</span>
               </div>
 
               <div className="rounded-lg border border-border-default bg-subtle p-3">
-                <div className="flex items-center justify-between text-xs text-text-secondary mb-1">
+                <div className="flex items-center justify-between text-xs text-text-subtle mb-1">
                   <span className="flex items-center gap-1.5 font-medium">
-                    <span className="h-1.5 w-1.5 rounded-full bg-slate-400" aria-hidden="true" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-neutral-status" aria-hidden="true" />
                     Fechados
                   </span>
-                  <LuCircleCheck size={14} className="text-text-muted" />
+                  <LuCircleCheck size={14} className="text-text-subtle" />
                 </div>
                 <span className="font-mono text-2xl font-bold text-text-primary tabular-nums">{closedCount}</span>
               </div>
@@ -614,15 +613,15 @@ export default function DashboardPage() {
               <h2 className="text-xs font-semibold uppercase tracking-wider text-text-primary">
                 Métricas de Atendimento
               </h2>
-              <span className="font-mono text-xs text-text-muted tabular-nums">
+              <span className="font-mono text-xs text-text-secondary tabular-nums">
                 {resolvedSample} {resolvedSample === 1 ? 'resolvido' : 'resolvidos'}
               </span>
             </div>
 
             <div className="space-y-2">
               <div className="flex items-center justify-between gap-3 rounded-lg border border-border-default bg-subtle px-3 py-2.5">
-                <span className="flex items-center gap-2 text-xs font-medium text-text-secondary">
-                  <LuCircleCheck size={14} className="text-emerald-500" />
+                <span className="flex items-center gap-2 text-xs font-medium text-text-subtle">
+                  <LuCircleCheck size={14} className="text-text-subtle" />
                   Tempo médio de resolução
                 </span>
                 <span
@@ -634,8 +633,8 @@ export default function DashboardPage() {
               </div>
 
               <div className="flex items-center justify-between gap-3 rounded-lg border border-border-default bg-subtle px-3 py-2.5">
-                <span className="flex items-center gap-2 text-xs font-medium text-text-secondary">
-                  <LuClock size={14} className="text-blue-500" />
+                <span className="flex items-center gap-2 text-xs font-medium text-text-subtle">
+                  <LuClock size={14} className="text-text-subtle" />
                   Tempo até a 1ª resposta
                 </span>
                 <span
@@ -647,7 +646,7 @@ export default function DashboardPage() {
               </div>
             </div>
 
-            <p className="mt-3 text-xs leading-relaxed text-text-muted">
+            <p className="mt-3 text-xs leading-relaxed text-text-secondary">
               Médias sobre os chamados já resolvidos, dentro do seu escopo de visão. Os filtros da lista não alteram estes números.
             </p>
           </div>
@@ -657,8 +656,8 @@ export default function DashboardPage() {
               Dica rápida
             </h3>
             <p>
-              Use os status <span className="font-semibold text-brand-text">Aberto</span>,{' '}
-              <span className="font-semibold text-amber-600 dark:text-amber-400">Em Progresso</span> e{' '}
+              Use os status <span className="font-semibold text-success">Aberto</span>,{' '}
+              <span className="font-semibold text-warning">Em Progresso</span> e{' '}
               <span className="font-semibold text-text-primary">Fechado</span> para organizar o fluxo de atendimento da equipe.
             </p>
           </div>

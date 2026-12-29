@@ -142,9 +142,9 @@ export default function TicketList({
   };
 
   const STATUS_DOT = {
-    OPEN: 'bg-emerald-500',
-    IN_PROGRESS: 'bg-amber-500',
-    CLOSED: 'bg-slate-400',
+    OPEN: 'bg-success',
+    IN_PROGRESS: 'bg-warning',
+    CLOSED: 'bg-neutral-status',
   };
 
   if (loading) {
@@ -163,8 +163,8 @@ export default function TicketList({
 
   if (error) {
     return (
-      <div role="alert" className="rounded-xl border border-red-500/30 bg-red-500/10 p-6 text-center text-red-700 dark:text-red-300">
-        <LuCircleAlert size={26} className="mx-auto mb-2 text-red-500" />
+      <div role="alert" className="rounded-xl border border-error-border bg-error-soft p-6 text-center text-error">
+        <LuCircleAlert size={26} className="mx-auto mb-2 text-error" />
         <p className="font-semibold">Erro ao carregar chamados</p>
         <p className="mt-1 text-sm opacity-90">{error}</p>
       </div>
@@ -175,12 +175,12 @@ export default function TicketList({
     <>
       <div className="space-y-3">
         {errorMessage && (
-          <div role="alert" className="rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-700 dark:text-red-300">
+          <div role="alert" className="rounded-lg border border-error-border bg-error-soft p-3 text-sm text-error">
             {errorMessage}
           </div>
         )}
         {successMessage && (
-          <div role="status" className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-3 text-sm text-emerald-700 dark:text-emerald-300">
+          <div role="status" className="rounded-lg border border-success-border bg-success-soft p-3 text-sm text-success">
             {successMessage}
           </div>
         )}
@@ -188,22 +188,22 @@ export default function TicketList({
           <div
             role="status"
             data-cy="ticket-list-conflict"
-            className="rounded-lg border border-amber-500/30 bg-amber-500/10 p-3 text-sm text-amber-800 dark:text-amber-300"
+            className="rounded-lg border border-warning-border bg-warning-soft p-3 text-sm text-warning"
           >
             {infoMessage}
           </div>
         )}
 
         {tickets.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-border-strong bg-subtle/50 p-10 text-center">
-            <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full border border-border-default bg-surface text-text-muted">
+          <div className="rounded-xl border border-dashed border-border-strong bg-subtle/60 p-10 text-center">
+            <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full border border-border-default bg-surface text-text-subtle">
               <LuInbox size={22} />
             </div>
-            <p className="text-sm font-medium text-text-secondary">
+            <p className="text-sm font-medium text-text-subtle">
               {hasActiveFilters ? "Nenhum chamado encontrado para os filtros selecionados." : "Você ainda não possui chamados abertos."}
             </p>
             {!hasActiveFilters && (
-              <Link href="/dashboard/tickets/new" className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-text hover:underline">
+              <Link href="/dashboard/tickets/new" className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-text-primary hover:underline">
                 <LuTicket size={16} />
                 Criar meu primeiro chamado →
               </Link>
@@ -231,12 +231,12 @@ export default function TicketList({
 
                     <div className="flex flex-wrap items-center gap-1.5">
                       <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium ${getStatusBadgeClasses(ticket.status, theme)}`}>
-                        <span className={`h-1.5 w-1.5 rounded-full ${STATUS_DOT[ticket.status] || 'bg-slate-400'}`} aria-hidden="true" />
+                        <span className={`h-1.5 w-1.5 rounded-full ${STATUS_DOT[ticket.status] || 'bg-neutral-status'}`} aria-hidden="true" />
                         {getStatusDisplayNamePT(ticket.status)}
                       </span>
                       {isOverdue(ticket) && (
                         <span
-                          className="inline-flex items-center gap-1 rounded-md border border-red-500/30 bg-red-500/15 px-2 py-0.5 text-xs font-medium text-red-700 dark:text-red-300"
+                          className="inline-flex items-center gap-1 rounded-md border border-error-border bg-error-soft px-2 py-0.5 text-xs font-medium text-error"
                           title={`Prazo expirado em ${new Date(ticket.dueAt).toLocaleString('pt-BR')}`}
                         >
                           <LuCircleAlert size={12} aria-hidden="true" />
@@ -246,7 +246,7 @@ export default function TicketList({
                       {(() => {
                         const badge = getPriorityBadge(ticket.priority, theme);
                         return (
-                          <span className={`rounded-md px-2 py-0.5 text-xs font-medium ${badge.classes}`}>
+                          <span className={`rounded-md px-2 py-0.5 text-xs ${badge.classes}`}>
                             {badge.label}
                           </span>
                         );
@@ -292,7 +292,7 @@ export default function TicketList({
                               disabled={updatingId === ticket.id}
                               value={ticket.status}
                               onChange={(e) => handleStatusChange(ticket, e.target.value)}
-                              className="min-w-0 flex-1 rounded-lg border border-border-strong bg-subtle px-2 py-1.5 text-xs font-medium text-text-primary focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 min-[560px]:flex-none"
+                              className="min-w-0 flex-1 rounded-lg border border-border-strong bg-surface px-2 py-1.5 text-xs font-medium text-text-primary focus:border-focus-ring focus:outline-none focus:ring-2 focus:ring-focus-ring/15 min-[560px]:flex-none"
                             >
                               <option value="OPEN">Aberto</option>
                               <option value="IN_PROGRESS">Em Progresso</option>
@@ -309,7 +309,7 @@ export default function TicketList({
                               disabled={updatingId === ticket.id}
                               value={ticket.agentId || ''}
                               onChange={(e) => handleAgentChange(ticket, e.target.value)}
-                              className="min-w-0 flex-1 rounded-lg border border-border-strong bg-subtle px-2 py-1.5 text-xs font-medium text-text-primary focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 min-[420px]:max-w-[11rem] min-[560px]:max-w-[12rem]"
+                              className="min-w-0 flex-1 rounded-lg border border-border-strong bg-surface px-2 py-1.5 text-xs font-medium text-text-primary focus:border-focus-ring focus:outline-none focus:ring-2 focus:ring-focus-ring/15 min-[420px]:max-w-[11rem] min-[560px]:max-w-[12rem]"
                             >
                               <option value="">Não atribuído</option>
                               {agents.map((member) => (
@@ -336,7 +336,7 @@ export default function TicketList({
                           <button
                             onClick={() => setPendingDeleteId(ticket.id)}
                             disabled={deletingId === ticket.id}
-                            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border-strong bg-surface px-2.5 text-xs font-medium text-text-primary transition-colors hover:border-red-500/40 hover:bg-red-500/10 hover:text-red-600 dark:hover:text-red-400 disabled:opacity-50"
+                            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border-strong bg-surface px-2.5 text-xs font-medium text-text-primary transition-colors hover:border-error-border hover:bg-error-soft hover:text-error disabled:opacity-50"
                           >
                             <LuTrash2 size={12} />
                             {deletingId === ticket.id ? "Excluindo..." : "Excluir"}

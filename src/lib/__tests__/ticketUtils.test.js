@@ -34,24 +34,24 @@ describe('getStatusDisplayNamePT', () => {
 // getStatusBadgeClasses
 // ─────────────────────────────────────────────
 describe('getStatusBadgeClasses', () => {
-    it('deve retornar classes emerald para OPEN', () => {
+    it('deve retornar classes success para OPEN', () => {
         const classes = getStatusBadgeClasses('OPEN');
-        expect(classes).toContain('emerald');
+        expect(classes).toContain('success');
     });
 
-    it('deve retornar classes amber para IN_PROGRESS', () => {
+    it('deve retornar classes warning para IN_PROGRESS', () => {
         const classes = getStatusBadgeClasses('IN_PROGRESS');
-        expect(classes).toContain('amber');
+        expect(classes).toContain('warning');
     });
 
-    it('deve retornar classes slate para CLOSED', () => {
+    it('deve retornar classes neutral-status para CLOSED', () => {
         const classes = getStatusBadgeClasses('CLOSED');
-        expect(classes).toContain('slate');
+        expect(classes).toContain('neutral-status');
     });
 
-    it('deve retornar classes padrão (slate) para status desconhecido', () => {
+    it('deve retornar classes padrão (neutral-status) para status desconhecido', () => {
         const classes = getStatusBadgeClasses('QUALQUER_COISA');
-        expect(classes).toContain('slate');
+        expect(classes).toContain('neutral-status');
     });
 
     it('deve retornar uma string não vazia para qualquer entrada', () => {
@@ -85,24 +85,24 @@ describe('getPriorityBadge', () => {
         expect(label).toBe('Urgente');
     });
 
-    it('deve retornar classes slate para LOW', () => {
+    it('deve retornar classes neutras leves para LOW', () => {
         const { classes } = getPriorityBadge('LOW');
-        expect(classes).toContain('slate');
+        expect(classes).toContain('border-border-default');
     });
 
-    it('deve retornar classes azuis para MEDIUM', () => {
+    it('deve retornar classes neutras preenchidas para MEDIUM', () => {
         const { classes } = getPriorityBadge('MEDIUM');
-        expect(classes).toContain('blue');
+        expect(classes).toContain('neutral-status-soft');
     });
 
-    it('deve retornar classes laranja para HIGH', () => {
+    it('deve retornar classes warning para HIGH', () => {
         const { classes } = getPriorityBadge('HIGH');
-        expect(classes).toContain('orange');
+        expect(classes).toContain('warning');
     });
 
-    it('deve retornar classes vermelhas para URGENT', () => {
+    it('deve retornar classes error para URGENT', () => {
         const { classes } = getPriorityBadge('URGENT');
-        expect(classes).toContain('red');
+        expect(classes).toContain('error');
     });
 
     it('deve retornar objeto com label e classes para prioridade desconhecida', () => {
@@ -110,7 +110,7 @@ describe('getPriorityBadge', () => {
         expect(result).toHaveProperty('label');
         expect(result).toHaveProperty('classes');
         expect(result.label).toBe('INVALIDO'); // retorna o próprio valor como label
-        expect(result.classes).toContain('slate');
+        expect(result.classes).toContain('neutral-status');
     });
 
     it('deve retornar { label, classes } para todos os valores válidos', () => {
