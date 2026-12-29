@@ -1,9 +1,9 @@
 # HelpFlow · Service Desk Multi-Empresa
 
-**Service desk multi-tenant** — chamados internos, triagem, SLA e privacidade entre colaboradores, com isolamento entre empresas garantido no servidor. Next.js 15 (App Router), React 19, PostgreSQL com Prisma e NextAuth.
+**Service desk multi-tenant** — chamados internos, triagem, SLA e privacidade entre colaboradores, com isolamento entre empresas garantido no servidor. Next.js 16 (App Router), React 19, PostgreSQL com Prisma e NextAuth.
 
 [![CI](https://github.com/tharciosantos/helpflow/actions/workflows/ci.yml/badge.svg)](https://github.com/tharciosantos/helpflow/actions/workflows/ci.yml)
-[![Next.js 15](https://img.shields.io/badge/Next.js-15-black)](https://nextjs.org)
+[![Next.js 16](https://img.shields.io/badge/Next.js-16-black)](https://nextjs.org)
 [![Prisma 6](https://img.shields.io/badge/Prisma-6-2D3748)](https://www.prisma.io)
 [![331 testes](https://img.shields.io/badge/testes-331-green)](#qualidade-e-testes)
 
@@ -146,8 +146,8 @@ Quem se cadastra com o código de uma empresa nasce `PENDING`: o login recusa e 
 
 | Camada | Tecnologia |
 |---|---|
-| Framework | Next.js 15 (App Router) |
-| UI | React 19, Tailwind CSS 4, React Icons |
+| Framework | Next.js 16 (App Router) |
+| UI | React 19, Tailwind CSS 4, React Icons, Sonner |
 | Banco | PostgreSQL (Supabase) via Prisma 6 |
 | Auth | NextAuth 4 — credenciais + GitHub, sessão JWT |
 | Validação | Zod 4 |
