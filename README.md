@@ -1,15 +1,15 @@
 # HelpFlow · Service Desk Multi-Empresa
 
-**Service desk multi-tenant** — chamados internos, triagem, SLA e privacidade entre colaboradores, com isolamento entre empresas garantido no servidor. Next.js 16 (App Router), React 19, PostgreSQL com Prisma e NextAuth.
+**Service desk multi-tenant** — chamados internos, triagem, SLA e privacidade entre colaboradores, com isolamento entre empresas verificado no servidor. Next.js 16 (App Router), React 19, PostgreSQL com Prisma e NextAuth.
 
 [![CI](https://github.com/tharciosantos/helpflow/actions/workflows/ci.yml/badge.svg)](https://github.com/tharciosantos/helpflow/actions/workflows/ci.yml)
 [![Next.js 16](https://img.shields.io/badge/Next.js-16-black)](https://nextjs.org)
 [![Prisma 6](https://img.shields.io/badge/Prisma-6-2D3748)](https://www.prisma.io)
 [![331 testes](https://img.shields.io/badge/testes-331-green)](#qualidade-e-testes)
 
-Uma empresa contrata o mesmo sistema de suporte de outra, e os dados das duas não podem se cruzar — nem por bug na aplicação, nem por alguém digitando o id de um chamado alheio na URL. Dentro da empresa, um funcionário abre um chamado de RH e os colegas não podem vê-lo. O HelpFlow trata essas duas fronteiras como regra de negócio, não como detalhe de tela: o isolamento e a privacidade são verificados em uma função pura de autorização, coberta por teste, e falham fechados.
+Um funcionário abre um chamado de RH. Quem pode lê-lo? O HelpFlow verifica primeiro se o chamado pertence à organização da sessão. Depois, verifica se o usuário é o autor ou tem permissão para atender a fila. Uma função de autorização testada nega o acesso quando faltam informações para decidir.
 
-**Projeto pessoal de portfólio**, publicado e consumido por quem abre o link.
+[Experimentar o HelpFlow](https://helpflow.vercel.app/) · [Estudo de caso](https://tharcio-portfolio.vercel.app/projetos/helpflow) · [Decisões de projeto](#decisões-de-projeto)
 
 ![Dashboard da Empresa / TI no tema claro neutro, com fila de chamados, filtros unificados e resumo geral](./docs/screenshots/04-dashboard-empresa-ti.png)
 
@@ -17,14 +17,18 @@ Uma empresa contrata o mesmo sistema de suporte de outra, e os dados das duas n�
 
 ## Demonstração
 
+1. Entre como **Funcionário** e confira o histórico dos seus chamados.
+2. Saia e entre como **Empresa / TI**. Compare a fila da organização com o histórico anterior.
+3. Abra um chamado existente e identifique os campos de prioridade e responsável disponíveis para a equipe de TI.
+
 **[helpflow.vercel.app](https://helpflow.vercel.app/)** — na tela de login, o cartão **"Acesso de Demonstração (1-Clique)"** oferece os dois papéis da empresa fictícia `DEMO-2026`; um clique entra na visão escolhida:
 
-| Visão | Conta | O que mostra |
-|---|---|---|
-| **Empresa / TI** (`AGENT`) | `agent.demo@helpflow.com` | Fila geral da organização, métricas, triagem (status, prioridade, responsável) e membros para atribuição |
-| **Funcionário** (`CLIENT`) | `client.demo@helpflow.com` | Abertura de chamado e histórico **só dos próprios** chamados |
+| Visão | O que mostra |
+|---|---|
+| **Empresa / TI** (`AGENT`) | Fila geral da organização, métricas, triagem (status, prioridade, responsável) e membros para atribuição |
+| **Funcionário** (`CLIENT`) | Abertura de chamado e histórico **só dos próprios** chamados |
 
-A senha das duas contas é `Demo@123456` — ela aparece no bundle da tela de login porque é uma conta de demonstração, e o seed a define só na criação, sem sobrescrever uma senha já alterada.
+Use os botões de demonstração da tela de login. Não é preciso digitar credenciais ou cadastrar uma conta.
 
 A empresa, as duas contas e chamados de exemplo vêm de `prisma/seed.js` (`npm run db:seed`), idempotente por `upsert` na chave natural (`Company.code` / `User.email`).
 
