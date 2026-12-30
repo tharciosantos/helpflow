@@ -17,8 +17,25 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "HelpFlow - Sistema de Service Desk",
-  description: "Gerencie seus chamados de suporte de forma eficiente.",
+  metadataBase: new URL("https://helpflow.vercel.app"),
+  title: "HelpFlow - Service Desk Multi-Tenant",
+  description:
+    "Chamados internos, triagem, SLA e isolamento por empresa em uma interface clara e minimalista.",
+  openGraph: {
+    title: "HelpFlow - Service Desk Multi-Tenant",
+    description:
+      "Chamados internos, triagem, SLA e isolamento por empresa em uma interface clara e minimalista.",
+    url: "/",
+    siteName: "HelpFlow",
+    locale: "pt_BR",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "HelpFlow - Service Desk Multi-Tenant",
+    description:
+      "Chamados internos, triagem, SLA e isolamento por empresa em uma interface clara e minimalista.",
+  },
 };
 
 export const viewport = {
